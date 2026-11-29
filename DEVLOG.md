@@ -2898,3 +2898,15 @@ Root cause found on the way: `MaskReveal` in-view mode watched the inner span, w
 **Lesson:** A canonical URL is for search engines, not people. A cross-post needs a link a reader can see, or the channel is a dead end however good the post is.
 
 ---
+
+## 2026-11-29 — Crawl fixes: true lastmod, real 404s (spec 34)
+
+**Problem:** Through the API, Search Console showed 26 impressions and 0 clicks in two months. All six case studies had been crawled once (28 September) and never again, because the sitemap reported their `publishedAt` as lastmod. Four pages, including two journal posts, were discovered but never crawled. Every unknown `/work/*` and `/blog/*` URL answered 200 with noindex: `notFound()` inside a page streamed through `loading.tsx` can't change the status any more. The removed `/work/claude-shiploop` was the best-ranked URL (around 1.5) and served that soft 404.
+
+**Decision:** Case studies get an `updatedAt` that the sitemap uses. Both `[slug]` routes set `dynamicParams = false`, so unknown slugs are a real 404. `/work/claude-shiploop` gets a 308 to `/tools`. Indexing requests are left to Ruslan in the UI, because the API can't do them.
+
+**Result:** Checked on `next start`: unknown slugs return 404, the old case returns 308 to /tools, and sitemap lastmod reads 2026-10-16 to 11-29 for the cases. Trade-off: those 404s render the root not-found page, not the "Back to work" variant.
+
+**Lesson:** In Next 16, a page with `loading.tsx` has already sent 200 by the time `notFound()` runs. Decide what's a 404 at the route level (`dynamicParams = false`), not in the page body.
+
+---

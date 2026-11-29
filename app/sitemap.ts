@@ -11,7 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getBlogPosts(),
   ]);
   const mostRecentStudy = studies
-    .map((s) => new Date(s.frontmatter.publishedAt))
+    .map((s) => new Date(s.frontmatter.updatedAt ?? s.frontmatter.publishedAt))
     .sort((a, b) => b.getTime() - a.getTime())[0] ?? now;
   const mostRecentPost = posts
     .map((p) => new Date(p.frontmatter.updatedAt ?? p.frontmatter.publishedAt))
@@ -68,7 +68,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     ...studies.map((s) => ({
       url: `${BASE}/work/${s.frontmatter.slug}`,
-      lastModified: new Date(s.frontmatter.publishedAt),
+      lastModified: new Date(s.frontmatter.updatedAt ?? s.frontmatter.publishedAt),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
