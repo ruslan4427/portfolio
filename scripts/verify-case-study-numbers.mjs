@@ -375,13 +375,52 @@ if (disk.memory !== null) {
   }
 }
 
+// 6b. content/case-lenses.ts — hrekov-dev lens stat chips restate the same
+//     numbers and used to drift unseen (80 / 16.3% / 47 while disk said
+//     83 / 15.7% / 49, caught by hand 2026-11-28).
+{
+  const lensSrc = readFileSync(join(REPO, "content/case-lenses.ts"), "utf8");
+  const block = lensSrc.slice(lensSrc.indexOf('"hrekov-dev": {'));
+  const end = block.indexOf('\n  "', 5);
+  const hrekov = end > 0 ? block.slice(0, end) : block;
+  const chip = (label) => hrekov.match(new RegExp(`s\\("${label}",\\s*"([^"]+)"\\)`))?.[1];
+  const pct = ((disk.stable / disk.devlog) * 100).toFixed(1);
+  const expect = [
+    ["DEVLOG entries", String(disk.devlog)],
+    ["Promoted", `${pct}%`],
+    ["Sprints", String(disk.sprints)],
+    ...(disk.memory != null
+      ? [["Memory files", String(disk.memory)], ["Ramp-up saved", `~${disk.memory * 2} min`]]
+      : []),
+  ];
+  for (const [label, want] of expect) {
+    const got = chip(label);
+    if (got != null && got !== want) problems.push(`case-lenses hrekov-dev "${label}": text=${got}, disk=${want}`);
+  }
+}
+
 // 6. hrekov-dev.mdx body — "## 6. ... — the X% number" and "That's X%. The other Y% stayed..."
 {
   const mdxSrc = readFileSync(MDX, "utf8");
   const expectedPct = (disk.stable / disk.devlog) * 100;
-  const headingMatch = mdxSrc.match(/^## 6\..*?—\s*the\s+(\d+(?:\.\d+)?)%\s+number/m);
-  if (headingMatch && Math.abs(+headingMatch[1] - expectedPct) > 0.5)
-    problems.push(`mdx §6 heading pct: text=${headingMatch[1]}%, disk=${expectedPct.toFixed(1)}%`);
+  // The §6 heading must not carry a drifting number: its slug is the section
+  // id that anchors and the podcast chapters point at (spec 31). A number in
+  // it renamed the anchor on every DEVLOG entry (2026-11-28).
+  const heading6 = mdxSrc.match(/^## 6\..*$/m)?.[0] ?? "";
+  if (/\d+(?:\.\d+)?%/.test(heading6))
+    problems.push(`mdx §6 heading carries a number ("${heading6}"); keep numbers in the body so the section id stays stable`);
+  // Every one-decimal percentage in the MDX is the promotion rate or its complement.
+  for (const m of mdxSrc.matchAll(/(\d+\.\d)%/g)) {
+    const v = +m[1];
+    if (Math.abs(v - expectedPct) > 0.05 && Math.abs(v - (100 - expectedPct)) > 0.05)
+      problems.push(`mdx pct ${m[1]}%: expected ${expectedPct.toFixed(1)}% (promotion) or ${(100 - expectedPct).toFixed(1)}% (complement)`);
+  }
+  // Stat tiles ({ value, label } in ImpactStats / MetricGrid) with disk-backed labels.
+  const tiles = { "memory files on disk": disk.memory, "DEVLOG entries": disk.devlog, "DEVLOG entries authored": disk.devlog, "calendar days": disk.daysSpan };
+  for (const m of mdxSrc.matchAll(/\{\s*value:\s*"([^"]+)",\s*label:\s*"([^"]+)"\s*\}/g)) {
+    const want = tiles[m[2]];
+    if (want != null && +m[1] !== want) problems.push(`mdx tile "${m[2]}": text=${m[1]}, disk=${want}`);
+  }
   const bodyMatch = mdxSrc.match(/That's\s+(\d+(?:\.\d+)?)%\.\s*The other\s+(\d+(?:\.\d+)?)%/);
   if (bodyMatch) {
     if (Math.abs(+bodyMatch[1] - expectedPct) > 0.5)
