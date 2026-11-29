@@ -63,6 +63,8 @@ export type BlogFrontmatter = {
   tags: string[];
   /** dev.to feed tags (max 4, dev.to-style), overriding `tags` on dev.to only. */
   devtoTags?: string[];
+  /** LinkedIn copy (spec 36): hook, 3–5 short lines, a question. No URL; the link goes in the first comment. */
+  linkedinPost?: string;
   readingTime: number;
   featured: boolean;
   canonical?: string;
@@ -188,6 +190,15 @@ function validateFrontmatter(slug: string, data: Record<string, unknown>): BlogF
   ) {
     fail(slug, "devtoTags must be up to 4 lowercase alphanumeric dev.to tags");
   }
+  if (
+    data.linkedinPost !== undefined &&
+    (typeof data.linkedinPost !== "string" ||
+      data.linkedinPost.trim().length === 0 ||
+      data.linkedinPost.length > 1300 ||
+      /https?:\/\//.test(data.linkedinPost))
+  ) {
+    fail(slug, "linkedinPost must be 1–1300 characters with no URL (the link goes in the first comment)");
+  }
   if (typeof data.readingTime !== "number" || data.readingTime <= 0) {
     fail(slug, "readingTime must be a positive number");
   }
@@ -223,6 +234,7 @@ function validateFrontmatter(slug: string, data: Record<string, unknown>): BlogF
     format: data.format as BlogFormat,
     tags: data.tags as string[],
     devtoTags: data.devtoTags as string[] | undefined,
+    linkedinPost: data.linkedinPost as string | undefined,
     readingTime: data.readingTime,
     featured: data.featured,
     canonical: typeof data.canonical === "string" ? data.canonical : undefined,

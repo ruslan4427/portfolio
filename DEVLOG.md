@@ -2966,3 +2966,20 @@ Fourth pass (Ruslan):
 **Lesson:** A product case should age with the product. Here the second version's story (field tests, false audit findings, a misdiagnosed crash) is stronger than the launch story, and it was only tellable because the repo kept a DEVLOG as it went.
 
 ---
+
+## 2026-11-29 — LinkedIn posts written for LinkedIn (spec 36)
+
+**Problem:** The per-post exports show 702 impressions and 4 link clicks across 7 journal posts. Impressions fell from 209 to 31. The cross-poster pasted the first 2,900 characters of each article, cut at "…", with the link after the cut. Posts that link out also reach fewer people on LinkedIn. Several went out by hand around midnight Chicago time.
+
+**Decision:**
+- Every post gets `linkedinPost` copy in frontmatter: a hook line, 3–5 short lines and a question, no URL.
+- The publisher posts that copy with up to 3 hashtags and puts the UTM-tagged link in the first comment.
+- Posts without images are text-only.
+- LinkedIn slots move to Tue–Thu 13:00–15:00 UTC.
+- The blog-drafter skill now drafts the copy.
+
+**Result:** Render smoke is 20/20, with 4 new assertions: no URL in the post, at most 3 hashtags, the UTM link in the comment, and a refusal when `linkedinPost` is missing. There's no live test yet: the next scheduled post is the first. Old posts are left alone, because republishing would delete their reactions and comments.
+
+**Lesson:** A cross-post written for another platform reads as a clipping. The best of the seven was the one with a claim people could argue with, not the longest.
+
+---

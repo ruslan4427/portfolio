@@ -4,6 +4,10 @@
 # Valid channels: linkedin, devto.
 # Slug MUST match an existing content/blog/<slug>.mdx file.
 #
+# LinkedIn slots (spec 36): Tue–Thu, 13:00–15:00Z (8–10 am Chicago). The post
+# needs `linkedinPost` in frontmatter; the publisher refuses without it and
+# puts the link in the first comment.
+#
 # Set the datetime far in the future while wiring up secrets so the
 # hourly cron doesn't publish accidentally.
 
