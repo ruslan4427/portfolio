@@ -9,7 +9,7 @@ export function FooterCta() {
   if (pathname?.startsWith("/contact")) return null;
 
   return (
-    <div className="relative mb-12 overflow-hidden rounded-[calc(var(--radius-card)+8px)] border border-[color:var(--hairline)] bg-[color:var(--bg-elevated)] px-6 py-16 shadow-[var(--shadow-card)] md:py-24">
+    <div data-track-location="footer-cta" className="relative mb-12 overflow-hidden rounded-[calc(var(--radius-card)+8px)] border border-[color:var(--hairline)] bg-[color:var(--bg-elevated)] px-6 py-16 shadow-[var(--shadow-card)] md:py-24">
       <div className="relative flex flex-col items-center gap-6 text-center">
         <h2 className="font-serif text-[clamp(40px,6vw,88px)] text-[color:var(--ink-primary)]">
           Ready to ship

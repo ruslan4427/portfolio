@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { sendContact } from "@/app/(marketing)/contact/actions";
 import { initialContactState } from "@/app/(marketing)/contact/types";
+import { track } from "@/lib/analytics";
 
 // Collapse (exit): ease-in-cubic — accelerates away.
 const collapseEase: [number, number, number, number] = [0.5, 0, 0.75, 0];
@@ -95,7 +96,12 @@ export function FloatingEmailCTA() {
   }, [open]);
 
   useEffect(() => {
-    if (state.status === "success") setSuccess(true);
+    if (state.status === "success") {
+      setSuccess(true);
+      // Same event as the /contact form, split by source, so GA can tell the two forms apart.
+      track("contact_form_submit", { source: "floating", path: pathname });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- fire once per send, not on route change
   }, [state]);
 
   useEffect(() => {

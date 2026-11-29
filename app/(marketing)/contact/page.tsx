@@ -65,7 +65,7 @@ export default function ContactPage() {
             </ol>
           </section>
 
-          <section aria-labelledby="direct-heading" className="flex flex-col gap-4">
+          <section aria-labelledby="direct-heading" data-track-location="contact-channels" className="flex flex-col gap-4">
             <h2 id="direct-heading" className="font-sans text-sm font-semibold text-[color:var(--ink-primary)]">
               Or reach me directly
             </h2>

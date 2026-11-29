@@ -14,6 +14,7 @@ import { LensHeadline, LensStats } from "@/components/case-study/LensHero";
 import { TokenScorecardHero } from "@/components/case-study/TokenScorecardHero";
 import { BackToWork } from "@/components/layout/BackToWork";
 import { CaseStudyBody } from "@/components/mdx/CaseStudyBody";
+import { BlogReadTracker } from "@/components/analytics/BlogReadTracker";
 import { MaskReveal } from "@/components/ui/MaskReveal";
 import { Reveal } from "@/components/ui/Reveal";
 import { caseLenses } from "@/content/case-lenses";
@@ -178,6 +179,7 @@ export default async function CaseStudyPage({
                 </div>
               )}
               <CaseStudyBody source={source} />
+              <BlogReadTracker slug={frontmatter.slug} event="case_read_complete" />
             </div>
           </div>
 
