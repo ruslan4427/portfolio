@@ -2910,3 +2910,25 @@ Root cause found on the way: `MaskReveal` in-view mode watched the inner span, w
 **Lesson:** In Next 16, a page with `loading.tsx` has already sent 200 by the time `notFound()` runs. Decide what's a 404 at the route level (`dynamicParams = false`), not in the page body.
 
 ---
+
+## 2026-11-29 — FieldMark case: the 1.0 → 2.0 story (spec 35)
+
+**Problem:** The FieldMark case told only the 1.0 week: the Apple rejection and the native Sign in with Apple fix. Since then the app went through a full review and a rebuild, released as 2.0.0 (build 55) on 2026-11-12, and the case said none of it. Source material: FieldMark's own DEVLOG (2,075 lines), the v2.0 spec, the redesign handoff, 45 mockups and the git log.
+
+**Decision:** A new "versioned case" variant: the canonical order stays, and "Iteration Moment" becomes "Iterations" (an ActivityChart, then six dated BeforeAfter + Lesson blocks). Brand spelled FieldMark, as in the app. Numbers quoted from the FieldMark repo:
+- 140 commits from the audit (2026-10-24) to the release (2026-11-12), against 7 for the 1.0 sprint, with 41 commits on 2026-11-07;
+- a Maestro UX audit with 24 findings;
+- Claude Design's 45 mockups;
+- 34 TestFlight builds (22 → 55);
+- 14 migration files;
+- 4 offline phases;
+- an airplane-mode test with a task and 4 pins;
+- a field test where the app crashed 4 times, all from one iOS 26.6 keyboard exception.
+
+The 1.0 token scorecard stays, labelled as the 1.0 sprint. No 2.0 token data exists.
+
+**Result:** The case reads 1.0 → audit → one marker model → redesign → crews and offline → the crash log → 2.0, with 1.0 SVG screens as "before" and 2.0 App Store captures as "after". The card, the lens copy and the stack (PowerSync replaces FCM in the headline stack) were updated to match.
+
+**Lesson:** A product case should age with the product. Here the second version's story (field tests, false audit findings, a misdiagnosed crash) is stronger than the launch story, and it was only tellable because the repo kept a DEVLOG as it went.
+
+---

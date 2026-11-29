@@ -52,6 +52,18 @@ one-line posture
 <TechNotes items={[…]} caption="…" />  — closes every case study
 ```
 
+**Named variant: versioned case** (`fieldmark.mdx`, spec 35, 2026-11-29).
+For a product with more than one shipped version, the single
+`## Iteration Moment` becomes `## Iterations`:
+
+- an `<ActivityChart>` of the whole arc;
+- then `### N · <title>` blocks, each a `<BeforeAfter>` plus a
+  `**Lesson:**` line, with an optional `<PhoneRow>` (old version "before",
+  new version "after").
+
+Keep it to six iterations at most. Every other section stays in canonical
+order.
+
 The recruiter view (L2) and the executive view hide anything inside
 `<TechnicalDetail>`. Deep technical passages must be wrapped so the toggle
 works.
