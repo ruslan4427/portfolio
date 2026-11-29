@@ -30,11 +30,15 @@ The lock-screen artist is the neutral "hrekov.dev journal", not his name.
 
 ## Narration rules (`lib/blog-narration.ts`)
 
-1. Read the prose, never the markup.
-   - Fenced code, tables, `Diff`, `PromptLog` and any other block MDX
-     component are replaced by one spoken pointer ("There's a code sample
-     here; it's on the page.").
-   - Components with a `summary`/`title` are named in the pointer.
+1. Read the prose, never the markup. Say visuals **as a thesis** (Ruslan,
+   2026-11-29: "код не треба озвучувати, тільки тезісно" [don't voice code, only the gist]).
+   - Fenced code, tables, `Diff` and `PromptLog` become a five-word pointer
+     ("The code is on the page.").
+   - Asides and figures with a `summary`/`title`/`caption` are said as the
+     caption's first sentence, if it has ≤ 20 words. Otherwise they're
+     skipped. Captionless figures are silent.
+   - v1 said "There's an aside here on <whole caption>; it's on the page."
+     That was rejected: two-sentence captions read as clutter.
 2. The intro is the title and the tagline, followed by the text before the
    first `##`.
 3. Each `##` becomes its own segment, starting with the heading. Segment ids
