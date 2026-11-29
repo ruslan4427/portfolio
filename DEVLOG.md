@@ -2886,3 +2886,15 @@ Root cause found on the way: `MaskReveal` in-view mode watched the inner span, w
 **Lesson:** Before trusting an analytics number, ask who generated it. The env file that makes local testing convenient also put dev traffic into the live property. Also, Next 16 dev serves no JS to non-localhost hosts, so real-host tests need `next start`.
 
 ---
+
+## 2026-11-29 — dev.to cross-posts link back (spec 34)
+
+**Problem:** With the GA data cleaned, the bottleneck was reach, not conversion. dev.to, the main cross-post channel, sent zero visits in two months: 7 posts and 0 reactions. 5 of the 7 bodies had no visible link to hrekov.dev. The canonical URL is API metadata readers never see, and placeholders said "see full post" without a link. Tags like `meta` and `process` lead into feeds with 9–36 posts a week.
+
+**Decision:** The dev.to renderer now links every placeholder to the full post and adds a footer (site · case studies · contact). Every link carries UTM tags so GA sees the click even without a referrer. A new optional `devtoTags` frontmatter field picks live dev.to feeds (`ai`, `claude`, `productivity`…) without changing the site's own tags.
+
+**Result:** Render smoke is 16/16, including three new assertions. A dry-run PUT for *Two Claudes, one app* shows the new tags and footer. Nothing republishes on merge: the live articles are updated one by one, after approval.
+
+**Lesson:** A canonical URL is for search engines, not people. A cross-post needs a link a reader can see, or the channel is a dead end however good the post is.
+
+---
