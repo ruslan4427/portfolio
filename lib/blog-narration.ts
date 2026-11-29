@@ -5,8 +5,10 @@
 // text and the same hash. Plain TS with erasable syntax only: Node imports
 // this file directly via type stripping.
 //
-// Rules: read the prose, never the markup. Code, diffs, tables and MDX
-// components are replaced by one short spoken pointer to the page.
+// Rules: read the prose, never the markup. Code, diffs and tables become a
+// five-word pointer. Asides and figures are said as a thesis: the first
+// sentence of their caption, if it's short. Otherwise nothing.
+// (Ruslan, 2026-11-29: "код не треба озвучувати, тільки тезісно" [don't voice code, only the gist].)
 
 import { createHash } from "node:crypto";
 import { slugifyHeading } from "./rehype-case-sections.ts";
@@ -18,12 +20,20 @@ export type NarrationSegment = {
 };
 
 const POINTERS: Record<string, string> = {
-  code: "There's a code sample here; it's on the page.",
-  table: "There's a table here; it's on the page.",
-  Diff: "There's a diff here; it's on the page.",
+  code: "The code is on the page.",
+  table: "The table is on the page.",
+  Diff: "The diff is on the page.",
   PromptLog: "The prompt log is on the page.",
-  default: "There's a figure here; it's on the page.",
 };
+
+const THESIS_MAX_WORDS = 20;
+
+/** First sentence of a caption, if it's short enough to say as a thesis. */
+function thesis(caption: string): string {
+  const first = inline(caption).split(/(?<=[.!?])\s+/)[0] ?? "";
+  if (!first || first.split(/\s+/).length > THESIS_MAX_WORDS) return "";
+  return sentence(first);
+}
 
 function inline(s: string): string {
   return s
@@ -87,10 +97,7 @@ export function narrationSegments(
       const closed = (b: string) => new RegExp(`</${name}>|/>\\s*$`).test(b);
       while (!closed(block) && ++i < lines.length) block += `\n${lines[i]}`;
       const summary = /\b(?:summary|title|caption)="([^"]+)"/.exec(block)?.[1];
-      push(
-        POINTERS[name] ??
-          (summary ? `There's an aside here on ${inline(summary)}; it's on the page.` : POINTERS.default),
-      );
+      push(POINTERS[name] ?? (summary ? thesis(summary) : ""));
       continue;
     }
     if (/^\|/.test(trimmed)) {
@@ -131,7 +138,7 @@ export function narrationSegments(
   // Collapse repeated pointers (three code blocks in a row → one mention).
   return segments.map((s) => ({
     ...s,
-    text: s.text.replace(/(There's [^.]+; it's on the page\.)(\s+\1)+/g, "$1").trim(),
+    text: s.text.replace(/(The [a-z ]+ is on the page\.)(\s+\1)+/g, "$1").trim(),
   }));
 }
 
