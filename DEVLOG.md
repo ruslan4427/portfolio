@@ -2956,7 +2956,12 @@ Third pass (Ruslan: how many hours, how much faster, which AI tools and how they
 - 1.0 went live 2026-09-22 (10 days from the first commit). 2.0 went live 2026-11-13 (App Store lookup API), 20 days after the first field fix.
 - Tools: Claude Code (builder), Claude Design + the fieldmark-ui skill (design), Gemini CLI (independent QA on an iPhone SE simulator, ux-test branch), Maestro + the DEVLOG.
 
-There's no "without AI" figure. No such baseline was measured, so the case shows the loop speed instead of an invented saving. The card, the lens copy and the stack (PowerSync replaces FCM in the headline stack) were updated to match.
+There's no "without AI" figure. No such baseline was measured, so the case shows the loop speed instead of an invented saving.
+
+Fourth pass (Ruslan):
+- The App Store icon now sits before the title, as a link (new `appStore` frontmatter).
+- The hero is a 1.0 | 2.0 pair (new `heroCompare`), each half carrying its own app icon from git (before and after ef3b668). Image generation is at `limit: 0` on the free tier, so the 2.0 photo is the same hero with the real 2.0 report capture perspective-warped onto the screen.
+- The findings map and the animated 2.0 plan now use the real SST Willow Creek camera plan (page 3 of 13, 24 markers: 21 done, 3 needs review). The card, the lens copy and the stack (PowerSync replaces FCM in the headline stack) were updated to match.
 
 **Lesson:** A product case should age with the product. Here the second version's story (field tests, false audit findings, a misdiagnosed crash) is stronger than the launch story, and it was only tellable because the repo kept a DEVLOG as it went.
 
