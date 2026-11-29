@@ -2,9 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  ClinicPlan, FONT, MarkerDisc, PLAN_BOTTOM, PLAN_PINS, PLAN_TOP, STATUS, StatusIcon, T, VB_W, type Status,
-} from "./phones/fieldmark2/shared";
+import { FONT, STATUS, StatusIcon, T, type Status } from "./phones/fieldmark2/shared";
 
 // Spec 35 · "What the field found", as the app itself would show it: the
 // 2.0 plan with one marker per problem. In 1.0 the markers carry what the
@@ -20,7 +18,6 @@ type Finding = {
   kind: Status; // 1.0 severity: blocked = stopped work, review = misled people, ns = slowed every fix
   x: number;
   y: number;
-  room: string;
   saw: string;
   why: string;
   did: string;
@@ -36,7 +33,7 @@ const KIND: Partial<Record<Status, string>> = {
 
 const FINDINGS: Finding[] = [
   {
-    n: 1, title: "“Did it save?”", kind: "review", x: 218, y: 1055, room: "Reception 202",
+    n: 1, title: "“Did it save?”", kind: "review", x: 350, y: 960,
     saw: "A pin confirmed as Blocked stayed orange, the Not Started colour. “Foreman notified” flashed somewhere nobody could see, so the button got tapped again and again. A 5-scenario Maestro audit then found 24 issues in total.",
     why: "One missing switch case: Blocked fell through to orange. And every confirmation was a SnackBar drawn behind the full-height pin sheet.",
     did: "Feedback lives inside the sheet. Blocked takes one tap, with a photo as the recommended next step. Fixed in four PRs, P0 → P3. Two audit findings turned out to be artefacts of how the audit ran and were left alone.",
@@ -44,7 +41,7 @@ const FINDINGS: Finding[] = [
     lesson: "An automated audit reports how the audit ran. Check that a finding survives real use before fixing it.",
   },
   {
-    n: 2, title: "“The plan looks compressed”", kind: "review", x: 474, y: 1300, room: "Exam 203",
+    n: 2, title: "“The plan looks compressed”", kind: "review", x: 880, y: 920,
     saw: "After uploading a plan, small labels and dimensions were unreadable at any zoom.",
     why: "The file was stored untouched; the viewer threw the resolution away. Each page was rasterised once at 2048 px and zoomed up to 8×, about 60 dpi on an A1 sheet.",
     did: "A 2048 px preview for the first paint, then the page on screen re-rendered at 4096 px in the background and swapped in without a flicker. Only the current page and its neighbours stay sharp.",
@@ -52,7 +49,7 @@ const FINDINGS: Finding[] = [
     lesson: "Check where the pixels are lost before touching the pipeline.",
   },
   {
-    n: 3, title: "Two pin systems", kind: "ns", x: 946, y: 1300, room: "Exam 205",
+    n: 3, title: "Two pin systems", kind: "ns", x: 560, y: 1420,
     saw: "A foreman's pins and an installer's markers sat on the same plan as two overlays. Each role saw a different picture, and every bug had to be fixed twice.",
     why: "Two tables, task_locations and markers, shared 95% of their behaviour but had their own picker, sheet and access rules.",
     did: "One marker model. A marker gets an optional task_id; a task's status is computed from its markers. Same screens for both roles.",
@@ -60,7 +57,7 @@ const FINDINGS: Finding[] = [
     lesson: "When two features share 95% of their behaviour, the 5% is a reason to merge them.",
   },
   {
-    n: 4, title: "A UI that hid its actions", kind: "ns", x: 400, y: 1549, room: "Corridor 200",
+    n: 4, title: "A UI that hid its actions", kind: "ns", x: 180, y: 1290,
     saw: "Outlined boxes looked like text fields and like Cancel. After the redesign, a new task showed the previous task's pins, and buttons the mockups never drew were simply gone.",
     why: "Stock Material 3 gave every control the same look. The redesign rewrote screens from mockups, and the create sheet wrote to one table while the task screen read the other.",
     did: "45 Claude Design mockups on one token file, built screen by screen, then fixed build by build in the field under one rule: a control looks like what it does.",
@@ -68,7 +65,7 @@ const FINDINGS: Finding[] = [
     lesson: "List a screen's actions before rewriting it from a mockup.",
   },
   {
-    n: 5, title: "Roles and the client's report", kind: "review", x: 775, y: 1095, room: "Exam 204",
+    n: 5, title: "Roles and the client's report", kind: "review", x: 540, y: 1720,
     saw: "Whoever created a project became its Foreman. Reports numbered items 1, 2, 3 while the client works from their own punch list, so numbers were matched by hand.",
     why: "Roles came from authorship, not from the crew. The export used app order and had no rooms.",
     did: "Crews of one Foreman and one Installer, plus a new Helper role per project, migrated on production with dry-runs. Markers got Punch # and Room. The PDF goes plan page by plan page, for any period.",
@@ -76,7 +73,7 @@ const FINDINGS: Finding[] = [
     lesson: "An export is what people send to clients. Build it in the client's order.",
   },
   {
-    n: 6, title: "No signal on site", kind: "blocked", x: 808, y: 1800, room: "MDF / IT 210",
+    n: 6, title: "No signal on site", kind: "blocked", x: 170, y: 2100,
     saw: "In basements and server rooms the app froze or showed nothing, and a status changed offline never reached the foreman.",
     why: "Every screen read the server, every plan downloaded on open, and notifications were a call the phone had to make online.",
     did: "PowerSync in four phases: a SQLite copy on the phone, a write queue, plans and media kept on the device, and notifications as rows that sync. Field test: a task and 4 pins made in airplane mode arrived seconds after the signal came back.",
@@ -84,7 +81,7 @@ const FINDINGS: Finding[] = [
     lesson: "If something must survive offline, make it data that syncs.",
   },
   {
-    n: 7, title: "“It crashes on weak signal”", kind: "blocked", x: 572, y: 1760, room: "Break room 209",
+    n: 7, title: "“It crashes on weak signal”", kind: "blocked", x: 650, y: 2200,
     saw: "On weak LTE the 2.0 candidate crashed 4 times, photos didn't load and a plan said “Page 5 of 1”.",
     why: "The crash logs pulled from the iPhone showed one exception on a keyboard key press: iOS 26.6 loading a legacy storyboard key for its shortcut menu. The network was a coincidence.",
     did: "The legacy key was removed. The weak-signal problems were fixed on their own: timeouts, retried page renders, media downloaded in the background.",
@@ -93,12 +90,18 @@ const FINDINGS: Finding[] = [
   },
 ];
 
-// Phone crop: from the header to the plan's bottom edge, in capture units.
-const CROP_Y = 420;
-const CROP_H = PLAN_BOTTOM + 40 - CROP_Y;
+// The real job: "SST Willow Creek Phase 2 — Camera first floor plan", page 3
+// of 13, as FieldMark shows it (public/case-studies/fieldmark/floor-plan-pins.png,
+// already in the 1.0 section). Cropped from just under the app bar to the
+// sheet's bottom edge, in the capture's own pixels.
+const IMG = "/case-studies/fieldmark/floor-plan-pins.png";
+const IMG_W = 1184;
+const IMG_H = 2574;
+const CROP_Y = 440;
+const CROP_H = 2340 - CROP_Y;
 
 function Pin({ f, v2, active, delay, onSelect }: { f: Finding; v2: boolean; active: boolean; delay: number; onSelect: () => void }) {
-  const left = (f.x / VB_W) * 100;
+  const left = (f.x / IMG_W) * 100;
   const top = ((f.y - CROP_Y) / CROP_H) * 100;
   return (
     <motion.button
@@ -167,31 +170,23 @@ export function FieldmarkFindings({ caption }: { caption?: string }) {
       <div className="grid gap-5 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] md:items-start">
         {/* the app */}
         <div className="relative mx-auto w-full max-w-[320px] overflow-hidden rounded-[var(--radius-tile)] border border-[color:var(--hairline)]" style={{ background: T.surface0 }}>
-          <svg viewBox={`0 ${CROP_Y} ${VB_W} ${CROP_H}`} className="block h-auto w-full" aria-hidden>
-            <rect x="0" y={CROP_Y} width={VB_W} height={CROP_H} fill={T.surface0} />
-            <g clipPath="url(#ff-clip)">
-              <ClinicPlan />
-              {PLAN_PINS.map((p) => (
-                <MarkerDisc key={p.id} x={p.x} y={p.y} status={p.status} label={p.id} />
-              ))}
-            </g>
-            <defs><clipPath id="ff-clip"><rect x="0" y={PLAN_TOP} width={VB_W} height={PLAN_BOTTOM - PLAN_TOP} /></clipPath></defs>
+          <svg viewBox={`0 ${CROP_Y} ${IMG_W} ${CROP_H}`} className="block h-auto w-full" aria-hidden>
+            <rect x="0" y={CROP_Y} width={IMG_W} height={CROP_H} fill={T.surface0} />
+            <image href={IMG} x="0" y="0" width={IMG_W} height={IMG_H} preserveAspectRatio="none" />
             <g fontFamily={FONT}>
-              <rect x={44} y={440} width={1097} height={150} rx={44} fill={T.surface1} />
-              <text x={84} y={508} fontSize={46} fontWeight={800} fill={T.ink}>Level 2 - Low Voltage · {v2 ? "2.0" : "1.0"}</text>
-              <text x={84} y={558} fontSize={33} fontWeight={600} fill={T.inkMuted}>Page 1 of 2 · 7 problems {v2 ? "fixed" : "found"}</text>
+              <rect x={24} y={462} width={1136} height={190} rx={44} fill={T.surface1} stroke={T.line} strokeWidth={2} />
+              <text x={64} y={540} fontSize={50} fontWeight={800} fill={T.ink}>SST Willow Creek · {v2 ? "2.0" : "1.0"}</text>
+              <text x={64} y={604} fontSize={36} fontWeight={600} fill={T.inkMuted}>Camera first floor · 7 problems {v2 ? "fixed" : "found"}</text>
               {v2 ? (
                 <g>
-                  <rect x={44} y={622} width={300} height={110} rx={55} fill={T.surface1} stroke={T.line} strokeWidth={2} />
-                  <StatusIcon status="done" x={78} y={658} s={1.6} color={STATUS.done.text} />
-                  <text x={134} y={692} fontSize={36} fontWeight={800} fill={STATUS.done.text}>7 Done</text>
+                  <StatusIcon status="done" x={880} y={530} s={2} color={STATUS.done.text} />
+                  <text x={940} y={568} fontSize={42} fontWeight={800} fill={STATUS.done.text}>7 Done</text>
                 </g>
               ) : (
                 counts.map(([k, n], i) => (
                   <g key={k}>
-                    <rect x={44 + i * 190} y={622} width={170} height={110} rx={55} fill={T.surface1} stroke={T.line} strokeWidth={2} />
-                    <StatusIcon status={k} x={78 + i * 190} y={658} s={1.6} color={STATUS[k].text} />
-                    <text x={134 + i * 190} y={692} fontSize={36} fontWeight={800} fill={STATUS[k].text}>{n}</text>
+                    <StatusIcon status={k} x={800 + i * 120} y={530} s={1.7} color={STATUS[k].text} />
+                    <text x={850 + i * 120} y={566} fontSize={40} fontWeight={800} fill={STATUS[k].text}>{n}</text>
                   </g>
                 ))
               )}
@@ -219,7 +214,6 @@ export function FieldmarkFindings({ caption }: { caption?: string }) {
                 >
                   Problem {f.n} · {v2 ? "Fixed in 2.0" : KIND[f.kind]}
                 </span>
-                <span>{f.room}</span>
               </div>
               <h4 className="mt-3 font-serif text-2xl leading-tight text-[color:var(--ink-primary)]">{f.title}</h4>
               <dl className="mt-4 space-y-3 text-[15px] leading-relaxed text-[color:var(--ink-body)]">
