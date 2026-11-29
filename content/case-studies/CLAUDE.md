@@ -52,6 +52,27 @@ one-line posture
 <TechNotes items={[…]} caption="…" />  — closes every case study
 ```
 
+**Named variant: versioned case** (`fieldmark.mdx`, spec 35, 2026-11-29).
+For a product that shipped again after real use, **don't rewrite the
+original case: continue it.** Keep every original section as is. Between
+`## Results (honest)` and `## Reflection`, add
+`## After launch — what the field found`:
+
+- one paragraph: when it went live and who used it;
+- an `<ActivityChart>` of the road to the new version;
+- `### N · <problem as users said it>` blocks, each a `<BeforeAfter>`
+  (Before = the problem, After = the fix) plus a `**Lesson:**` line;
+- the problems as one interactive figure where possible (FieldMark:
+  `<FieldmarkFindings>`, the app's own plan with a marker per problem),
+  otherwise `### N · <problem>` BeforeAfter blocks;
+- the architecture change as a two-row `<FlowSchema>` (old vs new);
+- a role or permission change as a `<CompareGrid>`;
+- `### <version>, as shipped` with a `<PhoneRow>` of animated reconstructions
+  (built on the product designer's tokens, §10) and `<ImpactStats>`.
+
+Add the new takeaways to the existing Reflection list and the new docs to
+TechNotes. Ruslan rejected a full rewrite ("Iterations 0–5") the same day.
+
 The recruiter view (L2) and the executive view hide anything inside
 `<TechnicalDetail>`. Deep technical passages must be wrapped so the toggle
 works.
@@ -126,6 +147,8 @@ raw divs.
 | `Pullquote`        | Single-line lesson with attribution                      |
 | `Figure`           | Single screenshot with caption                           |
 | `TechNotes`        | External docs grid — closes every case study             |
+| `ProblemFixList`   | Numbered problem → solution → implementation → time rows; time chips must be measured (spec 35) |
+| `FieldmarkFindings` | FieldMark only (spec 35): interactive plan, one marker per field problem, 1.0/2.0 switch, text fallback |
 | `TechnicalDetail`  | Deep passage; CSS-hidden in executive view               |
 | `Artifact` `Cost` `PromptLog` `Diff` | From `BlogComponents` — case studies may use |
 

@@ -123,17 +123,42 @@ export default async function CaseStudyPage({
                   {lensData.statusLabel}
                 </span>
               </div>
-              <h1
-                className={`font-serif leading-[0.95] text-[color:var(--ink-primary)] ${
-                  longTitle
-                    ? "max-w-[16ch] text-[length:var(--type-display-l)]"
-                    : "text-[length:var(--type-display-xl)]"
-                }`}
-              >
-                <MaskReveal mode="mount" delay={0.1}>
-                  {frontmatter.title}
-                </MaskReveal>
-              </h1>
+              <div className="flex items-center gap-[clamp(12px,2vw,24px)]">
+                {frontmatter.appStore && (
+                  <a
+                    href={frontmatter.appStore.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={frontmatter.appStore.label}
+                    title={frontmatter.appStore.label}
+                    data-track-location="case-app-icon"
+                    className="group relative shrink-0 transition hover:-translate-y-0.5 focus-visible:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--ink-primary)]"
+                    style={{ borderRadius: "22.5%" }}
+                  >
+                    <Image
+                      src={frontmatter.appStore.icon}
+                      alt=""
+                      width={112}
+                      height={112}
+                      priority
+                      className="h-[clamp(56px,7.5vw,112px)] w-[clamp(56px,7.5vw,112px)] shadow-[0_6px_20px_rgba(17,17,17,0.18)]"
+                      style={{ borderRadius: "22.5%" }}
+                    />
+                    <span aria-hidden className="absolute -right-2 -top-2 inline-flex h-7 w-7 items-center justify-center rounded-full border border-[color:var(--hairline)] bg-[color:var(--bg-elevated)] text-sm text-[color:var(--ink-primary)] shadow-sm transition group-hover:scale-110">↗</span>
+                  </a>
+                )}
+                <h1
+                  className={`font-serif leading-[0.95] text-[color:var(--ink-primary)] ${
+                    longTitle
+                      ? "max-w-[16ch] text-[length:var(--type-display-l)]"
+                      : "text-[length:var(--type-display-xl)]"
+                  }`}
+                >
+                  <MaskReveal mode="mount" delay={0.1}>
+                    {frontmatter.title}
+                  </MaskReveal>
+                </h1>
+              </div>
               <LensHeadline data={lensData} />
             </div>
             <div className="min-w-0 flex-[1_1_340px]">
@@ -141,7 +166,37 @@ export default async function CaseStudyPage({
             </div>
           </header>
 
-          {frontmatter.heroImage && (
+          {frontmatter.heroCompare ? (
+            <Reveal delay={0.1} className="pb-12">
+              <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+                {frontmatter.heroCompare.map((h, i) => (
+                  <figure key={h.src} className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] border border-[color:var(--hairline)] bg-[color:var(--bg-elevated)]">
+                    <Image
+                      src={h.src}
+                      alt={h.alt}
+                      fill
+                      sizes="(min-width: 1200px) 600px, (min-width: 640px) 46vw, 92vw"
+                      priority={i === 0}
+                      className="object-cover object-[68%_50%]"
+                    />
+                    {h.icon && (
+                      <Image
+                        src={h.icon}
+                        alt=""
+                        width={64}
+                        height={64}
+                        className="absolute left-4 top-4 h-12 w-12 shadow-[0_4px_14px_rgba(0,0,0,0.45)] sm:h-14 sm:w-14"
+                        style={{ borderRadius: "22.5%" }}
+                      />
+                    )}
+                    <figcaption className="absolute bottom-4 left-4 rounded-[var(--radius-pill)] bg-[color:var(--bg-elevated)]/90 px-3 py-1 text-sm font-medium text-[color:var(--ink-primary)] backdrop-blur-sm">
+                      {h.label}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </Reveal>
+          ) : frontmatter.heroImage && (
             <Reveal delay={0.1} className="pb-12">
               <figure className="relative aspect-[16/7] overflow-hidden rounded-[var(--radius-card)] border border-[color:var(--hairline)] bg-[color:var(--bg-elevated)]">
                 <Image

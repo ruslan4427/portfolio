@@ -1,7 +1,7 @@
 ---
 slug: fieldmark
-title: Fieldmark
-tagline: PDF floor plan → live installation checklist. Rejected & resubmitted in 18h.
+title: FieldMark
+tagline: PDF floor plan → live installation checklist. Shipped in a week, then rebuilt from field use.
 role: Personal · solo
 stack:
   - Flutter
@@ -9,25 +9,39 @@ stack:
   - Supabase
   - Firebase
   - Apple Sign-In
+  - PowerSync
 year: "2026"
 status: shipped
 publishedAt: "2026-09-12"
-updatedAt: "2026-10-21"
-readingTime: 4
+updatedAt: "2026-11-29"
+readingTime: 9
 tokenScorecard:
   tokens: 82699812
   complexity: "M"
   modelMix:
     opus: 89
     sonnet: 11
-  duration: "4 days active"
+  duration: "4 days active (1.0 sprint)"
   tier: 1
+appStore:
+  href: https://apps.apple.com/us/app/fieldmark-installation-tracker/id6808874041
+  icon: /case-studies/fieldmark/icon-2.0.png
+  label: FieldMark on the App Store
+heroCompare:
+  - src: /case-studies/fieldmark/hero-1.0.jpg
+    alt: FieldMark 1.0 on an iPhone lying on dark fabric, showing the stock Material "Place Marker" sheet with type and status chips over the SST Willow Creek plan.
+    label: "1.0 · September 2026"
+    icon: /case-studies/fieldmark/icon-1.0.png
+  - src: /case-studies/fieldmark/hero-2.0.jpg
+    alt: The same iPhone on the same fabric showing FieldMark 2.0's Create report sheet with period choices, five status checkboxes and a violet Create PDF button.
+    label: "2.0 · November 2026"
+    icon: /case-studies/fieldmark/icon-2.0.png
 heroImage:
   src: /case-studies/fieldmark/hero.jpg
-  alt: iPhone 15 Pro lying on dark draped fabric at a slight tilt, screen showing the Fieldmark "Place Marker" sheet with defect-type chips, status chips and a blue Place button.
+  alt: iPhone 15 Pro lying on dark draped fabric at a slight tilt, screen showing the FieldMark "Place Marker" sheet with defect-type chips, status chips and a blue Place button.
 ---
 
-**Fieldmark is a Flutter app that turns a PDF floor plan into a live installation checklist — foremen drop numbered pins, installers pick up tasks offline in the field.**
+**FieldMark is a Flutter app that turns a PDF floor plan into a live installation checklist — foremen drop numbered pins, installers pick up tasks offline in the field.**
 
 <StackRow
   items={[
@@ -36,12 +50,13 @@ heroImage:
     { name: "Supabase", slug: "supabase" },
     { name: "Firebase FCM", slug: "firebase" },
     { name: "Apple Sign-In", slug: "apple" },
+    { name: "PowerSync" },
   ]}
   live={{
     label: "App Store",
     href: "https://apps.apple.com/us/app/fieldmark-installation-tracker/id6808874041",
   }}
-  dateRange="2026-09-12 → 2026-09-19"
+  dateRange="2026-09-12 → 2026-11-13"
 />
 
 <ValueStatement eyebrow="Pitch">
@@ -50,11 +65,11 @@ A rejection email became the clearest spec of the sprint. Build 20 bounced, Buil
 
 ## Context
 
-Installer crews (electric, HVAC, low-voltage) work off paper plans and text messages. A foreman marks up a PDF, hands it out, and then chases status by phone all day. Fieldmark makes the same PDF interactive: pins are tasks, tasks have photos and voice notes, status flows back automatically.
+Installer crews (electric, HVAC, low-voltage) work off paper plans and text messages. A foreman marks up a PDF, hands it out, and then chases status by phone all day. FieldMark makes the same PDF interactive: pins are tasks, tasks have photos and voice notes, status flows back automatically.
 
 ## Problem
 
-Existing task apps (Asana, ClickUp, Fieldwire) treat plans as attachments. In practice, installers navigate by *where on the plan* the work is, not by task title. And they lose signal in mechanical rooms. Todo apps don't survive that. Fieldmark starts from the PDF and works offline first.
+Existing task apps (Asana, ClickUp, Fieldwire) treat plans as attachments. In practice, installers navigate by *where on the plan* the work is, not by task title. And they lose signal in mechanical rooms. Todo apps don't survive that. FieldMark starts from the PDF and works offline first.
 
 ## Division of Labor
 
@@ -149,7 +164,7 @@ _feat(auth): switch Sign in with Apple to native ASAuthorization (build 21)_ —
   items={[
     {
       src: "/case-studies/fieldmark/plans-list.png",
-      alt: "Fieldmark plans list inside a project named 'Sst' showing four PDF plans with colored dots indicating marker status: green (done), blue (in progress), orange (needs review), red (blocked).",
+      alt: "FieldMark plans list inside a project named 'Sst' showing four PDF plans with colored dots indicating marker status: green (done), blue (in progress), orange (needs review), red (blocked).",
       width: 1206,
       height: 2622,
       label: "Plans list · marker status at a glance",
@@ -157,7 +172,7 @@ _feat(auth): switch Sign in with Apple to native ASAuthorization (build 21)_ —
     },
     {
       src: "/case-studies/fieldmark/floor-plan-pins.png",
-      alt: "Fieldmark floor plan 'SST Willow Creek — Camera First Floor Plan' with 24 numbered Camera (C) markers placed across rooms — 21 green (done), 3 orange (needs review) — rendered as pins directly on the architectural PDF.",
+      alt: "FieldMark floor plan 'SST Willow Creek — Camera First Floor Plan' with 24 numbered Camera (C) markers placed across rooms — 21 green (done), 3 orange (needs review) — rendered as pins directly on the architectural PDF.",
       width: 1184,
       height: 2574,
       label: "Floor plan · pins live on the PDF",
@@ -165,7 +180,7 @@ _feat(auth): switch Sign in with Apple to native ASAuthorization (build 21)_ —
     },
     {
       src: "/case-studies/fieldmark/place-marker.png",
-      alt: "Place Marker modal in Fieldmark showing marker types (Face Plate, Data Cable, Other, Speaker, Cable Exit, Keystone, Camera, Custom) and status options with a comment field.",
+      alt: "Place Marker modal in FieldMark showing marker types (Face Plate, Data Cable, Other, Speaker, Cable Exit, Keystone, Camera, Custom) and status options with a comment field.",
       width: 1206,
       height: 2622,
       kind: "fieldmark-place-marker",
@@ -251,6 +266,265 @@ _feat(auth): switch Sign in with Apple to native ASAuthorization (build 21)_ —
 
 Build 20 rejected → Build 21 submitted 2026-09-19 → approved and live on the App Store. Three post-launch bugs surfaced on real signups within days (OTP delivery, Delete Account, invitation idempotency across deletion) — all diagnosed root-cause and fixed, documented in `DEVLOG.md` so the next session doesn't re-litigate them.
 
+## After launch — what the field found
+
+1.0 went live on the App Store on 2026-09-22, and we started using it on our own jobs: me and my foreman partner, on real sites, every build. That first stage of field use, about five weeks long, turned up problems no review could have caught. We wrote each one down as it came in, ran an automated UX audit to find the rest systematically, and then worked through them. The result, 2.0.0 (build 55), went live on the App Store on 2026-11-13.
+
+<ActivityChart
+  title="Commit cadence · from the first field reports to 2.0"
+  yAxisLabel="commits per day"
+  phases={[
+    { id: "audit", label: "UX fixes", duration: 6, count: 24, tone: "normal", sub: "10-24 → 10-29" },
+    { id: "model", label: "One model", duration: 4, count: 13, tone: "normal", sub: "10-30 → 11-02" },
+    { id: "redesign", label: "Redesign", duration: 3, count: 30, tone: "high", sub: "11-03 → 11-05" },
+    { id: "offline", label: "Crews + offline", duration: 4, count: 43, tone: "peak", sub: "11-06 → 11-09" },
+    { id: "release", label: "Field test → 2.0", duration: 3, count: 30, tone: "high", sub: "11-10 → 11-12" },
+  ]}
+  markers={[
+    { afterPhase: "redesign", label: "dc30ef6 · redesign merged" },
+    { afterPhase: "release", label: "2.0.0" },
+  ]}
+  caption="The whole 1.0 sprint took 7 commits; the road to 2.0 took 140, from the first fixes (10-24) to the release (11-12). The peak is 11-07: 41 commits in one day, as crew roles and offline mode landed together."
+/>
+
+### Seven problems, on the plan where they happened
+
+This is a real job in FieldMark: the camera first-floor plan of SST Willow Creek, Phase 2, with its installed cameras as the app shows them. The violet numbers are the seven problems, in the same order as the list below. Tap one for what we saw and why; switch to 2.0 for what we changed, with the commits.
+
+<FieldmarkFindings caption="The SST Willow Creek camera plan with its real markers (the 1.0 capture above). Violet is the design system's colour for selection, so the problem tags never read as a status." />
+
+### The seven problems, one by one
+
+The same seven, written out: what went wrong, what we decided, how it was built, and how long it took. Time is measured, not estimated. Hours are active Claude Code session time from the session logs (gaps over 15 minutes don't count); dates and commits come from FieldMark's git log.
+
+<ProblemFixList
+  items={[
+    {
+      title: "Status changes didn't read as saved",
+      problem: "A pin confirmed as Blocked stayed orange, the Not Started colour. “Foreman notified” appeared behind the full-height pin sheet, so people tapped Notify again; I tapped it 5 times myself. Signup with an existing email waited for a code that never came.",
+      solution: "Collect everything first, then fix by severity. A Maestro audit (24 findings), field notes and a user video went into one fix list ranked P0 → P3, and two findings that turned out to be artefacts of how the audit ran were dropped.",
+      implementation: "The missing Blocked case added to the status colours. Confirmations and errors moved inside the sheet. A photo-first Blocked flow. Pinned footers so actions stay above the keyboard on an iPhone SE. Resend cooldown, pending invitations, a pin legend. CI repaired on the way (Flutter pinned, timeouts). Four PRs, re-checked on an iPhone SE simulator by a second agent before merge.",
+      hours: "≈13 h",
+      when: "2026-10-24 → 10-29",
+      commits: 41,
+      hashes: ["769c570", "ddf6f8d"],
+    },
+    {
+      title: "“The plan looks compressed”",
+      problem: "After uploading a floor plan, small labels and dimensions were unreadable at any zoom.",
+      solution: "Find where the pixels are lost before touching the pipeline. The file was fine; the viewer rasterised every page once at 2048 px and zoomed it 8×, about 60 dpi on an A1 sheet.",
+      implementation: "A fast 2048 px preview for the first paint, then the page on screen re-rendered at 4096 px in the background and swapped in without a flicker. An LRU of three sharp pages keeps memory flat on large sets. Wired into all four plan screens and checked on a real A1 plan.",
+      hours: "≈3 h",
+      when: "2026-10-29",
+      commits: 7,
+      hashes: ["0ba7202"],
+    },
+    {
+      title: "Two pin systems that disagreed",
+      problem: "Foreman pins and installer markers were two systems on the same plan, sharing 95% of their behaviour but with their own picker, sheet and access rules. Each role saw a different overlay; every bug was fixed twice.",
+      solution: "One marker model. A marker gets an optional task_id; a task is a container whose status is computed from its markers; both roles get the same screens.",
+      implementation: "A written v2.0 spec first, then one forward migration that copies every pin into markers with its photos, widens the status check and opens the access rules. Then the Marker.taskId model, a markers-for-task provider and Add Marker on the task screen.",
+      hours: "≈3 h",
+      when: "2026-10-30",
+      commits: 12,
+      hashes: ["ef2f9a3", "7008c4d"],
+    },
+    {
+      title: "A generic UI that hid its own actions",
+      problem: "Stock Material 3: outlined boxes looked like text fields and like Cancel, Save sat far from what it saved, and chips broke at four items. After the redesign, the field test found a new task showing the previous task's pins, and buttons the mockups never drew were gone.",
+      solution: "A design system before screens. A written handoff to Claude Design (technicians in gloves, in bright sun; keep the status colours), then 45 mockups on one token file, light and dark, iPhone and iPad, largest text size. The rule for anything not mocked up: a control looks like what it does.",
+      implementation: "Tokens first, then base widgets, then screen by screen, merged as one redesign. The field regressions traced to one cause: the create sheet wrote task_locations while the task screen read markers. Fixed by putting task pins in markers, restoring the dropped actions, and encoding the rules in a fieldmark-ui skill so every later screen follows them.",
+      hours: "≈9 h",
+      when: "2026-11-03 → 11-06",
+      commits: 35,
+      hashes: ["dc30ef6", "919701f"],
+    },
+    {
+      title: "Roles, punch lists and the client's report",
+      problem: "Whoever created a project became its Foreman. There was no way to bring in someone from another crew. Reports numbered items 1, 2, 3 while clients work from their own punch list, so numbers were matched by hand.",
+      solution: "Model the crew: one Foreman and one Installer with equal rights, plus a Helper role per project. Give markers the client's Punch # and Room. Build the report the way a client reads it: plan page by plan page, for any period.",
+      implementation: "Five migrations on production, each dry-run in a transaction that was rolled back, after a full database dump. New row-level security that also closed holes nobody had reported. Punch # and Room fields, and a report sheet with a period chosen by last change: a timestamp written on the phone, so offline edits keep their real time.",
+      hours: "≈7 h",
+      when: "2026-11-07 + 11-11",
+      commits: 28,
+      hashes: ["b753a98", "e04358f", "9ca46d3"],
+    },
+    {
+      title: "No signal on site",
+      problem: "In basements and server rooms the app froze or showed nothing, and a status changed offline never reached the foreman.",
+      solution: "The phone holds the data and the server catches up. PowerSync keeps a SQLite copy scoped by project membership; notifications become rows that sync instead of calls the phone must make online.",
+      implementation: "Four phases in one afternoon: screens read local SQLite; writes queue with ids made on the phone; plans, photos and voice notes download and stay on the device; a database trigger turns a synced notify request into a push. Field test: a task and 4 pins made in airplane mode arrived seconds after the signal came back.",
+      hours: "≈4 h",
+      when: "2026-11-07, 13:02 → 18:24",
+      commits: 23,
+      hashes: ["a00bd6e", "569002d"],
+    },
+    {
+      title: "“It crashes on weak signal”",
+      problem: "On weak LTE the 2.0 candidate crashed 4 times, photos didn't load and a plan showed “Page 5 of 1”.",
+      solution: "Read the crash logs from the device before guessing. All four were one exception on a keyboard key press: iOS 26.6 loading a legacy storyboard key for its shortcut menu. The network was a coincidence.",
+      implementation: "The legacy Info.plist key removed. The weak-signal problems fixed on their own: download timeouts, retried page renders, media fetched in the background. The same evening, 8 TestFlight builds (37 → 44) went out as fixes landed.",
+      hours: "≈2 h",
+      when: "2026-11-10, 19:30 → 21:55",
+      commits: 18,
+      hashes: ["e50dd2f"],
+    },
+  ]}
+  caption="≈42 hours of active sessions in total, including 1.6 h for the release itself. Field testing on site isn't counted: that was our own time on real jobs."
+/>
+
+### How long it took, and what changed
+
+<ImpactStats
+  columns={3}
+  items={[
+    { value: "20 days", label: "First field fix → 2.0 live" },
+    { value: "≈42 h", label: "Active Claude Code sessions" },
+    { value: "34", label: "TestFlight builds, 22 → 55" },
+  ]}
+/>
+
+<CompareGrid
+  columns={[
+    { name: "1.0", price: "launch", verdict: "built from a spec" },
+    { name: "2.0", price: "rebuild", verdict: "built from field use", highlight: true },
+  ]}
+  rows={[
+    { label: "First commit → live on the App Store", values: ["10 days (09-12 → 09-22)", "20 days (10-24 → 11-13)"] },
+    { label: "Commits", values: ["7", "140"] },
+    { label: "Active Claude Code hours", values: ["not fully logged", "≈42 h"] },
+    { label: "Problem → fixed build", values: ["≈18 h (rejection → build 21)", "≈30 min (build 37 → crash-fixed 38)"] },
+    { label: "Biggest single change", values: ["native Sign in with Apple, 5 files", "offline mode, one afternoon"] },
+  ]}
+  caption="Same product, same developer. What changed between the columns is how the work was organised: the second time, field reports went straight into a loop that ends in a build on my phone."
+/>
+
+The number that matters most isn't the total. It's the loop: a problem seen on site, fixed, and back on the phone as a TestFlight build before the next shift. On 2026-11-10 that loop ran 8 times in one evening: builds 37 → 44 in under 2½ hours. Offline mode went from a written plan to a field-testable build (2.0.0 build 36) in 5½ hours. App Review approved 2.0 the day after submission.
+
+### The AI toolchain
+
+<NumberedCards
+  columns={2}
+  items={[
+    { title: "Claude Code: the builder", body: "≈640 prompts over ≈42 active hours: specs, migrations, Flutter code, tests, TestFlight builds, and a DEVLOG entry after every change. It also pulled the crash logs off the iPhone, read the OTP codes from Gmail during the audit, and checked App Store processing, so none of that waited on me." },
+    { title: "Claude Design: the designer", body: "Turned a written handoff into a design system (tokens for light and dark) and 45 mockups, including iPad and the largest text size. A fieldmark-ui skill then made Claude Code apply the same rules to every screen the mockups didn't draw." },
+    { title: "Gemini CLI: the tester", body: "Ran as an independent QA agent on an iPhone SE simulator: it executed the round-2 audit and checked PR test lists before merge, committing its results to a separate ux-test branch. A second model catches what the first one is sure it fixed." },
+    { title: "Maestro + the DEVLOG: the memory", body: "Maestro scripted the five core flows for the audit, scored against Nielsen's heuristics. The DEVLOG (2,000+ lines of Problem → Decision → Result → Lesson) is what let each new session start from the last one instead of from scratch." },
+  ]}
+/>
+
+My part didn't shrink, it moved: deciding, testing on site, and saying no. The roles decision, Punch # and Room, "one Save at the bottom" in the marker sheet and "one block per plan page" in the report were all calls made from the field, written into the DEVLOG by name.
+
+### The architecture, before and after
+
+Most of the seven traced back to one fact: in 1.0 the phone was a window onto the server. In 2.0 the phone holds the data, and the server catches up.
+
+<FlowSchema
+  title="1.0 → 2.0 · where the truth lives"
+  rows={[
+    {
+      label: "1.0 — every screen asks the server",
+      tone: "before",
+      meta: "2026-09-22 · build 21",
+      diagram: {
+        width: 996,
+        height: 240,
+        nodes: [
+          { id: "b-crew", shape: "role", icon: "user", label: "Installer", x: 90, y: 120 },
+          { id: "b-read", shape: "process", icon: "cloud", label: "Screen reads server", sub: "every open, every PDF", x: 290, y: 120 },
+          { id: "b-sig", shape: "action", icon: "warning", label: "Signal?", sub: "basement", x: 490, y: 120 },
+          { id: "b-two", shape: "event", icon: "database", label: "Two pin tables", sub: "task_locations · markers", x: 690, y: 120 },
+          { id: "b-frozen", shape: "event", icon: "warning", label: "Frozen screen", sub: "no notify sent", x: 890, y: 120, color: "danger", outcome: "denied" },
+        ],
+        edges: [
+          { from: "b-crew", to: "b-read" },
+          { from: "b-read", to: "b-sig" },
+          { from: "b-sig", to: "b-two", label: "yes" },
+          { from: "b-sig", to: "b-frozen", label: "no", color: "danger" },
+        ],
+      },
+    },
+    {
+      label: "2.0 — the phone holds the data, the server catches up",
+      tone: "after",
+      meta: "2026-11-07 → 11-12 · a00bd6e → 4d753ab",
+      diagram: {
+        width: 996,
+        height: 240,
+        nodes: [
+          { id: "a-crew", shape: "role", icon: "user", label: "Installer", x: 90, y: 120 },
+          { id: "a-local", shape: "event", icon: "database", label: "SQLite on phone", sub: "PowerSync copy", x: 290, y: 120 },
+          { id: "a-queue", shape: "event", icon: "database", label: "Upload queue", sub: "waits for signal", x: 490, y: 120 },
+          { id: "a-one", shape: "event", icon: "database", label: "One markers table", sub: "task_id · crew RLS", x: 690, y: 120 },
+          { id: "a-ok", shape: "event", icon: "check", label: "Foreman notified", sub: "request row → push", x: 890, y: 120, color: "success", outcome: "approved" },
+        ],
+        edges: [
+          { from: "a-crew", to: "a-local" },
+          { from: "a-local", to: "a-queue" },
+          { from: "a-queue", to: "a-one", style: "dashed", label: "when online" },
+          { from: "a-one", to: "a-ok", color: "success" },
+        ],
+      },
+    },
+  ]}
+  caption="1.0 needed signal to show anything and to tell anyone. 2.0 writes on the phone first, syncs when there's any signal, and sends notifications as rows that travel with the data, so an offline status change still reaches the foreman."
+/>
+
+### A new role: the helper
+
+In 1.0, a role was whoever created the project. That made me the "Foreman" of my partner's job and left no way to bring in someone from another crew. 2.0 models the crew itself: one Foreman and one Installer with equal rights, who own their projects. Anyone else joins a single project as a **Helper**: they see everything on it and work only on the tasks assigned to them. The access rules were rewritten in the database, not in the app, and the rewrite closed holes nobody had reported, such as anyone being able to add themselves to a project as Foreman.
+
+<CompareGrid
+  columns={[
+    { name: "Foreman", price: "1.0", verdict: "whoever created the project" },
+    { name: "Installer", price: "1.0", verdict: "invited to one project" },
+    { name: "Crew", price: "2.0", verdict: "Foreman + Installer, equal" },
+    { name: "Helper", price: "2.0 · new", verdict: "from another crew", highlight: true },
+  ]}
+  rows={[
+    { label: "Role comes from", values: ["creating it", "an invite", "the crew", "a project invite"] },
+    { label: "Sees the whole project", values: [true, true, true, true] },
+    { label: "Uploads plans", values: [true, false, true, false] },
+    { label: "Works on tasks", values: [true, true, true, "assigned only"] },
+    { label: "Owns the project", values: [true, false, true, false] },
+  ]}
+  caption="Roles in 1.0 followed authorship. 2.0 enforces the crew and the helper in the database's row-level security, so the rule holds whatever the app does."
+/>
+
+### 2.0, as shipped
+
+<PhoneRow
+  items={[
+    {
+      src: "/case-studies/fieldmark/v2/task_detail.png",
+      alt: "FieldMark 2.0 task 'Install IP cameras, Level 2' with a red Blocked status set by its markers, 2 of 5 markers done, assignee, due date, description, one plan page with status counts, and Voice note and Photo buttons.",
+      width: 1206,
+      height: 2622,
+      label: "Task · status set by its markers",
+      kind: "fieldmark-task-v2",
+    },
+    {
+      src: "/case-studies/fieldmark/v2/plan.png",
+      alt: "FieldMark 2.0 plan viewer on the SST Willow Creek camera first-floor plan, page 3 of 13 with 24 markers (21 done, 3 needs review) and status filter chips.",
+      width: 1206,
+      height: 2622,
+      label: "Plan · status filters",
+      kind: "fieldmark-plan-v2",
+    },
+    {
+      src: "/case-studies/fieldmark/v2/report.png",
+      alt: "FieldMark 2.0 Create report sheet with a period choice, five status checkboxes and a Create PDF button.",
+      width: 1206,
+      height: 2622,
+      label: "Report · period and statuses",
+      kind: "fieldmark-report-v2",
+    },
+  ]}
+  caption="Compare with the 1.0 screens above: one violet accent, status as icon + word, and a task's status computed from its markers. Rebuilt on the designer's tokens: task and report from the App Store captures, the plan on the real SST Willow Creek job. Tap one to open it full screen."
+/>
+
+FieldMark 2.0 has been live on the App Store since 2026-11-13, with a minimum of iOS 16; iPhones on iOS 15 keep 1.0. Ask AI on the plan is out of the 2.0 store listing until its API credits are topped up.
+
 ## Reflection
 
 <Pullquote attribution="Lesson from the Apple Sign-In rewrite">
@@ -259,10 +533,28 @@ Rejection emails are the best specs. Guideline 2.1(a) with the reviewer's screen
 
 1. **A DEVLOG that captures *why* survives context resets.** Claude Code hits context limits mid-project; DEVLOG is what lets the next session pick up without me re-explaining.
 2. **Automating the boring future task pays off before the future arrives.** The 6-month Apple secret rotation script was written the same day as the auth pivot — because the pivot's context was the only time I'd remember to.
+3. **The field is a stricter reviewer than Apple.** Review checks the screen you built; crews use the one you forgot. Every 2.0 problem above came from real use, not from a spec.
+4. **Make offline a data problem.** The offline bugs that mattered went away when a side effect became a row that syncs.
 
 <TechNotes
   title="For engineers — go deeper"
   items={[
+    {
+      kind: "docs",
+      label: "PowerSync",
+      title: "Offline-first sync for Postgres",
+      description:
+        "The SQLite-on-device layer behind 2.0: Sync Streams scope each user's data by project membership.",
+      href: "https://docs.powersync.com/",
+    },
+    {
+      kind: "tool",
+      label: "Maestro",
+      title: "Mobile UI flows for the UX audit",
+      description:
+        "The scenario runner behind the 24-finding audit. Useful, as long as you remember it reinstalls the app.",
+      href: "https://maestro.mobile.dev/",
+    },
     {
       kind: "docs",
       label: "ASAuthorization",
@@ -292,7 +584,7 @@ Rejection emails are the best specs. Guideline 2.1(a) with the reviewer's screen
       label: "Riverpod",
       title: "Async notifier + codegen state model",
       description:
-        "Why Fieldmark picked Riverpod over Bloc — code-generated providers, async notifier pattern, less boilerplate on solo velocity.",
+        "Why FieldMark picked Riverpod over Bloc — code-generated providers, async notifier pattern, less boilerplate on solo velocity.",
       href: "https://riverpod.dev/docs/concepts/about_code_generation",
     },
     {
@@ -308,7 +600,7 @@ Rejection emails are the best specs. Guideline 2.1(a) with the reviewer's screen
       label: "connectivity_plus",
       title: "Online/offline queue signal for Flutter",
       description:
-        "The signal source for Fieldmark's offline-first queue — mechanical rooms lose signal, but the app keeps accepting pins.",
+        "The signal source for FieldMark's offline-first queue — mechanical rooms lose signal, but the app keeps accepting pins.",
       href: "https://pub.dev/packages/connectivity_plus",
     },
   ]}

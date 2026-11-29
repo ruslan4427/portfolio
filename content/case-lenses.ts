@@ -87,7 +87,7 @@ export const caseLenses: Record<string, CaseLensData> = {
       },
       hiring: {
         headline: "A solo build that keeps its own memory: every decision dated, every rule earned.",
-        stats: [s("DEVLOG entries", "88"), s("Promoted", "14.8%"), s("Active days", "27"), s("Case studies", "6")],
+        stats: [s("DEVLOG entries", "89"), s("Promoted", "14.6%"), s("Active days", "27"), s("Case studies", "6")],
       },
       engineer: {
         headline: "A persistence layer for a stateless model: typed memory, a one-line index, a promotion gate.",
@@ -126,26 +126,26 @@ export const caseLenses: Record<string, CaseLensData> = {
     },
   },
   fieldmark: {
-    statusLabel: "Shipped · App Store",
+    statusLabel: "Shipped · 2.0 on the App Store",
     glance: {
       problem:
-        "Installer crews work off paper plans and texts; the foreman chases status by phone all day, and signal dies in mechanical rooms.",
-      outcome: "The PDF becomes the task list — pins are tasks, and it works offline.",
-      time: "7 days",
-      timeNote: "empty repo → App Store · live with 3 foreman crews",
+        "Installer crews work off paper plans and texts, and sites have no signal. 1.0 shipped fast; the field found what it got wrong.",
+      outcome: "2.0: one marker model, a full redesign, and an app that works offline, each tested on site.",
+      time: "1.0 in 7 days",
+      timeNote: "2.0 three weeks later · TestFlight builds 22 → 55",
     },
     lenses: {
       founder: {
-        headline: "Your PDF floor plan becomes a live checklist — pins are tasks, and it works with no signal.",
-        stats: [s("To App Store", "7 days"), s("Crews live", "3"), s("Fix after rejection", "18 h"), s("Offline", "yes")],
+        headline: "Your PDF floor plan becomes a checklist that works with no signal, and a report your client can read.",
+        stats: [s("1.0 to App Store", "7 days"), s("TestFlight builds", "34"), s("Offline", "yes"), s("Report", "by plan page")],
       },
       hiring: {
-        headline: "Empty repo to App Store in 7 days, through a rejection, now used by real crews.",
-        stats: [s("Days to ship", "7"), s("Crews", "3"), s("Bugs fixed", "3 / 3"), s("Rejections", "1 → fixed")],
+        headline: "Shipped 1.0 in a week, then rebuilt it into 2.0 from field feedback.",
+        stats: [s("Commits to 2.0", "140"), s("Audit findings", "24"), s("Mockups", "45"), s("Release", "2.0.0")],
       },
       engineer: {
-        headline: "Offline-first Flutter, crew-scoped RLS, and a native Sign in with Apple rewrite in five files.",
-        stats: [s("Tokens", "~82.7M"), s("Model", "Opus 89%"), s("Files changed", "5"), s("Active days", "4")],
+        headline: "Offline-first Flutter on PowerSync, crew-scoped RLS migrated on production, notifications as synced rows.",
+        stats: [s("Offline phases", "4"), s("Migrations", "14"), s("Builds", "22 → 55"), s("1.0 tokens", "~82.7M")],
       },
     },
   },

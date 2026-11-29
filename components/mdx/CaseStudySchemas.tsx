@@ -20,6 +20,9 @@ import {
 import { FieldmarkFloorPlan } from "@/components/mdx/phones/FieldmarkFloorPlan";
 import { FieldmarkPlaceMarker } from "@/components/mdx/phones/FieldmarkPlaceMarker";
 import { FieldmarkPlansList } from "@/components/mdx/phones/FieldmarkPlansList";
+import { FieldmarkPlanV2 } from "@/components/mdx/phones/FieldmarkPlanV2";
+import { FieldmarkTaskV2 } from "@/components/mdx/phones/FieldmarkTaskV2";
+import { FieldmarkReportV2 } from "@/components/mdx/phones/FieldmarkReportV2";
 import { LexoraLogin } from "@/components/mdx/phones/LexoraLogin";
 import { LexoraPlayer } from "@/components/mdx/phones/LexoraPlayer";
 import { LexoraPlaylists } from "@/components/mdx/phones/LexoraPlaylists";
@@ -250,6 +253,9 @@ const PHONE_COMPONENTS: Record<string, () => React.ReactNode> = {
   "fieldmark-floor-plan": () => <FieldmarkFloorPlan />,
   "fieldmark-place-marker": () => <FieldmarkPlaceMarker />,
   "fieldmark-plans-list": () => <FieldmarkPlansList />,
+  "fieldmark-plan-v2": () => <FieldmarkPlanV2 />,
+  "fieldmark-task-v2": () => <FieldmarkTaskV2 />,
+  "fieldmark-report-v2": () => <FieldmarkReportV2 />,
   "lexora-login": () => <LexoraLogin />,
   "lexora-player": () => <LexoraPlayer />,
   "lexora-playlists": () => <LexoraPlaylists />,

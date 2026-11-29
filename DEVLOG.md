@@ -2910,3 +2910,59 @@ Root cause found on the way: `MaskReveal` in-view mode watched the inner span, w
 **Lesson:** In Next 16, a page with `loading.tsx` has already sent 200 by the time `notFound()` runs. Decide what's a 404 at the route level (`dynamicParams = false`), not in the page body.
 
 ---
+
+## 2026-11-29 — FieldMark case: the 1.0 → 2.0 story (spec 35)
+
+**Problem:** The FieldMark case told only the 1.0 week: the Apple rejection and the native Sign in with Apple fix. Since then the app went through a full review and a rebuild, released as 2.0.0 (build 55) on 2026-11-12, and the case said none of it. Source material: FieldMark's own DEVLOG (2,075 lines), the v2.0 spec, the redesign handoff, 45 mockups and the git log.
+
+**Decision:** Continue the case, don't rewrite it. A first draft recast everything as "Iterations 0–5", and Ruslan rejected it: the 1.0 story stays, and the case goes on from where it ended. After its Results, a new "After launch — what the field found" chapter has seven problems from the first stage of field use with real users, each as BeforeAfter (the problem → the fix) + Lesson, then 2.0 as shipped. This is the "versioned case" variant in the case rulebook. Brand spelled FieldMark, as in the app. Numbers quoted from the FieldMark repo:
+- 140 commits from the audit (2026-10-24) to the release (2026-11-12), against 7 for the 1.0 sprint, with 41 commits on 2026-11-07;
+- a Maestro UX audit with 24 findings;
+- Claude Design's 45 mockups;
+- 34 TestFlight builds (22 → 55);
+- 14 migration files;
+- 4 offline phases;
+- an airplane-mode test with a task and 4 pins;
+- a field test where the app crashed 4 times, all from one iOS 26.6 keyboard exception.
+
+The 1.0 token scorecard stays, labelled as the 1.0 sprint. No 2.0 token data exists.
+
+**Result:** The case reads as the 1.0 week, then what the field found:
+- status that didn't look saved;
+- blurry plans;
+- two pin systems;
+- a UI that hid its actions;
+- roles and punch lists;
+- no signal on site;
+- a misdiagnosed crash.
+
+Then 2.0 as shipped, with 2.0 App Store captures to compare against the 1.0 screens above. Second pass (Ruslan: more detail, interactive, show the architecture change and the new role, use the designer's repository, animate the screens, use the plan with pins):
+- `FieldmarkFindings` puts the seven problems as markers on the app's own Level 2 plan: colour = what the problem did to the work in 1.0, a 1.0/2.0 switch turns them Done, a tap opens saw / why / did / commits / lesson, and a text fallback lists all seven;
+- the architecture change is a two-row FlowSchema;
+- the Foreman/Installer → Crew + new Helper role change is a CompareGrid;
+- the three 2.0 screens are animated SVG reconstructions on the designer's tokens (`~/fieldmark/docs/design-system`, branch `design-system`, made with Claude Design), with the plan's 12 markers copied from the capture. Manrope is replaced by the system sans, because the portfolio allows two web fonts.
+
+Third pass (Ruslan: how many hours, how much faster, which AI tools and how they helped, the problems as a numbered list with problem → solution → implementation → time). Every time figure is measured:
+
+- Active Claude Code session time in FieldMark's session logs (gaps over 15 min excluded) is ≈42 h for 2.0: 42.3 h from 2026-10-24 to 2026-11-12, with ≈640 prompts. Per problem:
+  - status/UX ≈13 h (41 commits);
+  - plan sharpness ≈3 h (7);
+  - one model ≈3 h (12);
+  - redesign + field regressions ≈9 h (35);
+  - roles/punch/report ≈7 h (28);
+  - offline ≈4 h (23), 13:02 → 18:24 on 2026-11-07;
+  - crash evening ≈2 h (18), with 8 builds 37 → 44 in under 2½ hours;
+  - the release 1.6 h.
+- 1.0 went live 2026-09-22 (10 days from the first commit). 2.0 went live 2026-11-13 (App Store lookup API), 20 days after the first field fix.
+- Tools: Claude Code (builder), Claude Design + the fieldmark-ui skill (design), Gemini CLI (independent QA on an iPhone SE simulator, ux-test branch), Maestro + the DEVLOG.
+
+There's no "without AI" figure. No such baseline was measured, so the case shows the loop speed instead of an invented saving.
+
+Fourth pass (Ruslan):
+- The App Store icon now sits before the title, as a link (new `appStore` frontmatter).
+- The hero is a 1.0 | 2.0 pair (new `heroCompare`), each half carrying its own app icon from git (before and after ef3b668). Image generation is at `limit: 0` on the free tier, so the 2.0 photo is the same hero with the real 2.0 report capture perspective-warped onto the screen.
+- The findings map and the animated 2.0 plan now use the real SST Willow Creek camera plan (page 3 of 13, 24 markers: 21 done, 3 needs review). The card, the lens copy and the stack (PowerSync replaces FCM in the headline stack) were updated to match.
+
+**Lesson:** A product case should age with the product. Here the second version's story (field tests, false audit findings, a misdiagnosed crash) is stronger than the launch story, and it was only tellable because the repo kept a DEVLOG as it went.
+
+---

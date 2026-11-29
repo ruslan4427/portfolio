@@ -63,6 +63,10 @@ export type CaseStudyFrontmatter = {
   supportingArtifacts?: Artifact[];
   devlogRefs?: DevlogRef[];
   heroImage?: HeroImage;
+  /** Shipped app: icon before the title, linking to the store (spec 35). */
+  appStore?: { href: string; icon: string; label: string };
+  /** Two versions side by side instead of one hero (spec 35, FieldMark 1.0 → 2.0). */
+  heroCompare?: { src: string; alt: string; label: string; icon?: string }[];
   tokenScorecard?: TokenScorecard;
 };
 

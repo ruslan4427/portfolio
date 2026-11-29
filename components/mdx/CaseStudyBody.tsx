@@ -23,6 +23,8 @@ import {
   ValueStatement,
 } from "./CaseStudyVisuals";
 import { mdxComponents } from "./MdxComponents";
+import { FieldmarkFindings } from "./FieldmarkFindings";
+import { ProblemFixList } from "./ProblemFixList";
 
 export function CaseStudyBody({ source }: { source: string }) {
   return (
@@ -39,6 +41,8 @@ export function CaseStudyBody({ source }: { source: string }) {
         Figure,
         ActivityChart,
         CompareGrid,
+        FieldmarkFindings,
+        ProblemFixList,
         Diagram,
         FlowSchema,
         PaybackBar,

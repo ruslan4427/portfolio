@@ -7,8 +7,8 @@ const IOS_FONT =
 
 // Pin positions extracted from floor-plan-pins.png via image analysis (24 pins, 21 green + 3 red).
 // Sorted by Y so the stagger reads top-to-bottom like a wave.
-type PinSpec = { x: number; y: number; color: "green" | "red" };
-const PINS: PinSpec[] = [
+export type PinSpec = { x: number; y: number; color: "green" | "red" };
+export const PINS: PinSpec[] = [
   { x: 211.2, y: 337.1, color: "green" },
   { x: 269.1, y: 405.5, color: "green" },
   { x: 316.6, y: 408.4, color: "green" },
