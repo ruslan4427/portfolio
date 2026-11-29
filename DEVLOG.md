@@ -2940,7 +2940,23 @@ Then 2.0 as shipped, with 2.0 App Store captures to compare against the 1.0 scre
 - `FieldmarkFindings` puts the seven problems as markers on the app's own Level 2 plan: colour = what the problem did to the work in 1.0, a 1.0/2.0 switch turns them Done, a tap opens saw / why / did / commits / lesson, and a text fallback lists all seven;
 - the architecture change is a two-row FlowSchema;
 - the Foreman/Installer → Crew + new Helper role change is a CompareGrid;
-- the three 2.0 screens are animated SVG reconstructions on the designer's tokens (`~/fieldmark/docs/design-system`, branch `design-system`, made with Claude Design), with the plan's 12 markers copied from the capture. Manrope is replaced by the system sans, because the portfolio allows two web fonts. The card, the lens copy and the stack (PowerSync replaces FCM in the headline stack) were updated to match.
+- the three 2.0 screens are animated SVG reconstructions on the designer's tokens (`~/fieldmark/docs/design-system`, branch `design-system`, made with Claude Design), with the plan's 12 markers copied from the capture. Manrope is replaced by the system sans, because the portfolio allows two web fonts.
+
+Third pass (Ruslan: how many hours, how much faster, which AI tools and how they helped, the problems as a numbered list with problem → solution → implementation → time). Every time figure is measured:
+
+- Active Claude Code session time in FieldMark's session logs (gaps over 15 min excluded) is ≈42 h for 2.0: 42.3 h from 2026-10-24 to 2026-11-12, with ≈640 prompts. Per problem:
+  - status/UX ≈13 h (41 commits);
+  - plan sharpness ≈3 h (7);
+  - one model ≈3 h (12);
+  - redesign + field regressions ≈9 h (35);
+  - roles/punch/report ≈7 h (28);
+  - offline ≈4 h (23), 13:02 → 18:24 on 2026-11-07;
+  - crash evening ≈2 h (18), with 8 builds 37 → 44 in under 2½ hours;
+  - the release 1.6 h.
+- 1.0 went live 2026-09-22 (10 days from the first commit). 2.0 went live 2026-11-13 (App Store lookup API), 20 days after the first field fix.
+- Tools: Claude Code (builder), Claude Design + the fieldmark-ui skill (design), Gemini CLI (independent QA on an iPhone SE simulator, ux-test branch), Maestro + the DEVLOG.
+
+There's no "without AI" figure. No such baseline was measured, so the case shows the loop speed instead of an invented saving. The card, the lens copy and the stack (PowerSync replaces FCM in the headline stack) were updated to match.
 
 **Lesson:** A product case should age with the product. Here the second version's story (field tests, false audit findings, a misdiagnosed crash) is stronger than the launch story, and it was only tellable because the repo kept a DEVLOG as it went.
 

@@ -43,7 +43,7 @@ heroImage:
     label: "App Store",
     href: "https://apps.apple.com/us/app/fieldmark-installation-tracker/id6808874041",
   }}
-  dateRange="2026-09-12 → 2026-11-12"
+  dateRange="2026-09-12 → 2026-11-13"
 />
 
 <ValueStatement eyebrow="Pitch">
@@ -255,7 +255,7 @@ Build 20 rejected → Build 21 submitted 2026-09-19 → approved and live on the
 
 ## After launch — what the field found
 
-1.0 went live on the App Store on 2026-09-22, and we started using it on our own jobs: me and my foreman partner, on real sites, every build. That first stage of field use, about five weeks long, turned up problems no review could have caught. We wrote each one down as it came in, ran an automated UX audit to find the rest systematically, and then worked through them. The result shipped as 2.0.0 (build 55) on 2026-11-12.
+1.0 went live on the App Store on 2026-09-22, and we started using it on our own jobs: me and my foreman partner, on real sites, every build. That first stage of field use, about five weeks long, turned up problems no review could have caught. We wrote each one down as it came in, ran an automated UX audit to find the rest systematically, and then worked through them. The result, 2.0.0 (build 55), went live on the App Store on 2026-11-13.
 
 <ActivityChart
   title="Commit cadence · from the first field reports to 2.0"
@@ -279,6 +279,128 @@ Build 20 rejected → Build 21 submitted 2026-09-19 → approved and live on the
 Every problem we hit is a marker below, on the same plan the app shows. Its colour says what it did to the work in 1.0: red stopped work, amber misled people, grey slowed every fix. Tap a marker for what we saw and why; switch to 2.0 for what we changed, with the commits.
 
 <FieldmarkFindings caption="The plan is FieldMark 2.0's own Level 2 low-voltage sheet. Marker colours and shapes follow the app's design system." />
+
+### The seven problems, one by one
+
+The same seven, written out: what went wrong, what we decided, how it was built, and how long it took. Time is measured, not estimated. Hours are active Claude Code session time from the session logs (gaps over 15 minutes don't count); dates and commits come from FieldMark's git log.
+
+<ProblemFixList
+  items={[
+    {
+      title: "Status changes didn't read as saved",
+      problem: "A pin confirmed as Blocked stayed orange, the Not Started colour. “Foreman notified” appeared behind the full-height pin sheet, so people tapped Notify again; I tapped it 5 times myself. Signup with an existing email waited for a code that never came.",
+      solution: "Collect everything first, then fix by severity. A Maestro audit (24 findings), field notes and a user video went into one fix list ranked P0 → P3, and two findings that turned out to be artefacts of how the audit ran were dropped.",
+      implementation: "The missing Blocked case added to the status colours. Confirmations and errors moved inside the sheet. A photo-first Blocked flow. Pinned footers so actions stay above the keyboard on an iPhone SE. Resend cooldown, pending invitations, a pin legend. CI repaired on the way (Flutter pinned, timeouts). Four PRs, re-checked on an iPhone SE simulator by a second agent before merge.",
+      hours: "≈13 h",
+      when: "2026-10-24 → 10-29",
+      commits: 41,
+      hashes: ["769c570", "ddf6f8d"],
+    },
+    {
+      title: "“The plan looks compressed”",
+      problem: "After uploading a floor plan, small labels and dimensions were unreadable at any zoom.",
+      solution: "Find where the pixels are lost before touching the pipeline. The file was fine; the viewer rasterised every page once at 2048 px and zoomed it 8×, about 60 dpi on an A1 sheet.",
+      implementation: "A fast 2048 px preview for the first paint, then the page on screen re-rendered at 4096 px in the background and swapped in without a flicker. An LRU of three sharp pages keeps memory flat on large sets. Wired into all four plan screens and checked on a real A1 plan.",
+      hours: "≈3 h",
+      when: "2026-10-29",
+      commits: 7,
+      hashes: ["0ba7202"],
+    },
+    {
+      title: "Two pin systems that disagreed",
+      problem: "Foreman pins and installer markers were two systems on the same plan, sharing 95% of their behaviour but with their own picker, sheet and access rules. Each role saw a different overlay; every bug was fixed twice.",
+      solution: "One marker model. A marker gets an optional task_id; a task is a container whose status is computed from its markers; both roles get the same screens.",
+      implementation: "A written v2.0 spec first, then one forward migration that copies every pin into markers with its photos, widens the status check and opens the access rules. Then the Marker.taskId model, a markers-for-task provider and Add Marker on the task screen.",
+      hours: "≈3 h",
+      when: "2026-10-30",
+      commits: 12,
+      hashes: ["ef2f9a3", "7008c4d"],
+    },
+    {
+      title: "A generic UI that hid its own actions",
+      problem: "Stock Material 3: outlined boxes looked like text fields and like Cancel, Save sat far from what it saved, and chips broke at four items. After the redesign, the field test found a new task showing the previous task's pins, and buttons the mockups never drew were gone.",
+      solution: "A design system before screens. A written handoff to Claude Design (technicians in gloves, in bright sun; keep the status colours), then 45 mockups on one token file, light and dark, iPhone and iPad, largest text size. The rule for anything not mocked up: a control looks like what it does.",
+      implementation: "Tokens first, then base widgets, then screen by screen, merged as one redesign. The field regressions traced to one cause: the create sheet wrote task_locations while the task screen read markers. Fixed by putting task pins in markers, restoring the dropped actions, and encoding the rules in a fieldmark-ui skill so every later screen follows them.",
+      hours: "≈9 h",
+      when: "2026-11-03 → 11-06",
+      commits: 35,
+      hashes: ["dc30ef6", "919701f"],
+    },
+    {
+      title: "Roles, punch lists and the client's report",
+      problem: "Whoever created a project became its Foreman. There was no way to bring in someone from another crew. Reports numbered items 1, 2, 3 while clients work from their own punch list, so numbers were matched by hand.",
+      solution: "Model the crew: one Foreman and one Installer with equal rights, plus a Helper role per project. Give markers the client's Punch # and Room. Build the report the way a client reads it: plan page by plan page, for any period.",
+      implementation: "Five migrations on production, each dry-run in a transaction that was rolled back, after a full database dump. New row-level security that also closed holes nobody had reported. Punch # and Room fields, and a report sheet with a period chosen by last change: a timestamp written on the phone, so offline edits keep their real time.",
+      hours: "≈7 h",
+      when: "2026-11-07 + 11-11",
+      commits: 28,
+      hashes: ["b753a98", "e04358f", "9ca46d3"],
+    },
+    {
+      title: "No signal on site",
+      problem: "In basements and server rooms the app froze or showed nothing, and a status changed offline never reached the foreman.",
+      solution: "The phone holds the data and the server catches up. PowerSync keeps a SQLite copy scoped by project membership; notifications become rows that sync instead of calls the phone must make online.",
+      implementation: "Four phases in one afternoon: screens read local SQLite; writes queue with ids made on the phone; plans, photos and voice notes download and stay on the device; a database trigger turns a synced notify request into a push. Field test: a task and 4 pins made in airplane mode arrived seconds after the signal came back.",
+      hours: "≈4 h",
+      when: "2026-11-07, 13:02 → 18:24",
+      commits: 23,
+      hashes: ["a00bd6e", "569002d"],
+    },
+    {
+      title: "“It crashes on weak signal”",
+      problem: "On weak LTE the 2.0 candidate crashed 4 times, photos didn't load and a plan showed “Page 5 of 1”.",
+      solution: "Read the crash logs from the device before guessing. All four were one exception on a keyboard key press: iOS 26.6 loading a legacy storyboard key for its shortcut menu. The network was a coincidence.",
+      implementation: "The legacy Info.plist key removed. The weak-signal problems fixed on their own: download timeouts, retried page renders, media fetched in the background. The same evening, 8 TestFlight builds (37 → 44) went out as fixes landed.",
+      hours: "≈2 h",
+      when: "2026-11-10, 19:30 → 21:55",
+      commits: 18,
+      hashes: ["e50dd2f"],
+    },
+  ]}
+  caption="≈42 hours of active sessions in total, including 1.6 h for the release itself. Field testing on site isn't counted: that was our own time on real jobs."
+/>
+
+### How long it took, and what changed
+
+<ImpactStats
+  columns={3}
+  items={[
+    { value: "20 days", label: "First field fix → 2.0 live" },
+    { value: "≈42 h", label: "Active Claude Code sessions" },
+    { value: "34", label: "TestFlight builds, 22 → 55" },
+  ]}
+/>
+
+<CompareGrid
+  columns={[
+    { name: "1.0", price: "launch", verdict: "built from a spec" },
+    { name: "2.0", price: "rebuild", verdict: "built from field use", highlight: true },
+  ]}
+  rows={[
+    { label: "First commit → live on the App Store", values: ["10 days (09-12 → 09-22)", "20 days (10-24 → 11-13)"] },
+    { label: "Commits", values: ["7", "140"] },
+    { label: "Active Claude Code hours", values: ["not fully logged", "≈42 h"] },
+    { label: "Problem → fixed build", values: ["≈18 h (rejection → build 21)", "≈30 min (build 37 → crash-fixed 38)"] },
+    { label: "Biggest single change", values: ["native Sign in with Apple, 5 files", "offline mode, one afternoon"] },
+  ]}
+  caption="Same product, same developer. What changed between the columns is how the work was organised: the second time, field reports went straight into a loop that ends in a build on my phone."
+/>
+
+The number that matters most isn't the total. It's the loop: a problem seen on site, fixed, and back on the phone as a TestFlight build before the next shift. On 2026-11-10 that loop ran 8 times in one evening: builds 37 → 44 in under 2½ hours. Offline mode went from a written plan to a field-testable build (2.0.0 build 36) in 5½ hours. App Review approved 2.0 the day after submission.
+
+### The AI toolchain
+
+<NumberedCards
+  columns={2}
+  items={[
+    { title: "Claude Code: the builder", body: "≈640 prompts over ≈42 active hours: specs, migrations, Flutter code, tests, TestFlight builds, and a DEVLOG entry after every change. It also pulled the crash logs off the iPhone, read the OTP codes from Gmail during the audit, and checked App Store processing, so none of that waited on me." },
+    { title: "Claude Design: the designer", body: "Turned a written handoff into a design system (tokens for light and dark) and 45 mockups, including iPad and the largest text size. A fieldmark-ui skill then made Claude Code apply the same rules to every screen the mockups didn't draw." },
+    { title: "Gemini CLI: the tester", body: "Ran as an independent QA agent on an iPhone SE simulator: it executed the round-2 audit and checked PR test lists before merge, committing its results to a separate ux-test branch. A second model catches what the first one is sure it fixed." },
+    { title: "Maestro + the DEVLOG: the memory", body: "Maestro scripted the five core flows for the audit, scored against Nielsen's heuristics. The DEVLOG (2,000+ lines of Problem → Decision → Result → Lesson) is what let each new session start from the last one instead of from scratch." },
+  ]}
+/>
+
+My part didn't shrink, it moved: deciding, testing on site, and saying no. The roles decision, Punch # and Room, "one Save at the bottom" in the marker sheet and "one block per plan page" in the report were all calls made from the field, written into the DEVLOG by name.
 
 ### The architecture, before and after
 
@@ -388,16 +510,7 @@ In 1.0, a role was whoever created the project. That made me the "Foreman" of my
   caption="Compare with the 1.0 screens above: one violet accent, status as icon + word, and a task's status computed from its markers. Rebuilt from the App Store captures on the designer's tokens; tap one for the original."
 />
 
-<ImpactStats
-  columns={3}
-  items={[
-    { value: "140", label: "Commits from first fix to 2.0" },
-    { value: "22 → 55", label: "TestFlight builds on the way" },
-    { value: "45", label: "Mockups behind the redesign" },
-  ]}
-/>
-
-FieldMark 2.0.0 (build 55) went to the App Store on 2026-11-12 with a minimum of iOS 16; iPhones on iOS 15 keep 1.0. Ask AI on the plan is out of the 2.0 store listing until its API credits are topped up.
+FieldMark 2.0 has been live on the App Store since 2026-11-13, with a minimum of iOS 16; iPhones on iOS 15 keep 1.0. Ask AI on the plan is out of the 2.0 store listing until its API credits are topped up.
 
 ## Reflection
 

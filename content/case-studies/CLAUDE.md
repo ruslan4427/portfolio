@@ -147,6 +147,7 @@ raw divs.
 | `Pullquote`        | Single-line lesson with attribution                      |
 | `Figure`           | Single screenshot with caption                           |
 | `TechNotes`        | External docs grid — closes every case study             |
+| `ProblemFixList`   | Numbered problem → solution → implementation → time rows; time chips must be measured (spec 35) |
 | `FieldmarkFindings` | FieldMark only (spec 35): interactive plan, one marker per field problem, 1.0/2.0 switch, text fallback |
 | `TechnicalDetail`  | Deep passage; CSS-hidden in executive view               |
 | `Artifact` `Cost` `PromptLog` `Diff` | From `BlogComponents` — case studies may use |
