@@ -1,7 +1,7 @@
 # Spec 33 — Conversion events
 
-Status: shipped with this PR. GA-side setup (custom dimensions, key events)
-is pending service-account access.
+Status: shipped (PR #21). Data-hygiene addendum and GA-side setup done
+2026-11-28 (see the end).
 
 ## Goal hierarchy (agreed 2026-11-28)
 
@@ -54,3 +54,45 @@ Playwright with consent accepted, the GA network blocked and the
 `scrollIntoView`, so tests must scroll the wheel.) The floating-form submit
 was not exercised end to end, because it sends a real email through Resend.
 That path is a one-line `track` in the existing success effect.
+
+## Addendum: data hygiene (2026-11-28)
+
+The first GA read (27.09 to 28.11) showed the data was mostly us:
+
+| | Users | Sessions | Page views |
+|---|---|---|---|
+| All | 42 | 181 | 578 |
+| Ruslan (Houston, Mac) | 2 | 136 | 557 |
+| `localhost` | 8 | 72 | 274 |
+| External on hrekov.dev | 31 | 34 | 17 |
+
+About 25 of the 31 external users were crawlers (one session, zero
+views). About 6 or 7 people really read something. The 4 résumé
+"downloads" came from a Google crawler (Council Bluffs). The 7
+`blog_listen_play` on 28.11 were the spec 32 Playwright run (WebKit
+on localhost), before tests started blocking the GA network.
+
+Fixes:
+
+- **Production host only.** `GA4` renders only when
+  `window.location.hostname` is `hrekov.dev` or `www.hrekov.dev`, so dev
+  and Vercel previews never report.
+- **Internal traffic.** `?internal=on` on any page sets the `ga-internal`
+  cookie (two years); `?internal=off` removes it. The switch is stripped
+  from the address bar and from the tracked `page_path`. While it's set,
+  GA4 runs `gtag('set', {traffic_type: 'internal'})` before `config`.
+- **GA side (via Admin API, service account `ga-reader`, Editor).**
+  - Event-scoped custom dimensions: `source`, `location`, `label`,
+    `intent`, `page`, `slug`, `host`, `from`.
+  - Key events: `contact_form_submit`, `email_click`, `resume_download`.
+- **Manual (Ruslan, GA UI):** switch the "Internal Traffic" data filter
+  from Testing to Active. The Admin API doesn't expose data filters.
+
+Verified against `next start` with Chromium host mapping, the GA network
+blocked and the dataLayer read:
+
+- localhost sends nothing;
+- hrekov.dev sends a normal `config`;
+- `?internal=on` sets the cookie, cleans the URL and emits `set
+  traffic_type`, which persists on the next visit;
+- `?internal=off` clears it.
