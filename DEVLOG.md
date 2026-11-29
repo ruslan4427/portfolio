@@ -2838,3 +2838,19 @@ Root cause found on the way: `MaskReveal` in-view mode watched the inner span, w
 **Lesson:** TTS models speak their style instructions aloud ("Read this calmly…" ended up in the audio), and this one rejects `systemInstruction`. Send only the text, and check the output by transcription rather than trusting it.
 
 ---
+
+## 2026-11-28 — hrekov-dev: stable §6 anchor + numbers the guard missed
+
+**Problem:** Every DEVLOG entry changes the promotion rate. The §6 heading carried that rate ("the 16.3% number"), so its slug changed too: the section anchor and the podcast chapter id renamed themselves twice in two days. Separately, three restatements were drifting unseen because `verify:numbers` never read them: the case-lens chips (80 entries / 16.3% / 47 memory files / ~94 min), an ImpactStats tile (48 memory files) and the §7 schema badge.
+
+**Decision:** The §6 heading becomes "the promotion rate" and the number stays in the body. `verify:numbers` now checks four more things:
+- it fails if the §6 heading carries a percentage;
+- every one-decimal % in the MDX must be the promotion rate or its complement;
+- stat tiles with disk-backed labels (memory files, DEVLOG entries, calendar days) must match disk;
+- the hrekov-dev lens chips in `case-lenses.ts` (entries, promoted %, sprints, memory files, ramp-up) must match disk.
+
+**Result:** Section id `6-devlog-stablelogic-the-promotion-rate` no longer moves. A negative test with the old values produced all five expected failures.
+
+**Lesson:** A number that drifts must never be part of an identifier. Slugs come from headings, so keep counts in body copy.
+
+---
