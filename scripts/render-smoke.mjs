@@ -82,6 +82,23 @@ const IMPORT_LINE = `import { foo } from "bar";\n\nHello.`;
 const dev3 = renderMarkdownForDevto(IMPORT_LINE, {});
 assert("dev.to strips import lines", !dev3.includes("import"), dev3);
 
+const DIFF_BLOCK = `Intro.\n\n<Diff before="a" after="b" />\n\nOutro.`;
+const canon = "https://hrekov.dev/blog/some-post";
+const dev4 = renderMarkdownForDevto(DIFF_BLOCK, { slug: "some-post" }, canon);
+assert(
+  "dev.to placeholder links to the full post with UTM",
+  dev4.includes("(https://hrekov.dev/blog/some-post?utm_source=devto&utm_medium=referral&utm_campaign=some-post&utm_content=placeholder)"),
+  dev4,
+);
+assert(
+  "dev.to footer links site, work and contact",
+  /Originally published on \[hrekov\.dev\]\(https:\/\/hrekov\.dev\/blog\/some-post\?utm_source=devto/.test(dev4) &&
+    dev4.includes("https://hrekov.dev/work?utm_source=devto") &&
+    dev4.includes("https://hrekov.dev/contact?utm_source=devto"),
+  dev4,
+);
+assert("dev.to without canonical keeps old behaviour", !renderMarkdownForDevto(DIFF_BLOCK, {}).includes("utm_"));
+
 const REAL_POST_PATH = path.join(
   process.cwd(),
   "content",

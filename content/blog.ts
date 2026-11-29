@@ -61,6 +61,8 @@ export type BlogFrontmatter = {
   updatedAt?: string;
   format: BlogFormat;
   tags: string[];
+  /** dev.to feed tags (max 4, dev.to-style), overriding `tags` on dev.to only. */
+  devtoTags?: string[];
   readingTime: number;
   featured: boolean;
   canonical?: string;
@@ -178,6 +180,14 @@ function validateFrontmatter(slug: string, data: Record<string, unknown>): BlogF
   if (!Array.isArray(data.tags) || !data.tags.every((t) => typeof t === "string")) {
     fail(slug, "tags must be string[]");
   }
+  if (
+    data.devtoTags !== undefined &&
+    (!Array.isArray(data.devtoTags) ||
+      data.devtoTags.length > 4 ||
+      !data.devtoTags.every((t) => typeof t === "string" && /^[a-z0-9]+$/.test(t)))
+  ) {
+    fail(slug, "devtoTags must be up to 4 lowercase alphanumeric dev.to tags");
+  }
   if (typeof data.readingTime !== "number" || data.readingTime <= 0) {
     fail(slug, "readingTime must be a positive number");
   }
@@ -212,6 +222,7 @@ function validateFrontmatter(slug: string, data: Record<string, unknown>): BlogF
     updatedAt: data.updatedAt as string | undefined,
     format: data.format as BlogFormat,
     tags: data.tags as string[],
+    devtoTags: data.devtoTags as string[] | undefined,
     readingTime: data.readingTime,
     featured: data.featured,
     canonical: typeof data.canonical === "string" ? data.canonical : undefined,
