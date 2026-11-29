@@ -158,6 +158,15 @@ two sessions or one full sprint.
   verification, export a frozen `memory-manifest.json` from the local
   prebuild and reconcile against that, not against a live folder.
 
+- **TTS narration: send only the text, verify by transcription.**
+  Gemini TTS reads style prompts aloud ("Read this calmly…" was spoken
+  into the 2026-11-28 pilot) and rejects `systemInstruction`. Never put
+  instructions in the TTS payload. Every generated clip is transcribed
+  back and compared to the source (≥ 90 % in-order recall, ≤ 10 % extra
+  words) before it is kept (`scripts/gen-blog-audio.mjs`, spec 32). Audio
+  is generated once and served static. Prose edits must regenerate it:
+  `verify:blog-audio` fails the build on a text-hash mismatch.
+
 ## Analytics + consent
 
 - **GA4 loads conditionally on `analyticsAllowed`, not on `consent

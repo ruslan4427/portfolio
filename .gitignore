@@ -54,3 +54,6 @@ next-env.d.ts
 
 # claude code dev scratch
 .claude/_scratch-*.mjs
+
+# Verified TTS clips (scripts/gen-blog-audio.mjs), regenerable
+.cache/

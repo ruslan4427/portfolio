@@ -121,7 +121,7 @@ export const podcasts: Record<string, Podcast> = {
         title: "ShipLoop discipline",
         gist: "A silent classifier routes every prompt, so memory gets written as a side effect.",
         startSec: 85,
-        sectionIds: ["5-the-discipline-that-produces-memory", "6-devlog-stablelogic-the-163-number"],
+        sectionIds: ["5-the-discipline-that-produces-memory", "6-devlog-stablelogic-the-157-number"],
       },
       {
         id: "results",

@@ -1,5 +1,6 @@
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
+import { rehypeCaseSections } from "@/lib/rehype-case-sections";
 import { mdxComponents } from "./MdxComponents";
 import { blogComponents } from "./BlogComponents";
 import type { BlogFormat } from "@/content/blog";
@@ -26,6 +27,8 @@ export function BlogPostBody({
         options={{
           mdxOptions: {
             remarkPlugins: [remarkGfm],
+            // Section ids let the narration player mark the part being read (spec 32).
+            rehypePlugins: [rehypeCaseSections],
           },
           blockJS: false,
         }}
