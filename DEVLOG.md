@@ -2816,3 +2816,25 @@ Root cause found on the way: `MaskReveal` in-view mode watched the inner span, w
 **Lesson:** When the content can't honestly support a UI claim ("this is about § 5"), write the content contract first and make the build check it.
 
 ---
+
+## 2026-11-28 — Listen to journal posts (spec 32)
+
+**Problem:** Journal readers had no way to listen. The case-study podcast format (two hosts talking about the text) costs a script and a render per post, which doesn't scale to the journal.
+
+**Decision:** Pre-generated Gemini TTS narration (`gemini-3.8-flash-tts`, voice Charon), generated once and served as a static `.m4a`. Visitors never call an API.
+- `lib/blog-narration.ts` turns the MDX into speakable prose. Code, tables and components each become one spoken pointer to the page.
+- Each `##` section is one TTS call, which gives exact section timings by construction.
+- Every clip is transcribed back and must reach ≥ 90 % in-order word recall.
+- Verified clips are cached, so an edit re-renders only the sections that changed. The cache key includes the model, so a model swap re-renders the whole post in one voice.
+- `verify:blog-audio` in `prebuild` fails the build when the prose changes and the audio doesn't.
+- UI took three tries:
+  - white pill: too plain;
+  - ink card with section segments: too heavy;
+  - a slim row with the real-loudness waveform (Ruslan's music-player reference, made more minimal), with a gap at each section start. It docks compact bottom-right once the header row scrolls away, showing the section being read. That section gets the spec 31 brick rule.
+- No "AI voice" label (Ruslan's call). The lock screen says "hrekov.dev journal", never his name.
+
+**Result:** Pilot on `launching-the-journal`. Blog posts now go through `rehype-case-sections`; all 7 posts were checked with and without it on desktop and phone: identical page heights, no console errors. Free tier allows 10 TTS requests a day, so the other six posts roll out over about a week.
+
+**Lesson:** TTS models speak their style instructions aloud ("Read this calmly…" ended up in the audio), and this one rejects `systemInstruction`. Send only the text, and check the output by transcription rather than trusting it.
+
+---

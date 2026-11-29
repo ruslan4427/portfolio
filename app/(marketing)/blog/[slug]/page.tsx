@@ -5,6 +5,9 @@ import { notFound } from "next/navigation";
 import { BlogReadTracker } from "@/components/analytics/BlogReadTracker";
 import { BackToJournal } from "@/components/layout/BackToJournal";
 import { BlogPostBody } from "@/components/mdx/BlogPostBody";
+import { ListenPlayer, type BlogAudio } from "@/components/blog/ListenPlayer";
+import blogAudio from "@/content/blog/audio.json";
+import { extractChapters } from "@/lib/rehype-case-sections";
 import { MaskReveal } from "@/components/ui/MaskReveal";
 import { Reveal } from "@/components/ui/Reveal";
 import { Stagger, StaggerItem } from "@/components/ui/Stagger";
@@ -49,6 +52,7 @@ export default async function BlogPostPage({
   if (!post) notFound();
   const { frontmatter, source } = post;
 
+  const audio = (blogAudio as Record<string, BlogAudio>)[frontmatter.slug];
   const url = `https://hrekov.dev/blog/${frontmatter.slug}`;
   const wordCount = source.trim().split(/\s+/).length;
 
@@ -102,6 +106,16 @@ export default async function BlogPostPage({
                 {frontmatter.tagline}
               </p>
             </Reveal>
+            {audio && (
+              <Reveal delay={0.25}>
+                <ListenPlayer
+                  slug={frontmatter.slug}
+                  title={frontmatter.title}
+                  audio={audio}
+                  sectionTitles={Object.fromEntries(extractChapters(source).map((c) => [c.id, c.title]))}
+                />
+              </Reveal>
+            )}
             {frontmatter.tags.length > 0 && (
               <Stagger as="ul" aria-label="Tags" className="flex flex-wrap gap-2" delayChildren={0.3} stagger={0.05}>
                 {frontmatter.tags.map((tag) => (
