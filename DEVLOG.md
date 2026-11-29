@@ -2871,3 +2871,18 @@ Root cause found on the way: `MaskReveal` in-view mode watched the inner span, w
 **Lesson:** Audit what's measured before analysing it. The most-used contact path was invisible. Also, Lenis ignores `scrollIntoView`, so IntersectionObserver tests must use wheel scroll.
 
 ---
+
+## 2026-11-28 — GA data hygiene (spec 33 addendum)
+
+**Problem:** The first GA read was mostly us. Of 181 sessions, 136 were Ruslan and 72 came from `localhost`, because `.env.local` carries the live measurement id. Only about 6 or 7 outside visitors read anything in two months. LinkedIn's 71 "referrals" were 69 of Ruslan's own clicks. Even 7 of today's `blog_listen_play` events were our own spec 32 Playwright run.
+
+**Decision:** Clean the measurement before analysing it:
+- GA loads only on `hrekov.dev`.
+- Ruslan tags each device once with `?internal=on`, which sets a cookie and makes every hit carry `traffic_type=internal` for GA's Internal Traffic filter. A cookie, because he travels and an IP rule would miss him.
+- The GA side (8 custom dimensions and 3 key events) is registered through the Admin API with a service account.
+
+**Result:** Verified on `next start` with a Chromium host-resolver map: localhost is silent, prod sends, and the internal tag sets, persists and clears. GA now lists the dimensions and key events. Ruslan still has to activate the data filter (not exposed in the API).
+
+**Lesson:** Before trusting an analytics number, ask who generated it. The env file that makes local testing convenient also put dev traffic into the live property. Also, Next 16 dev serves no JS to non-localhost hosts, so real-host tests need `next start`.
+
+---

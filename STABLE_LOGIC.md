@@ -191,6 +191,19 @@ two sessions or one full sprint.
   `rss.xml`, `sitemap.xml`, `robots.txt`, and any dotted-extension
   file.
 
+- **GA loads only on `hrekov.dev` (`isProductionHost()`).** `.env.local`
+  carries the real measurement id, so before 2026-11-28 localhost and
+  Vercel previews wrote 72 of 181 sessions into the live property.
+  A real-host test maps the name instead:
+  Chromium `--host-resolver-rules="MAP hrekov.dev 127.0.0.1:<port>"`
+  against `next start` (the dev server serves no JS to other hosts).
+- **Ruslan's own visits are tagged, not guessed.** `?internal=on` once
+  per device sets a `ga-internal` cookie, and GA4 then runs
+  `gtag('set', {traffic_type: 'internal'})` before `config`. GA's
+  "Internal Traffic" data filter drops those hits. A cookie, not an IP
+  rule, because he travels. Read every report knowing that anything
+  before 2026-11-28 is mostly him.
+
 ## View toggles (case study Executive/Technical)
 
 - **CSS-driven, not React-re-render.** The toggle flips
