@@ -62,8 +62,13 @@ original case: continue it.** Keep every original section as is. Between
 - an `<ActivityChart>` of the road to the new version;
 - `### N · <problem as users said it>` blocks, each a `<BeforeAfter>`
   (Before = the problem, After = the fix) plus a `**Lesson:**` line;
-- `### <version>, as shipped` with a `<PhoneRow>` of the new UI, the new
-  architecture `<Diagram>` and `<ImpactStats>`.
+- the problems as one interactive figure where possible (FieldMark:
+  `<FieldmarkFindings>`, the app's own plan with a marker per problem),
+  otherwise `### N · <problem>` BeforeAfter blocks;
+- the architecture change as a two-row `<FlowSchema>` (old vs new);
+- a role or permission change as a `<CompareGrid>`;
+- `### <version>, as shipped` with a `<PhoneRow>` of animated reconstructions
+  (built on the product designer's tokens, §10) and `<ImpactStats>`.
 
 Add the new takeaways to the existing Reflection list and the new docs to
 TechNotes. Ruslan rejected a full rewrite ("Iterations 0–5") the same day.
@@ -142,6 +147,7 @@ raw divs.
 | `Pullquote`        | Single-line lesson with attribution                      |
 | `Figure`           | Single screenshot with caption                           |
 | `TechNotes`        | External docs grid — closes every case study             |
+| `FieldmarkFindings` | FieldMark only (spec 35): interactive plan, one marker per field problem, 1.0/2.0 switch, text fallback |
 | `TechnicalDetail`  | Deep passage; CSS-hidden in executive view               |
 | `Artifact` `Cost` `PromptLog` `Diff` | From `BlogComponents` — case studies may use |
 

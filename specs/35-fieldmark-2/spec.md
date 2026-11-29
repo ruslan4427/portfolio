@@ -51,3 +51,28 @@ story, with the iterations.
 
 `content/projects.ts` (name, tagline, metric), `content/case-lenses.ts`
 (fieldmark lens copy), the hero image.
+
+## Second pass (Ruslan, 2026-11-29)
+
+"More detail and more interactive; show the architecture change and the
+added role; use the designer's repository; animate the screens; use the plan
+with pins."
+
+- `components/mdx/FieldmarkFindings.tsx`: the 7 problems as markers on the
+  2.0 Level 2 plan.
+  - Severity uses the app's status hues: red = stopped work, amber = misled
+    people, grey = slowed every fix.
+  - A 1.0/2.0 switch turns every marker Done.
+  - Tapping a marker shows what we saw, why, what we did, the commits and the
+    lesson.
+  - "Read all seven as text" is the fallback.
+  - The interactive markers can't live inside PhoneRow, whose items are
+    buttons.
+- `components/mdx/phones/fieldmark2/*` and `FieldmarkPlanV2`,
+  `FieldmarkTaskV2`, `FieldmarkReportV2`: animated reconstructions (§10) of
+  the App Store captures, on the designer's tokens
+  (`docs/design-system/tokens.css`, MarkerPin and StatusChip rules). The PNG
+  stays as the lightbox source.
+- Architecture: a two-row FlowSchema, 1.0 "every screen asks the server" vs
+  2.0 "the phone holds the data".
+- Roles: a CompareGrid of 1.0 Foreman / Installer vs 2.0 Crew / Helper (new).

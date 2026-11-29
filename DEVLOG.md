@@ -2936,7 +2936,11 @@ The 1.0 token scorecard stays, labelled as the 1.0 sprint. No 2.0 token data exi
 - no signal on site;
 - a misdiagnosed crash.
 
-Then 2.0 as shipped, with 2.0 App Store captures to compare against the 1.0 screens above. The card, the lens copy and the stack (PowerSync replaces FCM in the headline stack) were updated to match.
+Then 2.0 as shipped, with 2.0 App Store captures to compare against the 1.0 screens above. Second pass (Ruslan: more detail, interactive, show the architecture change and the new role, use the designer's repository, animate the screens, use the plan with pins):
+- `FieldmarkFindings` puts the seven problems as markers on the app's own Level 2 plan: colour = what the problem did to the work in 1.0, a 1.0/2.0 switch turns them Done, a tap opens saw / why / did / commits / lesson, and a text fallback lists all seven;
+- the architecture change is a two-row FlowSchema;
+- the Foreman/Installer → Crew + new Helper role change is a CompareGrid;
+- the three 2.0 screens are animated SVG reconstructions on the designer's tokens (`~/fieldmark/docs/design-system`, branch `design-system`, made with Claude Design), with the plan's 12 markers copied from the capture. Manrope is replaced by the system sans, because the portfolio allows two web fonts. The card, the lens copy and the stack (PowerSync replaces FCM in the headline stack) were updated to match.
 
 **Lesson:** A product case should age with the product. Here the second version's story (field tests, false audit findings, a misdiagnosed crash) is stronger than the launch story, and it was only tellable because the repo kept a DEVLOG as it went.
 

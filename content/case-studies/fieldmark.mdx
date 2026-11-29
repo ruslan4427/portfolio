@@ -274,124 +274,87 @@ Build 20 rejected → Build 21 submitted 2026-09-19 → approved and live on the
   caption="The whole 1.0 sprint took 7 commits; the road to 2.0 took 140, from the first fixes (10-24) to the release (11-12). The peak is 11-07: 41 commits in one day, as crew roles and offline mode landed together."
 />
 
-### 1 · "Did it save?" — status that didn't look applied
+### Seven problems, on the plan where they happened
 
-<BeforeAfter>
-  <Before date="2026-10-24" commit="769c570">
+Every problem we hit is a marker below, on the same plan the app shows. Its colour says what it did to the work in 1.0: red stopped work, amber misled people, grey slowed every fix. Tap a marker for what we saw and why; switch to 2.0 for what we changed, with the commits.
 
-Status changes didn't read as saved. To find out why, beyond what we'd hit ourselves, Claude ran a 5-scenario Maestro audit: **24 findings**. A pin confirmed as Blocked stayed orange, the Not Started colour (one missing `switch` case), and "Foreman notified" appeared as a SnackBar *behind* the full-height pin sheet, where nobody could see it.
+<FieldmarkFindings caption="The plan is FieldMark 2.0's own Level 2 low-voltage sheet. Marker colours and shapes follow the app's design system." />
 
-  </Before>
-  <After date="2026-10-29" commit="ddf6f8d">
+### The architecture, before and after
 
-Fixed in four PRs, P0 → P3: feedback shown inside the sheet, a photo-first Blocked flow, pending invitations, a pin legend. Two findings didn't survive a check: a coach mark "on every view" was the audit reinstalling the app each run, and "no delete confirmation" read the button but not the dialog it calls.
+Most of the seven traced back to one fact: in 1.0 the phone was a window onto the server. In 2.0 the phone holds the data, and the server catches up.
 
-  </After>
-</BeforeAfter>
+<FlowSchema
+  title="1.0 → 2.0 · where the truth lives"
+  rows={[
+    {
+      label: "1.0 — every screen asks the server",
+      tone: "before",
+      meta: "2026-09-22 · build 21",
+      diagram: {
+        width: 996,
+        height: 240,
+        nodes: [
+          { id: "b-crew", shape: "role", icon: "user", label: "Installer", x: 90, y: 120 },
+          { id: "b-read", shape: "process", icon: "cloud", label: "Screen reads server", sub: "every open, every PDF", x: 290, y: 120 },
+          { id: "b-sig", shape: "action", icon: "warning", label: "Signal?", sub: "basement", x: 490, y: 120 },
+          { id: "b-two", shape: "event", icon: "database", label: "Two pin tables", sub: "task_locations · markers", x: 690, y: 120 },
+          { id: "b-frozen", shape: "event", icon: "warning", label: "Frozen screen", sub: "no notify sent", x: 890, y: 120, color: "danger", outcome: "denied" },
+        ],
+        edges: [
+          { from: "b-crew", to: "b-read" },
+          { from: "b-read", to: "b-sig" },
+          { from: "b-sig", to: "b-two", label: "yes" },
+          { from: "b-sig", to: "b-frozen", label: "no", color: "danger" },
+        ],
+      },
+    },
+    {
+      label: "2.0 — the phone holds the data, the server catches up",
+      tone: "after",
+      meta: "2026-11-07 → 11-12 · a00bd6e → 4d753ab",
+      diagram: {
+        width: 996,
+        height: 240,
+        nodes: [
+          { id: "a-crew", shape: "role", icon: "user", label: "Installer", x: 90, y: 120 },
+          { id: "a-local", shape: "event", icon: "database", label: "SQLite on phone", sub: "PowerSync copy", x: 290, y: 120 },
+          { id: "a-queue", shape: "event", icon: "database", label: "Upload queue", sub: "waits for signal", x: 490, y: 120 },
+          { id: "a-one", shape: "event", icon: "database", label: "One markers table", sub: "task_id · crew RLS", x: 690, y: 120 },
+          { id: "a-ok", shape: "event", icon: "check", label: "Foreman notified", sub: "request row → push", x: 890, y: 120, color: "success", outcome: "approved" },
+        ],
+        edges: [
+          { from: "a-crew", to: "a-local" },
+          { from: "a-local", to: "a-queue" },
+          { from: "a-queue", to: "a-one", style: "dashed", label: "when online" },
+          { from: "a-one", to: "a-ok", color: "success" },
+        ],
+      },
+    },
+  ]}
+  caption="1.0 needed signal to show anything and to tell anyone. 2.0 writes on the phone first, syncs when there's any signal, and sends notifications as rows that travel with the data, so an offline status change still reaches the foreman."
+/>
 
-**Lesson:** *An automated audit reports how the audit ran, not only how users run the app. Check that a finding survives real use before fixing it.*
+### A new role: the helper
 
-### 2 · "The plan looks compressed"
+In 1.0, a role was whoever created the project. That made me the "Foreman" of my partner's job and left no way to bring in someone from another crew. 2.0 models the crew itself: one Foreman and one Installer with equal rights, who own their projects. Anyone else joins a single project as a **Helper**: they see everything on it and work only on the tasks assigned to them. The access rules were rewritten in the database, not in the app, and the rewrite closed holes nobody had reported, such as anyone being able to add themselves to a project as Foreman.
 
-<BeforeAfter>
-  <Before date="2026-10-29">
-
-After uploading a plan, small labels and dimensions were unreadable. My model was "the upload compresses it." The code said otherwise: the file was stored untouched, but every page was rasterised once at 2048 px and zoomed up to 8×.
-
-  </Before>
-  <After date="2026-10-29" commit="0ba7202">
-
-A fast 2048 px preview for first paint, then the page on screen re-rendered at 4096 px in the background and swapped in without a flicker. Only the current page and its neighbours stay sharp, so large plan sets don't run out of memory.
-
-  </After>
-</BeforeAfter>
-
-**Lesson:** *Check where the pixels are lost before touching the pipeline.*
-
-### 3 · Two pin systems that disagreed
-
-<BeforeAfter>
-  <Before date="2026-10-30" commit="ef2f9a3">
-
-A foreman's pins (`task_locations`) and an installer's markers (`markers`) were two systems sharing 95% of their behaviour: own picker, own detail sheet, own access rules. On the same plan, each role saw a different overlay, and every bug got fixed twice.
-
-  </Before>
-  <After date="2026-10-30" commit="7008c4d">
-
-One marker model. A marker gets an optional `task_id`; a task is a container whose status is computed from its markers. Foreman and installer see the same screens, and roles became labels.
-
-  </After>
-</BeforeAfter>
-
-**Lesson:** *When two features share 95% of their behaviour, the 5% is a reason to merge them, not to keep both.*
-
-### 4 · A generic UI that hid its own actions
-
-<BeforeAfter>
-  <Before date="2026-11-03" commit="53a811e">
-
-Stock Material 3: flat chips, outlined boxes that looked like text fields and like the Cancel button, Save actions far from what they saved. I wrote a handoff for Claude Design (technicians in gloves, in bright sun; keep the status colours), and it returned **45 mockups**: light, dark, iPad and the largest text size, on one token file.
-
-  </Before>
-  <After date="2026-11-05" commit="dc30ef6">
-
-Tokens first, then base widgets, then screen by screen. The next field test broke tasks: the new create sheet wrote pins to one table while the task screen read the other, and actions the mockups never drew were gone. Fixed build by build, under one rule: a control looks like what it does.
-
-  </After>
-</BeforeAfter>
-
-**Lesson:** *A redesign that rewrites a screen from a mockup drops whatever the mockup didn't draw. List a screen's actions before rewriting it.*
-
-### 5 · Roles, punch lists and the client's report
-
-<BeforeAfter>
-  <Before date="2026-11-07" commit="b753a98">
-
-Roles followed authorship: whoever created a project became its Foreman, so I ended up "Foreman" of my partner's project. Reports numbered items 1, 2, 3 in app order while clients work from their own punch list, so I matched numbers by hand with a script.
-
-  </Before>
-  <After date="2026-11-11" commit="9ca46d3">
-
-Crews (one Foreman + one Installer, helpers per project), migrated on production with every step dry-run in a rolled-back transaction after a full dump. That also closed holes nobody had reported. Markers got a Punch # and a Room, and the PDF report goes plan page by plan page for any period: just today, or all time.
-
-  </After>
-</BeforeAfter>
-
-**Lesson:** *An export is what people send to clients. Build it in the client's order, from fresh data.*
-
-### 6 · No signal on site
-
-<BeforeAfter>
-  <Before date="2026-11-07" commit="e626eac">
-
-In basements and server rooms the signal is weak or gone. 1.0 read everything from the server on every screen and downloaded a PDF on every open, so it froze or showed nothing. Notifications were a call the phone had to make online.
-
-  </Before>
-  <After date="2026-11-07" commit="a00bd6e">
-
-Offline in four phases with PowerSync: screens read a SQLite copy on the phone, writes queue and upload when online, plans, photos and voice notes stay on the device, and notifications became rows that sync. Field test: a task and **4 pins** made in airplane mode reached the server seconds after the phone came back online.
-
-  </After>
-</BeforeAfter>
-
-**Lesson:** *If something must survive offline, make it data that syncs, not a call the phone has to make at the right moment.*
-
-### 7 · "It crashes on weak signal"
-
-<BeforeAfter>
-  <Before date="2026-11-10" commit="7edafce">
-
-Field test of the 2.0 candidate on weak LTE: photos didn't load, a plan showed "Page 5 of 1", and the app **crashed 4 times**. The obvious story was the network.
-
-  </Before>
-  <After date="2026-11-10" commit="e50dd2f">
-
-The crash logs pulled from the iPhone told a different one: all four were the same exception on a keyboard key press, in iOS 26.6's keyboard-shortcut menu. That was fixed, and the weak-signal problems were fixed separately (timeouts, retried page renders).
-
-  </After>
-</BeforeAfter>
-
-**Lesson:** *Pull the crash log from the device before guessing. "Crashes on weak internet" was a keyboard crash that happened to occur there.*
+<CompareGrid
+  columns={[
+    { name: "Foreman", price: "1.0", verdict: "whoever created the project" },
+    { name: "Installer", price: "1.0", verdict: "invited to one project" },
+    { name: "Crew", price: "2.0", verdict: "Foreman + Installer, equal" },
+    { name: "Helper", price: "2.0 · new", verdict: "from another crew", highlight: true },
+  ]}
+  rows={[
+    { label: "Role comes from", values: ["creating it", "an invite", "the crew", "a project invite"] },
+    { label: "Sees the whole project", values: [true, true, true, true] },
+    { label: "Uploads plans", values: [true, false, true, false] },
+    { label: "Works on tasks", values: [true, true, true, "assigned only"] },
+    { label: "Owns the project", values: [true, false, true, false] },
+  ]}
+  caption="Roles in 1.0 followed authorship. 2.0 enforces the crew and the helper in the database's row-level security, so the rule holds whatever the app does."
+/>
 
 ### 2.0, as shipped
 
@@ -399,62 +362,30 @@ The crash logs pulled from the iPhone told a different one: all four were the sa
   items={[
     {
       src: "/case-studies/fieldmark/v2/task_detail.png",
-      alt: "FieldMark 2.0 task 'Install IP cameras, Level 2' with a red Blocked status set by its markers, a progress bar of 2 of 5 markers done, assignee, due date, description, one plan page with status counts, and Voice note and Photo buttons.",
+      alt: "FieldMark 2.0 task 'Install IP cameras, Level 2' with a red Blocked status set by its markers, 2 of 5 markers done, assignee, due date, description, one plan page with status counts, and Voice note and Photo buttons.",
       width: 1206,
       height: 2622,
       label: "Task · status set by its markers",
+      kind: "fieldmark-task-v2",
     },
     {
       src: "/case-studies/fieldmark/v2/plan.png",
-      alt: "FieldMark 2.0 plan viewer for 'Level 2 - Low Voltage', page 1 of 2 with 27 markers, status filter chips, and numbered markers in status colours placed in rooms of a clinic floor plan.",
+      alt: "FieldMark 2.0 plan viewer for 'Level 2 - Low Voltage', page 1 of 2 with 27 markers, status filter chips, and numbered markers in status colours on a clinic floor plan.",
       width: 1206,
       height: 2622,
       label: "Plan · status filters",
+      kind: "fieldmark-plan-v2",
     },
     {
       src: "/case-studies/fieldmark/v2/report.png",
-      alt: "FieldMark 2.0 Create report sheet with a period choice (All time, Today, Last 7 days, This month, Choose dates), five status checkboxes and a Create PDF button.",
+      alt: "FieldMark 2.0 Create report sheet with a period choice, five status checkboxes and a Create PDF button.",
       width: 1206,
       height: 2622,
       label: "Report · period and statuses",
+      kind: "fieldmark-report-v2",
     },
   ]}
-  caption="Compare with the 1.0 screens above: one violet accent, status as icon + word, and a task's status computed from its markers. Demo data from the App Review account."
-/>
-
-<Diagram
-  title="2.0 steady state · offline-first, notifications as data"
-  width={1500}
-  height={620}
-  legend={[
-    { shape: "role", label: "People" },
-    { shape: "event", label: "Signal / data" },
-    { shape: "process", label: "Work" },
-    { shape: "action", label: "Gate" },
-  ]}
-  nodes={[
-    { id: "crew", shape: "role", icon: "user", label: "Installer", x: 90, y: 100 },
-    { id: "pin", shape: "event", icon: "bolt", label: "Marker change", sub: "status · photo · note", x: 330, y: 100 },
-    { id: "local", shape: "event", icon: "database", label: "SQLite on phone", sub: "PowerSync copy", x: 580, y: 100 },
-    { id: "online", shape: "action", icon: "warning", label: "Online?", sub: "any signal", x: 580, y: 310 },
-    { id: "queue", shape: "event", icon: "database", label: "Upload queue", sub: "waits offline", x: 330, y: 310 },
-    { id: "server", shape: "event", icon: "database", label: "Supabase + RLS", sub: "crew-scoped", x: 870, y: 310 },
-    { id: "notify", shape: "process", icon: "cloud", label: "Notify trigger", sub: "request row → push", x: 1160, y: 310 },
-    { id: "foreman", shape: "role", icon: "user", label: "Foreman", x: 1380, y: 100 },
-    { id: "report", shape: "event", icon: "doc", label: "PDF report", sub: "by plan page", x: 1160, y: 540, color: "success", outcome: "approved" },
-  ]}
-  edges={[
-    { from: "crew", to: "pin" },
-    { from: "pin", to: "local" },
-    { from: "local", to: "online" },
-    { from: "online", to: "server", color: "success", label: "yes" },
-    { from: "online", to: "queue", color: "faint", label: "no", style: "dashed" },
-    { from: "queue", to: "server", color: "faint", label: "reconnect", style: "dashed" },
-    { from: "server", to: "notify" },
-    { from: "notify", to: "foreman", color: "success" },
-    { from: "server", to: "report" },
-  ]}
-  caption="Compare with the 1.0 diagram above: the phone is now the source of truth on site. Changes land in its SQLite copy first and sync when there's any signal, and notifications travel as data, so an offline status change still reaches the foreman."
+  caption="Compare with the 1.0 screens above: one violet accent, status as icon + word, and a task's status computed from its markers. Rebuilt from the App Store captures on the designer's tokens; tap one for the original."
 />
 
 <ImpactStats
