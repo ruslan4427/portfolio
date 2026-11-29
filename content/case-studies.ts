@@ -52,6 +52,12 @@ export type CaseStudyFrontmatter = {
   status: string;
   featured?: boolean;
   publishedAt: string;
+  /**
+   * Last substantive change (YYYY-MM-DD): body, numbers, podcast. The sitemap
+   * reports it as lastmod; without it Google saw September dates and never
+   * re-crawled the cases (spec 34). Bump it when a case meaningfully changes.
+   */
+  updatedAt?: string;
   readingTime: number;
   recruiterSummary?: string;
   supportingArtifacts?: Artifact[];

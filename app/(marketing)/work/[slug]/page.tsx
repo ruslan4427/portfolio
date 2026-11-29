@@ -25,6 +25,10 @@ import { extractChapters } from "@/lib/rehype-case-sections";
 
 type Params = { slug: string };
 
+// Unknown slugs are a real 404. Without this, notFound() inside the
+// streamed page (loading.tsx) answered 200 + noindex, a soft 404 (spec 34).
+export const dynamicParams = false;
+
 export async function generateStaticParams(): Promise<Params[]> {
   return projects.map((p) => ({ slug: p.slug }));
 }

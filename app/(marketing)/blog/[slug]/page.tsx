@@ -16,6 +16,10 @@ import { getBlogPost, getBlogPosts } from "@/content/blog";
 
 type Params = { slug: string };
 
+// Unknown slugs are a real 404. Without this, notFound() inside the
+// streamed page (loading.tsx) answered 200 + noindex, a soft 404 (spec 34).
+export const dynamicParams = false;
+
 export async function generateStaticParams(): Promise<Params[]> {
   const posts = await getBlogPosts();
   return posts.map((p) => ({ slug: p.frontmatter.slug }));
