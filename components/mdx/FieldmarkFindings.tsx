@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  ClinicPlan, FONT, PLAN_BOTTOM, PLAN_TOP, STATUS, StatusIcon, T, VB_W, type Status,
+  ClinicPlan, FONT, MarkerDisc, PLAN_BOTTOM, PLAN_PINS, PLAN_TOP, STATUS, StatusIcon, T, VB_W, type Status,
 } from "./phones/fieldmark2/shared";
 
 // Spec 35 · "What the field found", as the app itself would show it: the
@@ -36,7 +36,7 @@ const KIND: Partial<Record<Status, string>> = {
 
 const FINDINGS: Finding[] = [
   {
-    n: 1, title: "“Did it save?”", kind: "review", x: 218, y: 1050, room: "Reception 202",
+    n: 1, title: "“Did it save?”", kind: "review", x: 218, y: 1055, room: "Reception 202",
     saw: "A pin confirmed as Blocked stayed orange, the Not Started colour. “Foreman notified” flashed somewhere nobody could see, so the button got tapped again and again. A 5-scenario Maestro audit then found 24 issues in total.",
     why: "One missing switch case: Blocked fell through to orange. And every confirmation was a SnackBar drawn behind the full-height pin sheet.",
     did: "Feedback lives inside the sheet. Blocked takes one tap, with a photo as the recommended next step. Fixed in four PRs, P0 → P3. Two audit findings turned out to be artefacts of how the audit ran and were left alone.",
@@ -44,7 +44,7 @@ const FINDINGS: Finding[] = [
     lesson: "An automated audit reports how the audit ran. Check that a finding survives real use before fixing it.",
   },
   {
-    n: 2, title: "“The plan looks compressed”", kind: "review", x: 474, y: 1050, room: "Exam 203",
+    n: 2, title: "“The plan looks compressed”", kind: "review", x: 474, y: 1300, room: "Exam 203",
     saw: "After uploading a plan, small labels and dimensions were unreadable at any zoom.",
     why: "The file was stored untouched; the viewer threw the resolution away. Each page was rasterised once at 2048 px and zoomed up to 8×, about 60 dpi on an A1 sheet.",
     did: "A 2048 px preview for the first paint, then the page on screen re-rendered at 4096 px in the background and swapped in without a flicker. Only the current page and its neighbours stay sharp.",
@@ -52,7 +52,7 @@ const FINDINGS: Finding[] = [
     lesson: "Check where the pixels are lost before touching the pipeline.",
   },
   {
-    n: 3, title: "Two pin systems", kind: "ns", x: 946, y: 1050, room: "Exam 205",
+    n: 3, title: "Two pin systems", kind: "ns", x: 946, y: 1300, room: "Exam 205",
     saw: "A foreman's pins and an installer's markers sat on the same plan as two overlays. Each role saw a different picture, and every bug had to be fixed twice.",
     why: "Two tables, task_locations and markers, shared 95% of their behaviour but had their own picker, sheet and access rules.",
     did: "One marker model. A marker gets an optional task_id; a task's status is computed from its markers. Same screens for both roles.",
@@ -68,7 +68,7 @@ const FINDINGS: Finding[] = [
     lesson: "List a screen's actions before rewriting it from a mockup.",
   },
   {
-    n: 5, title: "Roles and the client's report", kind: "review", x: 710, y: 1050, room: "Exam 204",
+    n: 5, title: "Roles and the client's report", kind: "review", x: 775, y: 1095, room: "Exam 204",
     saw: "Whoever created a project became its Foreman. Reports numbered items 1, 2, 3 while the client works from their own punch list, so numbers were matched by hand.",
     why: "Roles came from authorship, not from the crew. The export used app order and had no rooms.",
     did: "Crews of one Foreman and one Installer, plus a new Helper role per project, migrated on production with dry-runs. Markers got Punch # and Room. The PDF goes plan page by plan page, for any period.",
@@ -76,7 +76,7 @@ const FINDINGS: Finding[] = [
     lesson: "An export is what people send to clients. Build it in the client's order.",
   },
   {
-    n: 6, title: "No signal on site", kind: "blocked", x: 808, y: 1760, room: "MDF / IT 210",
+    n: 6, title: "No signal on site", kind: "blocked", x: 808, y: 1800, room: "MDF / IT 210",
     saw: "In basements and server rooms the app froze or showed nothing, and a status changed offline never reached the foreman.",
     why: "Every screen read the server, every plan downloaded on open, and notifications were a call the phone had to make online.",
     did: "PowerSync in four phases: a SQLite copy on the phone, a write queue, plans and media kept on the device, and notifications as rows that sync. Field test: a task and 4 pins made in airplane mode arrived seconds after the signal came back.",
@@ -98,7 +98,6 @@ const CROP_Y = 420;
 const CROP_H = PLAN_BOTTOM + 40 - CROP_Y;
 
 function Pin({ f, v2, active, delay, onSelect }: { f: Finding; v2: boolean; active: boolean; delay: number; onSelect: () => void }) {
-  const st: Status = v2 ? "done" : f.kind;
   const left = (f.x / VB_W) * 100;
   const top = ((f.y - CROP_Y) / CROP_H) * 100;
   return (
@@ -106,28 +105,28 @@ function Pin({ f, v2, active, delay, onSelect }: { f: Finding; v2: boolean; acti
       type="button"
       onClick={onSelect}
       aria-pressed={active}
-      aria-label={`Finding ${f.n}: ${f.title.replace(/[“”]/g, "")}, ${v2 ? "fixed in 2.0" : KIND[f.kind]}`}
+      aria-label={`Problem ${f.n}: ${f.title.replace(/[“”]/g, "")}, ${v2 ? "fixed in 2.0" : KIND[f.kind]}`}
       initial={{ opacity: 0, y: -18, scale: 0.6 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: false, margin: "-40px" }}
       transition={{ duration: 0.5, delay: 0.3 + f.n * 0.07, ease: EASE }}
       className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-      style={{ left: `${left}%`, top: `${top}%`, width: "9.5%", aspectRatio: "1", outlineColor: T.primary }}
+      style={{ left: `${left}%`, top: `${top}%`, width: "8%", aspectRatio: "1", outlineColor: T.primary }}
     >
       <span
         className="flex h-full w-full items-center justify-center rounded-full font-extrabold text-white"
         style={{
-          background: STATUS[st].solid,
+          background: v2 ? STATUS.done.solid : T.primary,
           boxShadow: active
-            ? `0 0 0 3px #fff, 0 0 0 6px ${T.primary}, 0 4px 10px rgba(17,19,24,.3)`
-            : "0 0 0 2.5px #fff, 0 0 0 3.5px rgba(17,19,24,.45), 0 3px 8px rgba(17,19,24,.25)",
-          transform: active ? "scale(1.18)" : "scale(1)",
+            ? `0 0 0 3px #fff, 0 0 0 6px ${v2 ? STATUS.done.solid : T.primary}, 0 6px 14px rgba(17,19,24,.35)`
+            : "0 0 0 2.5px #fff, 0 3px 10px rgba(17,19,24,.35)",
+          transform: active ? "scale(1.2)" : "scale(1)",
           transition: `background-color .45s ${delay}s, transform .25s, box-shadow .25s`,
           fontFamily: FONT,
-          fontSize: "clamp(10px, 1.1vw, 13px)",
+          fontSize: "clamp(11px, 1.15vw, 14px)",
         }}
       >
-        F{f.n}
+        {v2 ? "✓" : f.n}
       </span>
     </motion.button>
   );
@@ -162,7 +161,7 @@ export function FieldmarkFindings({ caption }: { caption?: string }) {
             </button>
           ))}
         </div>
-        <p className="text-sm text-[color:var(--ink-muted)]">Tap a marker. Switch to 2.0 to see them close.</p>
+        <p className="text-sm text-[color:var(--ink-muted)]">Tap a violet number. Switch to 2.0 to see them close.</p>
       </div>
 
       <div className="grid gap-5 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] md:items-start">
@@ -172,12 +171,15 @@ export function FieldmarkFindings({ caption }: { caption?: string }) {
             <rect x="0" y={CROP_Y} width={VB_W} height={CROP_H} fill={T.surface0} />
             <g clipPath="url(#ff-clip)">
               <ClinicPlan />
+              {PLAN_PINS.map((p) => (
+                <MarkerDisc key={p.id} x={p.x} y={p.y} status={p.status} label={p.id} />
+              ))}
             </g>
             <defs><clipPath id="ff-clip"><rect x="0" y={PLAN_TOP} width={VB_W} height={PLAN_BOTTOM - PLAN_TOP} /></clipPath></defs>
             <g fontFamily={FONT}>
               <rect x={44} y={440} width={1097} height={150} rx={44} fill={T.surface1} />
-              <text x={84} y={508} fontSize={46} fontWeight={800} fill={T.ink}>Field findings · {v2 ? "2.0" : "1.0"}</text>
-              <text x={84} y={558} fontSize={33} fontWeight={600} fill={T.inkMuted}>Level 2 · 7 markers, {v2 ? "7 done" : "7 open"}</text>
+              <text x={84} y={508} fontSize={46} fontWeight={800} fill={T.ink}>Level 2 - Low Voltage · {v2 ? "2.0" : "1.0"}</text>
+              <text x={84} y={558} fontSize={33} fontWeight={600} fill={T.inkMuted}>Page 1 of 2 · 7 problems {v2 ? "fixed" : "found"}</text>
               {v2 ? (
                 <g>
                   <rect x={44} y={622} width={300} height={110} rx={55} fill={T.surface1} stroke={T.line} strokeWidth={2} />
@@ -213,9 +215,9 @@ export function FieldmarkFindings({ caption }: { caption?: string }) {
               <div className="flex flex-wrap items-center gap-2 text-xs text-[color:var(--ink-muted)]">
                 <span
                   className="inline-flex items-center gap-1.5 rounded-[var(--radius-pill)] px-2.5 py-1 font-semibold"
-                  style={{ background: STATUS[v2 ? "done" : f.kind].bg, color: STATUS[v2 ? "done" : f.kind].text }}
+                  style={{ background: v2 ? STATUS.done.bg : T.primaryTint, color: v2 ? STATUS.done.text : T.onPrimaryTint }}
                 >
-                  F{f.n} · {v2 ? "Fixed in 2.0" : KIND[f.kind]}
+                  Problem {f.n} · {v2 ? "Fixed in 2.0" : KIND[f.kind]}
                 </span>
                 <span>{f.room}</span>
               </div>
@@ -260,7 +262,7 @@ export function FieldmarkFindings({ caption }: { caption?: string }) {
         <ol className="mt-3 space-y-3">
           {FINDINGS.map((x) => (
             <li key={x.n}>
-              <strong>F{x.n} · {x.title}</strong> ({KIND[x.kind]}). <em>Saw:</em> {x.saw} <em>Why:</em> {x.why} <em>Did:</em> {x.did}{" "}
+              <strong>{x.n}. {x.title}</strong> ({KIND[x.kind]}). <em>Saw:</em> {x.saw} <em>Why:</em> {x.why} <em>Did:</em> {x.did}{" "}
               <span className="font-mono text-xs">({x.commits.map((c) => c.hash).join(", ")})</span>
             </li>
           ))}
