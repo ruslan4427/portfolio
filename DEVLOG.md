@@ -2854,3 +2854,20 @@ Root cause found on the way: `MaskReveal` in-view mode watched the inner span, w
 **Lesson:** A number that drifts must never be part of an identifier. Slugs come from headings, so keep counts in body copy.
 
 ---
+
+## 2026-11-28 — Conversion events (spec 33)
+
+**Problem:** We're about to analyse GA, but an audit showed several key conversions never reached it:
+- The floating "Send me a message" panel (on every page) sends through the same server action as /contact, with no event.
+- `mailto:` clicks weren't tracked, because the link tracker only matched `https://`.
+- Résumé downloads depended on GA enhanced measurement.
+- CTA clicks to /contact were visible only as a page view, with no source button.
+- Case studies had no read-to-end signal.
+
+**Decision:** One delegated, consent-gated click listener emits `email_click`, `resume_download`, `cta_click` and `external_link_click`, each carrying `location` (nearest `data-track-location`, or else nav, footer or main) and `page`. `contact_form_submit` gains `source: contact_page | floating`. A `case_read_complete` sentinel sits after the case body, reusing BlogReadTracker.
+
+**Result:** Verified in Playwright against the dataLayer, with the GA network blocked so no test data reached the real property. Every event fired with the right location. The floating submit wasn't exercised end to end, because it would send a real email.
+
+**Lesson:** Audit what's measured before analysing it. The most-used contact path was invisible. Also, Lenis ignores `scrollIntoView`, so IntersectionObserver tests must use wheel scroll.
+
+---

@@ -4,7 +4,9 @@ import { useEffect, useRef } from "react";
 import { useConsent } from "./ConsentContext";
 import { track } from "@/lib/analytics";
 
-export function BlogReadTracker({ slug }: { slug: string }) {
+/** Fires `event` once when the end-of-content sentinel scrolls into view.
+ *  Used for journal posts (blog_post_read) and case studies (case_read_complete). */
+export function BlogReadTracker({ slug, event = "blog_post_read" }: { slug: string; event?: string }) {
   const { analyticsAllowed } = useConsent();
   const sentinel = useRef<HTMLDivElement | null>(null);
   const fired = useRef(false);
@@ -23,7 +25,7 @@ export function BlogReadTracker({ slug }: { slug: string }) {
         for (const entry of entries) {
           if (entry.isIntersecting && !fired.current) {
             fired.current = true;
-            track("blog_post_read", { slug });
+            track(event, { slug });
             io.disconnect();
             break;
           }
@@ -33,7 +35,7 @@ export function BlogReadTracker({ slug }: { slug: string }) {
     );
     io.observe(node);
     return () => io.disconnect();
-  }, [analyticsAllowed, slug]);
+  }, [analyticsAllowed, slug, event]);
 
   return <div ref={sentinel} aria-hidden data-blog-read-sentinel="" />;
 }

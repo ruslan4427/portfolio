@@ -36,7 +36,7 @@ function RailLabel({ number, label }: { number: string; label: string }) {
 export default function AboutPage() {
   return (
     <main id="main" className="relative min-h-screen">
-      <section className="px-[var(--gutter)] pt-40 pb-16">
+      <section data-track-location="about-intro" className="px-[var(--gutter)] pt-40 pb-16">
         <div className="mx-auto flex max-w-[var(--content-max)] flex-col items-center">
           <Reveal>
             <SectionBadge label="About" />
@@ -141,7 +141,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="px-[var(--gutter)] pb-[var(--section-py)]">
+      <section data-track-location="about-cta" className="px-[var(--gutter)] pb-[var(--section-py)]">
         <div className="mx-auto flex max-w-[var(--content-max)] flex-col items-center gap-6 text-center">
           <h2 className="max-w-[22ch] font-serif text-[clamp(32px,4vw,56px)] leading-[1.02] text-[color:var(--ink-primary)]">
             <MaskReveal delay={0.15}>

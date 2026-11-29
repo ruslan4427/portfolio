@@ -67,6 +67,7 @@ export function Hero({ counts }: { counts: HeroCount[] }) {
   return (
     <section
       id="top"
+      data-track-location="hero"
       className="relative px-[var(--gutter)] pb-[var(--section-py)] pt-24 md:pt-28"
     >
       <HeroDots className="absolute right-0 top-0 -z-10 h-[360px] w-[72%] md:h-[600px] md:w-[min(70vw,960px)]" />

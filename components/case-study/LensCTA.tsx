@@ -9,6 +9,7 @@ export function LensCTA({ data, title }: { data: CaseLensData; title: string }) 
 
   return (
     <section
+      data-track-location="case-cta"
       aria-labelledby="case-cta-heading"
       className="flex flex-wrap items-end justify-between gap-7 rounded-[var(--radius-panel)] bg-[color:var(--bg-inverse)] p-[clamp(32px,5vw,56px)] text-[color:var(--ink-on-dark)]"
     >
