@@ -1,14 +1,15 @@
 ---
 slug: fieldmark
 title: FieldMark
-tagline: PDF floor plan → offline installation checklist. 1.0 in a week; 2.0 rebuilt in the field.
+tagline: PDF floor plan → live installation checklist. Shipped in a week, then rebuilt from field use.
 role: Personal · solo
 stack:
   - Flutter
   - Riverpod
   - Supabase
-  - PowerSync
+  - Firebase
   - Apple Sign-In
+  - PowerSync
 year: "2026"
 status: shipped
 publishedAt: "2026-09-12"
@@ -27,15 +28,16 @@ heroImage:
   alt: iPhone 15 Pro lying on dark draped fabric at a slight tilt, screen showing the FieldMark "Place Marker" sheet with defect-type chips, status chips and a blue Place button.
 ---
 
-**FieldMark is a Flutter app that turns a PDF floor plan into an installation checklist that works with no signal: pins are tasks, and the report a client gets is built from them.**
+**FieldMark is a Flutter app that turns a PDF floor plan into a live installation checklist — foremen drop numbered pins, installers pick up tasks offline in the field.**
 
 <StackRow
   items={[
     { name: "Flutter", slug: "flutter" },
     { name: "Riverpod" },
     { name: "Supabase", slug: "supabase" },
-    { name: "PowerSync" },
+    { name: "Firebase FCM", slug: "firebase" },
     { name: "Apple Sign-In", slug: "apple" },
+    { name: "PowerSync" },
   ]}
   live={{
     label: "App Store",
@@ -45,46 +47,221 @@ heroImage:
 />
 
 <ValueStatement eyebrow="Pitch">
-1.0 passed Apple's review in a week. 2.0 had to pass a harder one: installers on real sites, every build.
+A rejection email became the clearest spec of the sprint. Build 20 bounced, Build 21 submitted the next morning, approved.
 </ValueStatement>
 
 ## Context
 
-Installer crews (low-voltage, electric, HVAC) work off paper plans and text messages. A foreman marks up a PDF, hands it out, and chases status by phone all day. FieldMark makes the same PDF the work surface: a pin is an item to install, it carries a status, photos and voice notes, and the status flows back to the foreman. I install low-voltage systems myself, so every build went to a real site with me and my foreman partner.
+Installer crews (electric, HVAC, low-voltage) work off paper plans and text messages. A foreman marks up a PDF, hands it out, and then chases status by phone all day. FieldMark makes the same PDF interactive: pins are tasks, tasks have photos and voice notes, status flows back automatically.
 
 ## Problem
 
-Task apps treat plans as attachments, but installers navigate by *where on the plan* the work is. And sites have no signal: basements, server rooms, mechanical rooms. 1.0 solved the first part and only claimed the second. Two months of field use showed what was missing: two parallel pin systems that disagreed, a stock-Material UI that hid its own actions, roles that followed whoever created the project, and an app that froze when the signal dropped.
+Existing task apps (Asana, ClickUp, Fieldwire) treat plans as attachments. In practice, installers navigate by *where on the plan* the work is, not by task title. And they lose signal in mechanical rooms. Todo apps don't survive that. FieldMark starts from the PDF and works offline first.
 
 ## Division of Labor
 
 | Layer | Who |
 |---|---|
-| Field testing (every build, on site) | Me + my foreman partner |
-| Problem statement, product decisions | Me |
-| Automated UX audit (Maestro scenarios) | Claude |
-| Visual redesign (45 mockups from a written handoff) | Claude Design |
-| Impact analysis, options, specs, migrations | Claude |
-| Implementation, tests, TestFlight builds | Claude |
-| DEVLOG entry (Problem → Decision → Result → Lesson) | Claude, after every change |
+| Field validation (test with crews) | Me |
+| One-sentence spec | Me |
+| Impact analysis, options, trade-offs | Claude |
+| Implementation, Riverpod codegen, git | Claude |
+| Device test | Me |
+| DEVLOG entry (Problem → Decision → Result → Lesson) | Claude, after every session |
 
 ## Prompt Architecture — Analyze → Propose → Decide → Implement
 
-The four-stage gate from 1.0 stayed. 2.0 added a design rule that every screen, mocked up or not, has to follow:
+CLAUDE.md defines a **four-stage gate**:
 
-<PromptLog title="docs/design-system/README.md — the rule 2.0 was built on">
-A control looks like what it does. Every control's look tells the user what happens on tap. Never draw two different behaviors the same way.
+<PromptLog title="CLAUDE.md — the four-stage gate">
+I state the problem, Claude analyzes and proposes 2–3 options with trade-offs, I decide, then Claude implements. No code before decision. Any change touching more than 2 files or a UX flow gets a written plan first.
 </PromptLog>
 
-The knowledge layer is still **DEVLOG.md**: Problem/Decision/Result/Lesson blocks that the next session loads, so solved problems aren't re-argued. By the 2.0 release it held over 2,000 lines, written as the work happened rather than reconstructed afterwards.
+The knowledge layer is **DEVLOG.md**, structured as Problem/Decision/Result/Lesson blocks. It's not a diary — it's the memory Claude loads next session so we don't re-litigate solved problems. `.claude/settings.local.json` pre-permits 30+ flutter/git commands so nothing stalls on approval prompts.
 
-## Iterations
+## Iteration Moment — Apple Sign-In rewrite
+
+<BeforeAfter>
+  <Before date="2026-09-12" commit="f05b752">
+
+Initial build used Supabase's web-based `signInWithOAuth` for Apple. Apple review rejected Build 20 with Guideline 2.1(a): sign-in flow broken.
+
+  </Before>
+  <After date="2026-09-18" commit="8b18221">
+
+_feat(auth): switch Sign in with Apple to native ASAuthorization (build 21)_ — pivoted to native `ASAuthorization` with nonce + sha256 validation. 5 files changed. Submitted the next morning, 2026-09-19 `071b10c`.
+
+  </After>
+</BeforeAfter>
+
+<FlowSchema
+  title="Build 20 → Build 21 · the 18-hour rejection-resubmit loop"
+  rows={[
+    {
+      label: "Build 20 — web OAuth path, bounced on Guideline 2.1(a)",
+      tone: "before",
+      meta: "2026-09-12 · f05b752",
+      diagram: {
+        width: 996,
+        height: 220,
+        nodes: [
+          { id: "b-dev", shape: "role", icon: "user", label: "Dev", x: 86, y: 110 },
+          { id: "b-code", shape: "process", icon: "code", label: "signInWithOAuth", sub: "Supabase web flow", x: 266, y: 110 },
+          { id: "b-sub", shape: "process", icon: "cloud", label: "Submit build 20", sub: "TestFlight → review", x: 476, y: 110 },
+          { id: "b-rev", shape: "action", icon: "shield", label: "Apple review", sub: "sign-in?", x: 676, y: 110 },
+          { id: "b-rej", shape: "event", icon: "mail", label: "Rejection email", sub: "Guideline 2.1(a)", x: 886, y: 110, color: "danger", outcome: "denied" },
+        ],
+        edges: [
+          { from: "b-dev", to: "b-code" },
+          { from: "b-code", to: "b-sub" },
+          { from: "b-sub", to: "b-rev" },
+          { from: "b-rev", to: "b-rej", color: "danger" },
+        ],
+      },
+    },
+    {
+      label: "Build 21 — native ASAuthorization, approved next morning",
+      tone: "after",
+      meta: "2026-09-18 → 09-19 · 8b18221 → 071b10c",
+      diagram: {
+        width: 996,
+        height: 240,
+        nodes: [
+          { id: "a-spec", shape: "event", icon: "doc", label: "Rejection as spec", sub: "DEVLOG entry · verbatim", x: 96, y: 120 },
+          { id: "a-code", shape: "process", icon: "code", label: "ASAuthorization", sub: "5 files · nonce + sha256", x: 296, y: 120 },
+          { id: "a-pkce", shape: "process", icon: "lock", label: "PKCE + credential", sub: "native handshake", x: 496, y: 120 },
+          { id: "a-sub", shape: "process", icon: "cloud", label: "Resubmit build 21", sub: "2026-09-19 AM", x: 696, y: 120 },
+          { id: "a-ok", shape: "event", icon: "check", label: "Approved", sub: "live on App Store", x: 886, y: 120, color: "success", outcome: "approved" },
+        ],
+        edges: [
+          { from: "a-spec", to: "a-code" },
+          { from: "a-code", to: "a-pkce" },
+          { from: "a-pkce", to: "a-sub" },
+          { from: "a-sub", to: "a-ok", color: "success" },
+        ],
+      },
+    },
+  ]}
+  caption="The rejection email became the sprint spec. Build 21 shipped 18 hours after the first native commit."
+/>
+
+**Lesson:** *When Apple bounces you on auth UX, Claude can implement the native replacement in one session — but only if DEVLOG already contains the rejection text verbatim. Feelings don't route back into code; error strings do.*
+
+<PhoneRow
+  items={[
+    {
+      src: "/case-studies/fieldmark/plans-list.png",
+      alt: "FieldMark plans list inside a project named 'Sst' showing four PDF plans with colored dots indicating marker status: green (done), blue (in progress), orange (needs review), red (blocked).",
+      width: 1206,
+      height: 2622,
+      label: "Plans list · marker status at a glance",
+      kind: "fieldmark-plans-list",
+    },
+    {
+      src: "/case-studies/fieldmark/floor-plan-pins.png",
+      alt: "FieldMark floor plan 'SST Willow Creek — Camera First Floor Plan' with 24 numbered Camera (C) markers placed across rooms — 21 green (done), 3 orange (needs review) — rendered as pins directly on the architectural PDF.",
+      width: 1184,
+      height: 2574,
+      label: "Floor plan · pins live on the PDF",
+      kind: "fieldmark-floor-plan",
+    },
+    {
+      src: "/case-studies/fieldmark/place-marker.png",
+      alt: "Place Marker modal in FieldMark showing marker types (Face Plate, Data Cable, Other, Speaker, Cable Exit, Keystone, Camera, Custom) and status options with a comment field.",
+      width: 1206,
+      height: 2622,
+      kind: "fieldmark-place-marker",
+      label: "Pin-drop sheet · type + status",
+    },
+  ]}
+  caption="The product in three screens — the plans list with per-plan status, pins live on an architectural PDF, and the pin-drop sheet that powers them. Tap any screen to open fullscreen."
+/>
+
+## Trade-Offs
+
+<NumberedCards
+  columns={2}
+  items={[
+    { title: "Riverpod over Bloc", body: "Less boilerplate, code generation, faster velocity on a solo project. Cost: fewer middleware plugins." },
+    { title: "Supabase Postgres RLS over Firebase", body: "Real row-level security in SQL. Cost: no built-in offline sync — handled by connectivity_plus + a local queue." },
+    { title: "Native ASAuthorization over web OAuth", body: "No redirect dance, Apple review passes. Cost: Apple client secret rotates every 6 months — automated with a Python script and a calendar reminder before the first user signed up." },
+    { title: "PKCE flow", body: "Required for native Apple Sign-In. Cost: nonce validation complexity — mitigated by codegen." },
+  ]}
+/>
+
+## Results (honest)
+
+<Diagram
+  title="PDF → pin → task card · the Build 21 steady state"
+  width={1500}
+  height={620}
+  legend={[
+    { shape: "role", label: "People" },
+    { shape: "event", label: "Signal / data" },
+    { shape: "process", label: "Server work" },
+    { shape: "action", label: "Gate" },
+  ]}
+  nodes={[
+    { id: "foreman", shape: "role", icon: "user", label: "Foreman", x: 90, y: 100 },
+    { id: "pdf", shape: "event", icon: "doc", label: "Floor plan PDF", sub: "uploaded once per site", x: 330, y: 100 },
+    { id: "pin", shape: "event", icon: "bolt", label: "Pin placed", sub: "type · status · note", x: 580, y: 100 },
+    { id: "crew", shape: "role", icon: "user", label: "Crew", x: 1380, y: 100 },
+    { id: "rpod", shape: "process", icon: "sync", label: "Riverpod notifier", sub: "codegen state · optimistic", x: 580, y: 310 },
+    { id: "supabase", shape: "event", icon: "database", label: "Supabase + RLS", sub: "crew-scoped rows", x: 870, y: 310 },
+    { id: "fcm", shape: "process", icon: "cloud", label: "Firebase FCM", sub: "push to crew device", x: 1160, y: 310 },
+    { id: "online", shape: "action", icon: "warning", label: "Online?", sub: "connectivity+", x: 580, y: 540 },
+    { id: "queue", shape: "event", icon: "database", label: "Offline queue", sub: "retry on reconnect", x: 870, y: 540 },
+    { id: "task", shape: "event", icon: "check", label: "Task card", sub: "picked up in the field", x: 1160, y: 540, color: "success", outcome: "approved" },
+  ]}
+  edges={[
+    { from: "foreman", to: "pdf", label: "upload" },
+    { from: "pdf", to: "pin", label: "tap place" },
+    { from: "pin", to: "rpod" },
+    { from: "rpod", to: "online" },
+    { from: "online", to: "supabase", color: "success", label: "yes" },
+    { from: "online", to: "queue", color: "faint", label: "no", style: "dashed" },
+    { from: "queue", to: "supabase", color: "faint", label: "reconnect", style: "dashed" },
+    { from: "supabase", to: "fcm", label: "notify" },
+    { from: "fcm", to: "crew", color: "success" },
+    { from: "supabase", to: "task", label: "sync" },
+  ]}
+  caption="The pin is the unit of truth — placed on top of the PDF, stored under crew-scoped RLS, pushed through FCM, and surfaced as a task card that works offline. The dashed path is where mechanical-room signal loss gets absorbed."
+/>
+
+<ImpactStats
+  columns={3}
+  items={[
+    { value: "7 days", label: "First commit → App Store submission" },
+    { value: "7 commits", label: "Five of them in the final 24h auth sprint" },
+    { value: "3 crews", label: "Live across 3 projects after approval" },
+  ]}
+/>
 
 <ActivityChart
-  title="Commit cadence · the road from 1.0 to 2.0"
+  title="Commit cadence · 9 days from first file to Build 21 live"
   yAxisLabel="commits per day"
   phases={[
-    { id: "audit", label: "UX audit", duration: 6, count: 24, tone: "normal", sub: "10-24 → 10-29" },
+    { id: "init", label: "Initial build", duration: 7, count: 1, tone: "normal", sub: "09-12 → 09-17" },
+    { id: "auth", label: "Auth sprint", duration: 1, count: 5, tone: "peak", sub: "09-18 · 24h" },
+    { id: "resubmit", label: "Resubmit", duration: 1, count: 1, tone: "high", sub: "09-19 AM" },
+  ]}
+  markers={[
+    { afterPhase: "auth", label: "8b18221 · ASAuthorization" },
+  ]}
+  caption="One commit per week was the baseline until the rejection email landed. Five commits dropped in the 24 hours it took to swap Supabase web OAuth for native ASAuthorization — the peak bar is the auth sprint rendered as rate, not count."
+/>
+
+Build 20 rejected → Build 21 submitted 2026-09-19 → approved and live on the App Store. Three post-launch bugs surfaced on real signups within days (OTP delivery, Delete Account, invitation idempotency across deletion) — all diagnosed root-cause and fixed, documented in `DEVLOG.md` so the next session doesn't re-litigate them.
+
+## After launch — what the field found
+
+1.0 went live on the App Store on 2026-09-22, and we started using it on our own jobs: me and my foreman partner, on real sites, every build. That first stage of field use, about five weeks long, turned up problems no review could have caught. We wrote each one down as it came in, ran an automated UX audit to find the rest systematically, and then worked through them. The result shipped as 2.0.0 (build 55) on 2026-11-12.
+
+<ActivityChart
+  title="Commit cadence · from the first field reports to 2.0"
+  yAxisLabel="commits per day"
+  phases={[
+    { id: "audit", label: "UX fixes", duration: 6, count: 24, tone: "normal", sub: "10-24 → 10-29" },
     { id: "model", label: "One model", duration: 4, count: 13, tone: "normal", sub: "10-30 → 11-02" },
     { id: "redesign", label: "Redesign", duration: 3, count: 30, tone: "high", sub: "11-03 → 11-05" },
     { id: "offline", label: "Crews + offline", duration: 4, count: 43, tone: "peak", sub: "11-06 → 11-09" },
@@ -94,152 +271,112 @@ The knowledge layer is still **DEVLOG.md**: Problem/Decision/Result/Lesson block
     { afterPhase: "redesign", label: "dc30ef6 · redesign merged" },
     { afterPhase: "release", label: "2.0.0" },
   ]}
-  caption="140 commits between the audit (10-24) and the 2.0 release (11-12). The whole 1.0 sprint took 7, followed by a month live with none. The peak is 11-07: 41 commits in one day, as crew roles and offline mode landed together."
+  caption="The whole 1.0 sprint took 7 commits; the road to 2.0 took 140, from the first fixes (10-24) to the release (11-12). The peak is 11-07: 41 commits in one day, as crew roles and offline mode landed together."
 />
 
-### 0 · 1.0: the rejection that wrote the spec
-
-<BeforeAfter>
-  <Before date="2026-09-12" commit="f05b752">
-
-Sign in with Apple ran through Supabase's web `signInWithOAuth`. Apple rejected Build 20 under Guideline 2.1(a): the sign-in flow was broken.
-
-  </Before>
-  <After date="2026-09-18" commit="8b18221">
-
-Native `ASAuthorization` with nonce + sha256 validation, 5 files. Resubmitted the next morning (`071b10c`) and approved.
-
-  </After>
-</BeforeAfter>
-
-**Lesson:** *The rejection text, pasted verbatim into DEVLOG, was a cleaner spec than any acceptance criteria I'd have written.*
-
-<PhoneRow
-  items={[
-    {
-      src: "/case-studies/fieldmark/plans-list.png",
-      alt: "FieldMark 1.0 plans list inside a project named 'Sst' showing four PDF plans with colored dots for marker status.",
-      width: 1206,
-      height: 2622,
-      label: "1.0 · plans list",
-      kind: "fieldmark-plans-list",
-    },
-    {
-      src: "/case-studies/fieldmark/floor-plan-pins.png",
-      alt: "FieldMark 1.0 floor plan 'SST Willow Creek — Camera First Floor Plan' with 24 numbered Camera markers, 21 green and 3 orange.",
-      width: 1184,
-      height: 2574,
-      label: "1.0 · pins on the PDF",
-      kind: "fieldmark-floor-plan",
-    },
-    {
-      src: "/case-studies/fieldmark/place-marker.png",
-      alt: "FieldMark 1.0 Place Marker modal with marker types, status options and a comment field.",
-      width: 1206,
-      height: 2622,
-      label: "1.0 · stock Material sheet",
-      kind: "fieldmark-place-marker",
-    },
-  ]}
-  caption="1.0 as it shipped in September: stock Material 3, blue seed colour. It worked, and the field found everything it got wrong."
-/>
-
-### 1 · A UX audit that was partly wrong
+### 1 · "Did it save?" — status that didn't look applied
 
 <BeforeAfter>
   <Before date="2026-10-24" commit="769c570">
 
-Claude ran a 5-scenario Maestro audit on an iPhone SE: **24 findings**, ranked into 5 P0 blockers and 10 P1s. The worst was one missing `switch` case: Blocked fell through to orange, so a pin confirmed as Blocked looked Not Started.
+Status changes didn't read as saved. To find out why, beyond what we'd hit ourselves, Claude ran a 5-scenario Maestro audit: **24 findings**. A pin confirmed as Blocked stayed orange, the Not Started colour (one missing `switch` case), and "Foreman notified" appeared as a SnackBar *behind* the full-height pin sheet, where nobody could see it.
 
   </Before>
   <After date="2026-10-29" commit="ddf6f8d">
 
-Fixed in four PRs (P0 → P3), CI repaired on the way. But two "bugs" didn't survive a check: a coach mark "on every view" was the audit reinstalling the app each run, and "Delete pin has no confirmation" read the button but not the dialog it calls.
+Fixed in four PRs, P0 → P3: feedback shown inside the sheet, a photo-first Blocked flow, pending invitations, a pin legend. Two findings didn't survive a check: a coach mark "on every view" was the audit reinstalling the app each run, and "no delete confirmation" read the button but not the dialog it calls.
 
   </After>
 </BeforeAfter>
 
 **Lesson:** *An automated audit reports how the audit ran, not only how users run the app. Check that a finding survives real use before fixing it.*
 
-### 2 · Two pin systems, one model
+### 2 · "The plan looks compressed"
+
+<BeforeAfter>
+  <Before date="2026-10-29">
+
+After uploading a plan, small labels and dimensions were unreadable. My model was "the upload compresses it." The code said otherwise: the file was stored untouched, but every page was rasterised once at 2048 px and zoomed up to 8×.
+
+  </Before>
+  <After date="2026-10-29" commit="0ba7202">
+
+A fast 2048 px preview for first paint, then the page on screen re-rendered at 4096 px in the background and swapped in without a flicker. Only the current page and its neighbours stay sharp, so large plan sets don't run out of memory.
+
+  </After>
+</BeforeAfter>
+
+**Lesson:** *Check where the pixels are lost before touching the pipeline.*
+
+### 3 · Two pin systems that disagreed
 
 <BeforeAfter>
   <Before date="2026-10-30" commit="ef2f9a3">
 
-1.0 had two parallel systems sharing 95% of their behaviour: `task_locations` for foreman pins and `markers` for installer annotations. Each had its own picker, detail sheet and access rules, so every bug got fixed twice, and the two UX rounds had each fixed only one side.
+A foreman's pins (`task_locations`) and an installer's markers (`markers`) were two systems sharing 95% of their behaviour: own picker, own detail sheet, own access rules. On the same plan, each role saw a different overlay, and every bug got fixed twice.
 
   </Before>
   <After date="2026-10-30" commit="7008c4d">
 
-The v2.0 spec: one marker model. A marker gets an optional `task_id`; a task becomes a container whose status is computed from its markers. Foreman and installer see the same screens; roles became labels.
+One marker model. A marker gets an optional `task_id`; a task is a container whose status is computed from its markers. Foreman and installer see the same screens, and roles became labels.
 
   </After>
 </BeforeAfter>
 
 **Lesson:** *When two features share 95% of their behaviour, the 5% is a reason to merge them, not to keep both.*
 
-### 3 · The redesign, and what it dropped
+### 4 · A generic UI that hid its own actions
 
 <BeforeAfter>
   <Before date="2026-11-03" commit="53a811e">
 
-A written handoff for Claude Design: who the users are (technicians in gloves, in bright sun), what to keep (status colours), and why stock Material felt generic. Claude Design returned **45 mockups**: light, dark, iPad and the largest Dynamic Type size, all on one token file.
+Stock Material 3: flat chips, outlined boxes that looked like text fields and like the Cancel button, Save actions far from what they saved. I wrote a handoff for Claude Design (technicians in gloves, in bright sun; keep the status colours), and it returned **45 mockups**: light, dark, iPad and the largest text size, on one token file.
 
   </Before>
   <After date="2026-11-05" commit="dc30ef6">
 
-Tokens first, then base widgets, then screen by screen, one PR each, merged as the full redesign. The next field test broke tasks: the new create sheet wrote pins to one table while the task screen read the other, and actions the mockups never drew were simply gone.
+Tokens first, then base widgets, then screen by screen. The next field test broke tasks: the new create sheet wrote pins to one table while the task screen read the other, and actions the mockups never drew were gone. Fixed build by build, under one rule: a control looks like what it does.
 
   </After>
 </BeforeAfter>
 
-**Lesson:** *A redesign that rewrites a screen from a mockup drops whatever the mockup didn't draw. List a screen's actions before rewriting it, and never log "works" for something nobody ran.*
+**Lesson:** *A redesign that rewrites a screen from a mockup drops whatever the mockup didn't draw. List a screen's actions before rewriting it.*
 
-<PhoneRow
-  items={[
-    {
-      src: "/case-studies/fieldmark/v2/task_detail.png",
-      alt: "FieldMark 2.0 task 'Install IP cameras, Level 2' with a red Blocked status set by its markers, a progress bar of 2 of 5 markers done, assignee, due date, description, one plan page with status counts, and Voice note and Photo buttons.",
-      width: 1206,
-      height: 2622,
-      label: "2.0 · task, status set by its markers",
-    },
-    {
-      src: "/case-studies/fieldmark/v2/plan.png",
-      alt: "FieldMark 2.0 plan viewer for 'Level 2 - Low Voltage', page 1 of 2 with 27 markers, status filter chips, and numbered markers in status colours placed in rooms of a clinic floor plan.",
-      width: 1206,
-      height: 2622,
-      label: "2.0 · plan with status filters",
-    },
-    {
-      src: "/case-studies/fieldmark/v2/report.png",
-      alt: "FieldMark 2.0 Create report sheet with a period choice (All time, Today, Last 7 days, This month, Choose dates), five status checkboxes and a Create PDF button.",
-      width: 1206,
-      height: 2622,
-      label: "2.0 · report by period and status",
-    },
-  ]}
-  caption="2.0 on the design system: one violet accent, status as icon + word, and the task's status computed from its markers. Demo data from the App Review account."
-/>
-
-### 4 · Crews, and an app that works with no signal
+### 5 · Roles, punch lists and the client's report
 
 <BeforeAfter>
   <Before date="2026-11-07" commit="b753a98">
 
-Roles came from authorship, so whoever created a project became its Foreman. Fixing that on production, with no test database: every step dry-run in a transaction that was rolled back, after a full dump. The new access rules also closed holes nobody had reported, such as anyone being able to add themselves to a project as Foreman.
+Roles followed authorship: whoever created a project became its Foreman, so I ended up "Foreman" of my partner's project. Reports numbered items 1, 2, 3 in app order while clients work from their own punch list, so I matched numbers by hand with a script.
+
+  </Before>
+  <After date="2026-11-11" commit="9ca46d3">
+
+Crews (one Foreman + one Installer, helpers per project), migrated on production with every step dry-run in a rolled-back transaction after a full dump. That also closed holes nobody had reported. Markers got a Punch # and a Room, and the PDF report goes plan page by plan page for any period: just today, or all time.
+
+  </After>
+</BeforeAfter>
+
+**Lesson:** *An export is what people send to clients. Build it in the client's order, from fresh data.*
+
+### 6 · No signal on site
+
+<BeforeAfter>
+  <Before date="2026-11-07" commit="e626eac">
+
+In basements and server rooms the signal is weak or gone. 1.0 read everything from the server on every screen and downloaded a PDF on every open, so it froze or showed nothing. Notifications were a call the phone had to make online.
 
   </Before>
   <After date="2026-11-07" commit="a00bd6e">
 
-Offline in four phases with PowerSync: screens read a SQLite copy on the phone, writes queue and upload when online, plans, photos and voice notes are kept on the device, and notifications became rows that sync instead of calls the phone has to make. Field test: a task and **4 pins** made in airplane mode reached the server seconds after the phone came back online.
+Offline in four phases with PowerSync: screens read a SQLite copy on the phone, writes queue and upload when online, plans, photos and voice notes stay on the device, and notifications became rows that sync. Field test: a task and **4 pins** made in airplane mode reached the server seconds after the phone came back online.
 
   </After>
 </BeforeAfter>
 
 **Lesson:** *If something must survive offline, make it data that syncs, not a call the phone has to make at the right moment.*
 
-### 5 · "It crashes on weak signal"
+### 7 · "It crashes on weak signal"
 
 <BeforeAfter>
   <Before date="2026-11-10" commit="7edafce">
@@ -249,29 +386,44 @@ Field test of the 2.0 candidate on weak LTE: photos didn't load, a plan showed "
   </Before>
   <After date="2026-11-10" commit="e50dd2f">
 
-The crash logs pulled from the iPhone told a different one: all four were the same exception on a keyboard key press. iOS 26.6 tried to load a legacy storyboard key while building its keyboard-shortcut menu. That key was removed, and the weak-signal problems were fixed separately (timeouts, retried page renders).
+The crash logs pulled from the iPhone told a different one: all four were the same exception on a keyboard key press, in iOS 26.6's keyboard-shortcut menu. That was fixed, and the weak-signal problems were fixed separately (timeouts, retried page renders).
 
   </After>
 </BeforeAfter>
 
 **Lesson:** *Pull the crash log from the device before guessing. "Crashes on weak internet" was a keyboard crash that happened to occur there.*
 
-## Trade-Offs
+### 2.0, as shipped
 
-<NumberedCards
-  columns={2}
+<PhoneRow
   items={[
-    { title: "PowerSync over a hand-rolled queue", body: "1.0's offline was a connectivity check and a retry queue. PowerSync keeps a real SQLite copy scoped by project membership. Cost: every read path moved to the phone, and a stream default caused an infinite rebuild loop that looked like a missing button." },
-    { title: "One marker model over two systems", body: "One picker, one sheet, one set of access rules. Cost: a production data migration and a deprecation window for older builds." },
-    { title: "Mockups first over incremental fixes", body: "45 mockups on one token file gave every screen the same language, light and dark. Cost: actions the mockups didn't draw disappeared and had to be found in the field." },
-    { title: "Dry-runs on production over a staging database", body: "A rolled-back transaction plus a dump previewed every migration on real data. Cost: discipline. Nothing stops a skipped dry-run except the DEVLOG rule." },
+    {
+      src: "/case-studies/fieldmark/v2/task_detail.png",
+      alt: "FieldMark 2.0 task 'Install IP cameras, Level 2' with a red Blocked status set by its markers, a progress bar of 2 of 5 markers done, assignee, due date, description, one plan page with status counts, and Voice note and Photo buttons.",
+      width: 1206,
+      height: 2622,
+      label: "Task · status set by its markers",
+    },
+    {
+      src: "/case-studies/fieldmark/v2/plan.png",
+      alt: "FieldMark 2.0 plan viewer for 'Level 2 - Low Voltage', page 1 of 2 with 27 markers, status filter chips, and numbered markers in status colours placed in rooms of a clinic floor plan.",
+      width: 1206,
+      height: 2622,
+      label: "Plan · status filters",
+    },
+    {
+      src: "/case-studies/fieldmark/v2/report.png",
+      alt: "FieldMark 2.0 Create report sheet with a period choice (All time, Today, Last 7 days, This month, Choose dates), five status checkboxes and a Create PDF button.",
+      width: 1206,
+      height: 2622,
+      label: "Report · period and statuses",
+    },
   ]}
+  caption="Compare with the 1.0 screens above: one violet accent, status as icon + word, and a task's status computed from its markers. Demo data from the App Review account."
 />
 
-## Results (honest)
-
 <Diagram
-  title="2.0 steady state · offline-first, data-driven notifications"
+  title="2.0 steady state · offline-first, notifications as data"
   width={1500}
   height={620}
   legend={[
@@ -302,29 +454,30 @@ The crash logs pulled from the iPhone told a different one: all four were the sa
     { from: "notify", to: "foreman", color: "success" },
     { from: "server", to: "report" },
   ]}
-  caption="The phone is the source of truth on site. Changes land in its SQLite copy first, sync when there's any signal, and notifications travel as data, so an offline status change still reaches the foreman."
+  caption="Compare with the 1.0 diagram above: the phone is now the source of truth on site. Changes land in its SQLite copy first and sync when there's any signal, and notifications travel as data, so an offline status change still reaches the foreman."
 />
 
 <ImpactStats
   columns={3}
   items={[
-    { value: "140", label: "Commits, audit → 2.0 release" },
+    { value: "140", label: "Commits from first fix to 2.0" },
     { value: "22 → 55", label: "TestFlight builds on the way" },
     { value: "45", label: "Mockups behind the redesign" },
   ]}
 />
 
-FieldMark 2.0.0 (build 55) went to the App Store on 2026-11-12 with a minimum of iOS 16; iPhones on iOS 15 keep 1.0. The report now goes plan page by plan page (the page with numbered pins, then its tables by status, then its photos) and can cover just today or a chosen period. Ask AI on the plan is out of the 2.0 store listing until its API credits are topped up.
+FieldMark 2.0.0 (build 55) went to the App Store on 2026-11-12 with a minimum of iOS 16; iPhones on iOS 15 keep 1.0. Ask AI on the plan is out of the 2.0 store listing until its API credits are topped up.
 
 ## Reflection
 
-<Pullquote attribution="Lesson from the 2.0 field tests">
-The field is a stricter reviewer than Apple: it doesn't check the screen you built, it uses the one you forgot.
+<Pullquote attribution="Lesson from the Apple Sign-In rewrite">
+Rejection emails are the best specs. Guideline 2.1(a) with the reviewer's screenshot was cleaner than any AC I would have written myself.
 </Pullquote>
 
-1. **Test the way users run the app.** The audit's false findings, the redesign's lost actions and the "network" crash were all cases of checking something other than what people actually do.
-2. **Make offline a data problem.** Every offline bug that mattered went away when a side effect became a row that syncs.
-3. **Write the lesson the day it happens.** 2.0's DEVLOG is the reason this case could be told commit by commit.
+1. **A DEVLOG that captures *why* survives context resets.** Claude Code hits context limits mid-project; DEVLOG is what lets the next session pick up without me re-explaining.
+2. **Automating the boring future task pays off before the future arrives.** The 6-month Apple secret rotation script was written the same day as the auth pivot — because the pivot's context was the only time I'd remember to.
+3. **The field is a stricter reviewer than Apple.** Review checks the screen you built; crews use the one you forgot. Every 2.0 problem above came from real use, not from a spec.
+4. **Make offline a data problem.** The offline bugs that mattered went away when a side effect became a row that syncs.
 
 <TechNotes
   title="For engineers — go deeper"
@@ -336,14 +489,6 @@ The field is a stricter reviewer than Apple: it doesn't check the screen you bui
       description:
         "The SQLite-on-device layer behind 2.0: Sync Streams scope each user's data by project membership.",
       href: "https://docs.powersync.com/",
-    },
-    {
-      kind: "docs",
-      label: "Supabase RLS",
-      title: "Row-Level Security for crew isolation",
-      description:
-        "Policies that let a crew do everything and a helper only work on assigned tasks, enforced in the database.",
-      href: "https://supabase.com/docs/guides/database/postgres/row-level-security",
     },
     {
       kind: "tool",
@@ -358,15 +503,23 @@ The field is a stricter reviewer than Apple: it doesn't check the screen you bui
       label: "ASAuthorization",
       title: "Native Sign in with Apple on iOS",
       description:
-        "The API 1.0 pivoted to after the rejection: ASAuthorizationAppleIDProvider with nonce + sha256.",
+        "The API Build 21 pivoted to — ASAuthorizationAppleIDProvider with nonce + sha256 token exchange. Apple's canonical reference.",
       href: "https://developer.apple.com/documentation/authenticationservices/asauthorizationappleidprovider",
+    },
+    {
+      kind: "spec",
+      label: "HIG · Sign in with Apple",
+      title: "The UX contract Build 20 violated",
+      description:
+        "Button sizing, label verbs, placement rules. The spec Apple reviewers check against before they even run the app.",
+      href: "https://developer.apple.com/design/human-interface-guidelines/sign-in-with-apple",
     },
     {
       kind: "flag",
       label: "App Review Guideline 2.1",
-      title: "App Completeness: the 1.0 rejection",
+      title: "App Completeness — the rejection category",
       description:
-        "Guideline 2.1(a) covers broken sign-in flows at review time.",
+        "The rule that bounced Build 20. Guideline 2.1(a) covers broken sign-in flows at review time.",
       href: "https://developer.apple.com/app-store/review/guidelines/#performance",
     },
     {
@@ -374,9 +527,25 @@ The field is a stricter reviewer than Apple: it doesn't check the screen you bui
       label: "Riverpod",
       title: "Async notifier + codegen state model",
       description:
-        "Providers that read local SQLite and refresh on local changes instead of server realtime.",
+        "Why FieldMark picked Riverpod over Bloc — code-generated providers, async notifier pattern, less boilerplate on solo velocity.",
       href: "https://riverpod.dev/docs/concepts/about_code_generation",
     },
+    {
+      kind: "docs",
+      label: "Supabase RLS",
+      title: "Row-Level Security for multi-crew isolation",
+      description:
+        "Postgres policies that keep crew A's plans invisible to crew B, enforced at the database rather than the Flutter layer.",
+      href: "https://supabase.com/docs/guides/database/postgres/row-level-security",
+    },
+    {
+      kind: "tool",
+      label: "connectivity_plus",
+      title: "Online/offline queue signal for Flutter",
+      description:
+        "The signal source for FieldMark's offline-first queue — mechanical rooms lose signal, but the app keeps accepting pins.",
+      href: "https://pub.dev/packages/connectivity_plus",
+    },
   ]}
-  caption="External docs are jump-points. The iterations above show what each one cost in the field."
+  caption="External docs are jump-points — the sections above show how they combined under App Store review pressure."
 />

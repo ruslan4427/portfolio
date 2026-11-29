@@ -53,16 +53,20 @@ one-line posture
 ```
 
 **Named variant: versioned case** (`fieldmark.mdx`, spec 35, 2026-11-29).
-For a product with more than one shipped version, the single
-`## Iteration Moment` becomes `## Iterations`:
+For a product that shipped again after real use, **don't rewrite the
+original case: continue it.** Keep every original section as is. Between
+`## Results (honest)` and `## Reflection`, add
+`## After launch — what the field found`:
 
-- an `<ActivityChart>` of the whole arc;
-- then `### N · <title>` blocks, each a `<BeforeAfter>` plus a
-  `**Lesson:**` line, with an optional `<PhoneRow>` (old version "before",
-  new version "after").
+- one paragraph: when it went live and who used it;
+- an `<ActivityChart>` of the road to the new version;
+- `### N · <problem as users said it>` blocks, each a `<BeforeAfter>`
+  (Before = the problem, After = the fix) plus a `**Lesson:**` line;
+- `### <version>, as shipped` with a `<PhoneRow>` of the new UI, the new
+  architecture `<Diagram>` and `<ImpactStats>`.
 
-Keep it to six iterations at most. Every other section stays in canonical
-order.
+Add the new takeaways to the existing Reflection list and the new docs to
+TechNotes. Ruslan rejected a full rewrite ("Iterations 0–5") the same day.
 
 The recruiter view (L2) and the executive view hide anything inside
 `<TechnicalDetail>`. Deep technical passages must be wrapped so the toggle

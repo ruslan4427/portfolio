@@ -12,7 +12,7 @@ story, with the iterations.
 
 | Question | Choice |
 |---|---|
-| Structure | **Iterations section.** Keep the canonical order. Replace the single Iteration Moment with "Iterations": an ActivityChart of the whole arc, then six dated iterations (BeforeAfter + Lesson each). Apple Sign-In becomes iteration 0. |
+| Structure | **Continuation, not a rewrite** (Ruslan, revised the same day: "не переписувати, а продовжити"). The 1.0 case stays as it was. After its Results comes "## After launch — what the field found": the first stage of field use with real users surfaced problems, and each gets a BeforeAfter (the problem → how we solved it) + Lesson. Then 2.0 as shipped, and Reflection with the new takeaways added. A first draft that rewrote the case as "Iterations 0–5" was rejected. |
 | Brand | **FieldMark** (the app's own spelling since 2026-10-29). The slug `fieldmark` and the URL stay. |
 | Hero | A new studio mockup with the real 2.0 plan screen (STABLE_LOGIC "Imagery"). |
 
