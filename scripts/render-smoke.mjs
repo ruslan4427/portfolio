@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import {
+  renderLinkedInPost,
   renderMarkdownForDevto,
   renderPlainTextForLinkedIn,
   _internals,
@@ -98,6 +99,21 @@ assert(
   dev4,
 );
 assert("dev.to without canonical keeps old behaviour", !renderMarkdownForDevto(DIFF_BLOCK, {}).includes("utm_"));
+
+const li = renderLinkedInPost(
+  { slug: "some-post", tags: ["claude-code", "workflow", "meta", "process"], linkedinPost: "Hook line.\n\nShort line.\n\nWhat would you do?" },
+  "https://hrekov.dev/blog/some-post",
+);
+assert("LinkedIn native post carries no URL", !/https?:\/\//.test(li.text), li.text);
+assert("LinkedIn native post: at most 3 hashtags", (li.text.match(/#/g) || []).length === 3, li.text);
+assert(
+  "LinkedIn link goes in the first comment with UTM",
+  li.comment.includes("https://hrekov.dev/blog/some-post?utm_source=linkedin&utm_medium=social&utm_campaign=some-post&utm_content=first-comment"),
+  li.comment,
+);
+let threw = false;
+try { renderLinkedInPost({ slug: "x", tags: [] }, "https://hrekov.dev/blog/x"); } catch { threw = true; }
+assert("LinkedIn publish refuses a post without linkedinPost", threw);
 
 const REAL_POST_PATH = path.join(
   process.cwd(),

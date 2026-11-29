@@ -38,6 +38,13 @@ polish + tagline + tags + scheduling — not scaffolding.
    - `{{PUBLISHED_AT}}` — today (ISO YYYY-MM-DD)
    - `{{TAGS}}` — quoted array, extract 3–5 from DEVLOG keywords (no more; dev.to caps at 4)
    - `{{READING_TIME}}` — `Math.ceil(paragraph_count / 3)`
+   - `linkedinPost` (spec 36, required before LinkedIn publishes): a post
+     written for LinkedIn, ≤1300 chars, **no URL** (the publisher puts the
+     link in the first comment). Shape: one hook line that states the claim
+     or the number → a blank line → 3–5 short lines (one idea each, a
+     number where there is one) → a question people can answer from their
+     own work. Model it on *Classify before you code*, the only post with
+     comments and clicks. Never paste the article's first paragraph.
 5. Fill body placeholders from the four DEVLOG blocks, adjusting per format
    (build-log = chronological; pattern = shape-first; case-study = outcome-
    first; skeptic = pushback-first).
@@ -48,7 +55,9 @@ polish + tagline + tags + scheduling — not scaffolding.
    file on `open`).
 9. Print to the user:
    - Filepath created
-   - Suggested `content/blog/schedule.yml` block (commented, opt-in)
+   - Suggested `content/blog/schedule.yml` block (commented, opt-in):
+     LinkedIn on Tue–Thu at 13:00–15:00 UTC (8–10 am Chicago). Never
+     publish by hand at night: the midnight posts got the least reach.
    - Reminder to tighten tagline + tags + verify `readingTime`.
 
 ## Output
