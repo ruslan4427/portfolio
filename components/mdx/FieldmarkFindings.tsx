@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { FONT, STATUS, StatusIcon, T, type Status } from "./phones/fieldmark2/shared";
+import { FONT, STATUS, StatusIcon, T, WILLOW_PINS, WillowErase, WillowPin, type Status } from "./phones/fieldmark2/shared";
 
 // Spec 35 · "What the field found", as the app itself would show it: the
 // 2.0 plan with one marker per problem. In 1.0 the markers carry what the
@@ -173,6 +173,19 @@ export function FieldmarkFindings({ caption }: { caption?: string }) {
           <svg viewBox={`0 ${CROP_Y} ${IMG_W} ${CROP_H}`} className="block h-auto w-full" aria-hidden>
             <rect x="0" y={CROP_Y} width={IMG_W} height={CROP_H} fill={T.surface0} />
             <image href={IMG} x="0" y="0" width={IMG_W} height={IMG_H} preserveAspectRatio="none" />
+            <WillowErase />
+            {[...WILLOW_PINS].sort((a, b) => a.y - b.y).map((p, i) => (
+              <motion.g
+                key={p.i}
+                initial={{ opacity: 0, y: -40, scale: 0.6 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: false, margin: "-40px" }}
+                transition={{ duration: 0.5, delay: 0.15 + i * 0.035, ease: EASE }}
+                style={{ transformBox: "fill-box", transformOrigin: "center" }}
+              >
+                <WillowPin x={p.x} y={p.y} status={p.status} />
+              </motion.g>
+            ))}
             <g fontFamily={FONT}>
               <rect x={24} y={462} width={1136} height={190} rx={44} fill={T.surface1} stroke={T.line} strokeWidth={2} />
               <text x={64} y={540} fontSize={50} fontWeight={800} fill={T.ink}>SST Willow Creek · {v2 ? "2.0" : "1.0"}</text>

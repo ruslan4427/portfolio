@@ -219,3 +219,37 @@ export const F2_CSS = `
     .f2-root .m { animation: none !important; opacity: 1 !important; transform: none !important; }
   }
 `;
+
+// ── The real job: SST Willow Creek, camera first-floor plan ────────────────
+// Marker positions come from the 1.0 reconstruction (24 pins measured on
+// floor-plan-pins.png in a 430 × 934 frame), scaled back to the capture's
+// 1184 × 2574 pixels. Green = Done, the three red/orange ones = Needs review.
+import { PINS as WILLOW_RAW } from "../FieldmarkFloorPlan";
+
+export const WILLOW_IMG = "/case-studies/fieldmark/floor-plan-pins.png";
+export const WILLOW_W = 1184;
+export const WILLOW_H = 2574;
+const SX = WILLOW_W / 430;
+const SY = WILLOW_H / 934;
+export const WILLOW_PINS = WILLOW_RAW.map((p, i) => ({
+  i,
+  x: p.x * SX,
+  y: p.y * SY,
+  status: (p.color === "green" ? "done" : "review") as Status,
+}));
+
+/** White discs that hide the pins baked into the capture, so animated ones can land there. */
+export function WillowErase() {
+  return (
+    <g>
+      {WILLOW_PINS.map((p) => (
+        <circle key={p.i} cx={p.x} cy={p.y} r={70} fill="#FFFFFF" />
+      ))}
+    </g>
+  );
+}
+
+/** One plan marker in the app's style: status disc, yellow flag ring, "C" type letter, "F" badge. */
+export function WillowPin({ x, y, status }: { x: number; y: number; status: Status }) {
+  return <MarkerDisc x={x} y={y} status={status} label="C" r={50} />;
+}
