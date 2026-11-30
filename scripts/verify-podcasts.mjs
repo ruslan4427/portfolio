@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Fails the build if a case-study podcast breaks the template in
-// specs/31-podcast-companion (length, chapter shape, gist, and section ids
+// specs/31-podcast-companion and specs/37-podcast-episodes (length, chapter
+// or episode shape, gist, anchors, and section ids
 // that must exist in the MDX and cover it in order). Runs in `prebuild`.
 //
 // Imports the .ts sources directly (Node ≥ 22.18 strips types). On an older
@@ -11,10 +12,10 @@ import { join, resolve } from "node:path";
 
 const REPO = resolve(new URL("..", import.meta.url).pathname);
 
-let podcasts, validatePodcast, extractChapters;
+let podcasts, validatePodcast, extractChapters, extractHeadingIds;
 try {
   ({ podcasts, validatePodcast } = await import(join(REPO, "content/case-studies/podcasts.ts")));
-  ({ extractChapters } = await import(join(REPO, "lib/rehype-case-sections.ts")));
+  ({ extractChapters, extractHeadingIds } = await import(join(REPO, "lib/rehype-case-sections.ts")));
 } catch (e) {
   console.warn(`[verify-podcasts] skipped: cannot import TS on Node ${process.version} (${e.code ?? e.message})`);
   process.exit(0);
@@ -28,13 +29,15 @@ for (const [slug, podcast] of Object.entries(podcasts)) {
     failed++;
     continue;
   }
-  const ids = extractChapters(readFileSync(mdx, "utf8")).map((c) => c.id);
-  const errs = validatePodcast(podcast, ids);
+  const src = readFileSync(mdx, "utf8");
+  const ids = extractChapters(src).map((c) => c.id);
+  const errs = validatePodcast(podcast, ids, extractHeadingIds(src));
   if (errs.length) {
     failed++;
     console.error(`✗ ${slug}:\n  - ${errs.join("\n  - ")}`);
   } else {
-    console.log(`✓ ${slug}: ${podcast.chapters.length} chapters, ${podcast.totalSec}s, covers ${ids.filter((i) => /^\d+-/.test(i)).length} sections`);
+    const unit = podcast.format === "episodes" ? "episodes" : "chapters";
+    console.log(`✓ ${slug}: ${podcast.chapters.length} ${unit}, ${podcast.totalSec}s`);
   }
 }
 process.exit(failed ? 1 : 0);
