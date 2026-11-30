@@ -75,7 +75,7 @@ Existing task apps (Asana, ClickUp, Fieldwire) treat plans as attachments. In pr
 
 | Layer | Who |
 |---|---|
-| Field validation (test with crews) | Me |
+| Field validation (on our own jobs) | Me |
 | One-sentence spec | Me |
 | Impact analysis, options, trade-offs | Claude |
 | Implementation, Riverpod codegen, git | Claude |
@@ -108,7 +108,7 @@ _feat(auth): switch Sign in with Apple to native ASAuthorization (build 21)_ —
 </BeforeAfter>
 
 <FlowSchema
-  title="Build 20 → Build 21 · the 18-hour rejection-resubmit loop"
+  title="Build 20 → Build 21 · the overnight rejection-resubmit loop"
   rows={[
     {
       label: "Build 20 — web OAuth path, bounced on Guideline 2.1(a)",
@@ -155,7 +155,7 @@ _feat(auth): switch Sign in with Apple to native ASAuthorization (build 21)_ —
       },
     },
   ]}
-  caption="The rejection email became the sprint spec. Build 21 shipped 18 hours after the first native commit."
+  caption="The rejection email became the sprint spec. Build 21 was submitted about 10 hours after the native fix was committed (23:04 → 09:14)."
 />
 
 **Lesson:** *When Apple bounces you on auth UX, Claude can implement the native replacement in one session — but only if DEVLOG already contains the rejection text verbatim. Feelings don't route back into code; error strings do.*
@@ -246,7 +246,7 @@ _feat(auth): switch Sign in with Apple to native ASAuthorization (build 21)_ —
   items={[
     { value: "7 days", label: "First commit → App Store submission" },
     { value: "7 commits", label: "Five of them in the final 24h auth sprint" },
-    { value: "3 crews", label: "Live across 3 projects after approval" },
+    { value: "≈10 h", label: "Native fix → build 21 submitted" },
   ]}
 />
 
@@ -393,7 +393,7 @@ The same seven, written out: what went wrong, what we decided, how it was built,
     { label: "First commit → live on the App Store", values: ["10 days (09-12 → 09-22)", "20 days (10-24 → 11-13)"] },
     { label: "Commits", values: ["7", "140"] },
     { label: "Active Claude Code hours", values: ["not fully logged", "≈42 h"] },
-    { label: "Problem → fixed build", values: ["≈18 h (rejection → build 21)", "≈30 min (build 37 → crash-fixed 38)"] },
+    { label: "Problem → fixed build", values: ["≈10 h (native fix → build 21)", "≈30 min (build 37 → crash-fixed 38)"] },
     { label: "Biggest single change", values: ["native Sign in with Apple, 5 files", "offline mode, one afternoon"] },
   ]}
   caption="Same product, same developer. What changed between the columns is how the work was organised: the second time, field reports went straight into a loop that ends in a build on my phone."
