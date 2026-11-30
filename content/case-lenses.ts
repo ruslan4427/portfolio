@@ -87,7 +87,7 @@ export const caseLenses: Record<string, CaseLensData> = {
       },
       hiring: {
         headline: "A solo build that keeps its own memory: every decision dated, every rule earned.",
-        stats: [s("DEVLOG entries", "90"), s("Promoted", "14.4%"), s("Active days", "27"), s("Case studies", "6")],
+        stats: [s("DEVLOG entries", "91"), s("Promoted", "14.3%"), s("Active days", "27"), s("Case studies", "6")],
       },
       engineer: {
         headline: "A persistence layer for a stateless model: typed memory, a one-line index, a promotion gate.",
@@ -132,15 +132,15 @@ export const caseLenses: Record<string, CaseLensData> = {
         "Installer crews work off paper plans and texts, and sites have no signal. 1.0 shipped fast; the field found what it got wrong.",
       outcome: "2.0: one marker model, a full redesign, and an app that works offline, each tested on site.",
       time: "1.0 in 7 days",
-      timeNote: "2.0 three weeks later · TestFlight builds 22 → 55",
+      timeNote: "2.0 after 20 days of field fixes · TestFlight builds 22 → 55",
     },
     lenses: {
       founder: {
         headline: "Your PDF floor plan becomes a checklist that works with no signal, and a report your client can read.",
-        stats: [s("1.0 to App Store", "7 days"), s("TestFlight builds", "34"), s("Offline", "yes"), s("Report", "by plan page")],
+        stats: [s("1.0 to submission", "7 days"), s("TestFlight builds", "34"), s("Offline", "yes"), s("Report", "by plan page")],
       },
       hiring: {
-        headline: "Shipped 1.0 in a week, then rebuilt it into 2.0 from field feedback.",
+        headline: "Submitted 1.0 in a week, then rebuilt it into 2.0 from field use.",
         stats: [s("Commits to 2.0", "140"), s("Audit findings", "24"), s("Mockups", "45"), s("Release", "2.0.0")],
       },
       engineer: {

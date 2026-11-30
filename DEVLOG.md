@@ -2983,3 +2983,18 @@ Fourth pass (Ruslan):
 **Lesson:** A cross-post written for another platform reads as a clipping. The best of the seven was the one with a claim people could argue with, not the longest.
 
 ---
+
+## 2026-11-29 — FieldMark case: no claim contradicts another
+
+**Problem:** The 1.0 results still said "3 crews · Live across 3 projects", while the 2.0 chapter says the app was used by me and my foreman partner on our own jobs. Checking the rest against FieldMark's git log found a second error: the case said build 21 shipped "18 hours after the first native commit". The native fix landed at 23:04 on 09-18 and build 21 was submitted at 09:14 on 09-19, about 10 hours.
+
+**Decision:** Every number in the case and its lens copy must match the git log or the 2.0 chapter.
+- "3 crews" became "≈10 h · Native fix → build 21 submitted". The 1.0 vs 2.0 comparison uses the same ≈10 h.
+- "Test with crews" became "on our own jobs".
+- In the lens copy, "1.0 to App Store" became "1.0 to submission" (7 days to submission, 10 days to live), and "2.0 three weeks later" became "after 20 days of field fixes".
+
+**Result:** No figure in the case, the lens copy or the podcast script contradicts another. The podcast script got the same fixes, and the reviewer's error message now replaces "nothing happened", which is what FieldMark's DEVLOG records.
+
+**Lesson:** A version-2 chapter puts the version-1 claims back under review. Re-check the old numbers against git whenever a new chapter tells the story more precisely.
+
+---
