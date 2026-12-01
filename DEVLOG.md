@@ -2998,3 +2998,15 @@ Fourth pass (Ruslan):
 **Lesson:** A version-2 chapter puts the version-1 claims back under review. Re-check the old numbers against git whenever a new chapter tells the story more precisely.
 
 ---
+
+## 2026-11-30 — FieldMark podcast: six episodes, each paused at its own section
+
+**Problem:** The old podcast format was one long take with chapters, recorded in a tense tone. For a case this long, a 15-minute file is a big ask, and a listener who starts halfway down the page has to find their place in the audio.
+
+**Decision:** Spec 37 added an "episodes" format. Each block of the case gets one 2–3 minute HeyGen dialogue (host Marieke, guest Ruslan with a new voice clone), written as a conversation rather than a list of facts. `scripts/podcast-join.mjs` joins the renders into one file with 0.6 s gaps. Each episode's cue sits above its anchor heading (`##` or `###`). Playback pauses at the end of each episode, and the dock offers "Next". `verify-podcasts` checks the number of episodes, anchor order, and section coverage.
+
+**Result:** Six episodes, 14:58 in total, 63.8 MB mp4 and m4a. Each render was transcribed and diffed against its script: 96–99% word match, −17.6 to −18.3 LUFS. In Playwright the cues sit above the right headings, playback pauses at the 5→6 boundary, Next resumes episode 6, and the console stays clean. Two known flaws are kept: episode 5 has a different studio background in the guest close-ups, and episode 4 may soften one host line at 0:03.
+
+**Lesson:** Check each render against its script by transcribing it. Two renders dropped or rewrote a line, which was only caught by diffing the transcript.
+
+---

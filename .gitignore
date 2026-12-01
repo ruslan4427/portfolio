@@ -57,3 +57,6 @@ next-env.d.ts
 
 # Verified TTS clips (scripts/gen-blog-audio.mjs), regenerable
 .cache/
+
+# Per-episode podcast renders are inputs to scripts/podcast-join.mjs (spec 37)
+public/videos/podcast-*-[0-9].mp4

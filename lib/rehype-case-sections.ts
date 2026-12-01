@@ -26,6 +26,7 @@ export function rehypeCaseSections() {
     const out: RootContent[] = [];
     let current: Element | null = null;
     const seen = new Map<string, number>();
+    const seenSub = new Map<string, number>(); // separate, so ## ids never shift
 
     for (const node of tree.children) {
       if (node.type === "element" && node.tagName === "h2") {
@@ -43,6 +44,14 @@ export function rehypeCaseSections() {
         };
         out.push(current);
       } else if (current) {
+        // ### headings get ids too, so a podcast episode can anchor to a
+        // sub-block (spec 37). The chapter rail stays ##-only.
+        if (node.type === "element" && node.tagName === "h3" && !node.properties?.id) {
+          const base = slugifyHeading(textOf(node)) || "subsection";
+          const n = seenSub.get(base) ?? 0;
+          seenSub.set(base, n + 1);
+          node.properties = { ...node.properties, id: n === 0 ? base : `${base}-${n + 1}` };
+        }
         current.children.push(node as ElementContent);
       } else {
         out.push(node);
@@ -74,4 +83,31 @@ export function extractChapters(source: string): CaseChapter[] {
     chapters.push({ id: n === 0 ? base : `${base}-${n + 1}`, title });
   }
   return chapters;
+}
+
+/**
+ * Every ## and ### id in document order, as the rehype pass assigns them.
+ * Used to check podcast anchors at build time (spec 37).
+ */
+export function extractHeadingIds(source: string): string[] {
+  const seen = new Map<string, number>();
+  const seenSub = new Map<string, number>();
+  const ids: string[] = [];
+  let inFence = false;
+  let inSection = false;
+  for (const line of source.split("\n")) {
+    if (/^\s*```/.test(line)) inFence = !inFence;
+    if (inFence) continue;
+    const m = /^(##|###)\s+(.+?)\s*#*\s*$/.exec(line);
+    if (!m) continue;
+    if (m[1] === "###" && !inSection) continue;
+    if (m[1] === "##") inSection = true;
+    const title = m[2].replace(/\\(.)/g, "$1").replace(/[*`]/g, "").trim();
+    const map = m[1] === "##" ? seen : seenSub;
+    const base = slugifyHeading(title) || (m[1] === "##" ? "section" : "subsection");
+    const n = map.get(base) ?? 0;
+    map.set(base, n + 1);
+    ids.push(n === 0 ? base : `${base}-${n + 1}`);
+  }
+  return ids;
 }

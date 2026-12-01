@@ -13,6 +13,10 @@
 //   • Drift card: shown when none of the playing chapter's sections is on
 //     screen. It offers "back to that part" or "play the part I'm reading".
 // Opt-in throughout: nothing plays until the reader asks.
+//
+// Episodes format (specs/37-podcast-episodes): the same timeline holds 5–7
+// episodes. Each cue sits above its anchor heading (## or ###), playback
+// pauses at the end of an episode, and the dock offers the next one.
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -20,7 +24,10 @@ import { createPortal } from "react-dom";
 import { VideoModal } from "@/components/ui/VideoModal";
 import { track } from "@/lib/analytics";
 import { usePrefersReducedMotion } from "@/lib/motion";
-import { validatePodcast, type Podcast, type PodcastChapter } from "@/content/case-studies/podcasts";
+import { anchorOf, validatePodcast, type Podcast, type PodcastChapter } from "@/content/case-studies/podcasts";
+
+/** Seconds before an episode boundary where playback stops (inside the join gap). */
+const EPISODE_STOP = 0.3;
 
 function fmt(sec: number): string {
   if (!Number.isFinite(sec)) return "0:00";
@@ -76,13 +83,23 @@ export function PodcastCompanion({ podcast }: { podcast: Podcast }) {
     resumeAudio: false,
   });
   const [modal, setModal] = useState<{ open: boolean; startAt: number }>({ open: false, startAt: 0 });
+  const [readingEpisodeId, setReadingEpisodeId] = useState<string | null>(null);
+  const [endedId, setEndedId] = useState<string | null>(null);
+  const prevTime = useRef(0);
+  const episodes = podcast.format === "episodes";
+  const indexOf = (c: PodcastChapter) => podcast.chapters.indexOf(c);
+  /** "§ 5–6" for chapters, "Episode 3" for episodes. */
+  const label = (c: PodcastChapter) => (episodes ? `Episode ${indexOf(c) + 1}` : sectionRange(c));
 
   // eslint-disable-next-line react-hooks/set-state-in-effect -- client-only mount gate
   useEffect(() => setMounted(true), []);
 
   const chapterOfSection = useCallback(
-    (id: string | null) => (id ? podcast.chapters.find((c) => c.sectionIds.includes(id)) ?? null : null),
-    [podcast],
+    (id: string | null) => {
+      if (episodes) return podcast.chapters.find((c) => c.id === readingEpisodeId) ?? null;
+      return id ? podcast.chapters.find((c) => c.sectionIds.includes(id)) ?? null : null;
+    },
+    [podcast, episodes, readingEpisodeId],
   );
 
   /** What playback controls drive: the round video if open, else audio. */
@@ -95,20 +112,22 @@ export function PodcastCompanion({ podcast }: { podcast: Podcast }) {
   useEffect(() => {
     if (process.env.NODE_ENV === "production") return;
     const ids = Array.from(document.querySelectorAll("article section[id]")).map((s) => s.id);
-    const errs = validatePodcast(podcast, ids);
+    const headings = Array.from(document.querySelectorAll("article section[id], article section h3[id]")).map((s) => s.id);
+    const errs = validatePodcast(podcast, ids, headings);
     if (errs.length) console.warn("[podcast] template violations:\n- " + errs.join("\n- "));
   }, [podcast]);
 
-  // Cue hosts: one <div> inserted before each chapter's first heading.
+  // Cue hosts: one <div> inserted before each chapter's anchor heading
+  // (a section's own h2, or an h3 inside it for episodes).
   useEffect(() => {
     const hosts: Record<string, HTMLElement> = {};
     podcast.chapters.forEach((c) => {
-      const section = document.getElementById(c.sectionIds[0]);
-      const h2 = section?.querySelector(":scope > h2");
-      if (!section || !h2) return;
+      const anchor = document.getElementById(anchorOf(c));
+      const heading = anchor?.tagName === "SECTION" ? anchor.querySelector(":scope > h2") : anchor;
+      if (!heading?.parentNode) return;
       const host = document.createElement("div");
       host.dataset.podcastCue = c.id;
-      section.insertBefore(host, h2);
+      heading.parentNode.insertBefore(host, heading);
       hosts[c.id] = host;
     });
     // eslint-disable-next-line react-hooks/set-state-in-effect -- DOM hosts exist only after mount
@@ -154,25 +173,78 @@ export function PodcastCompanion({ podcast }: { podcast: Podcast }) {
     };
   }, [podcast]);
 
+  // Episodes: which episode's block is being read. The last anchor above
+  // 40% of the viewport wins, so episodes that share a ## still differ.
+  useEffect(() => {
+    if (!episodes) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      let id: string | null = null;
+      for (const c of podcast.chapters) {
+        const el = document.getElementById(anchorOf(c));
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) id = c.id;
+      }
+      setReadingEpisodeId(id);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [episodes, podcast]);
+
   // Time and play state follow whichever medium is active.
   useEffect(() => {
     const el = bubble.open ? bubbleRef.current : audioRef.current;
     if (!el) return;
-    const onTime = () => setCurrentTime(el.currentTime);
-    const onPlay = () => setPlaying(true);
+    const onTime = () => {
+      const t = el.currentTime;
+      const prev = prevTime.current;
+      prevTime.current = t;
+      // Episodes: stop in the gap at an episode's end when playback (not a
+      // seek) crosses it, and offer the next episode in the dock.
+      if (episodes && !el.paused && t - prev > 0 && t - prev < 1.5) {
+        const next = podcast.chapters.find((c) => c.startSec > 0 && prev < c.startSec - EPISODE_STOP && t >= c.startSec - EPISODE_STOP);
+        if (next) {
+          const ended = podcast.chapters[podcast.chapters.indexOf(next) - 1];
+          el.pause();
+          el.currentTime = Math.min(t, next.startSec - EPISODE_STOP);
+          prevTime.current = el.currentTime;
+          setEndedId(ended.id);
+          track("podcast_episode_complete", { episode: podcast.chapters.indexOf(ended) + 1 });
+        }
+      }
+      setCurrentTime(el.currentTime);
+    };
+    const onPlay = () => {
+      setPlaying(true);
+      setEndedId(null);
+    };
     const onPause = () => setPlaying(false);
+    const onEnded = () => {
+      setPlaying(false);
+      if (!episodes) return;
+      const last = podcast.chapters[podcast.chapters.length - 1];
+      setEndedId(last.id);
+      track("podcast_episode_complete", { episode: podcast.chapters.length });
+    };
     el.addEventListener("timeupdate", onTime);
     el.addEventListener("play", onPlay);
     el.addEventListener("pause", onPause);
-    el.addEventListener("ended", onPause);
+    el.addEventListener("ended", onEnded);
     setPlaying(!el.paused);
     return () => {
       el.removeEventListener("timeupdate", onTime);
       el.removeEventListener("play", onPlay);
       el.removeEventListener("pause", onPause);
-      el.removeEventListener("ended", onPause);
+      el.removeEventListener("ended", onEnded);
     };
-  }, [mounted, bubble.open]);
+  }, [mounted, bubble.open, episodes, podcast]);
 
   const liveChapter =
     [...podcast.chapters].reverse().find((c) => c.startSec <= currentTime) ?? podcast.chapters[0];
@@ -210,17 +282,22 @@ export function PodcastCompanion({ podcast }: { podcast: Podcast }) {
         return;
       }
       m.currentTime = c.startSec;
+      prevTime.current = c.startSec;
       m.play().catch(() => {});
-      track("podcast_play", { chapter: c.id, medium: bubble.open ? "video" : "audio" });
+      track("podcast_play", {
+        chapter: c.id,
+        medium: bubble.open ? "video" : "audio",
+        ...(episodes ? { episode: podcast.chapters.indexOf(c) + 1 } : {}),
+      });
     },
-    [media, podcast, bubble.open],
+    [media, podcast, bubble.open, episodes],
   );
 
   const scrollToChapter = useCallback(
     (c: PodcastChapter) => {
-      document
-        .getElementById(c.sectionIds[0])
-        ?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      const anchor = document.getElementById(anchorOf(c));
+      const host = document.querySelector(`[data-podcast-cue="${CSS.escape(c.id)}"]`);
+      (host ?? anchor)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     },
     [reduced],
   );
@@ -292,11 +369,16 @@ export function PodcastCompanion({ podcast }: { podcast: Podcast }) {
   const dockMoment = started ? currentTime : readingChapter.startSec;
   const chapterEnd = (c: PodcastChapter) =>
     podcast.chapters[podcast.chapters.indexOf(c) + 1]?.startSec ?? total;
-  const drifted =
-    started &&
-    !!activeSectionId &&
-    readingChapter.id !== liveChapter.id &&
-    !liveChapter.sectionIds.some((id) => onScreen.has(id));
+  const drifted = episodes
+    ? started && !!readingEpisodeId && readingChapter.id !== liveChapter.id
+    : started &&
+      !!activeSectionId &&
+      readingChapter.id !== liveChapter.id &&
+      !liveChapter.sectionIds.some((id) => onScreen.has(id));
+  /** Time as shown to people: inside the episode for episodes, else absolute. */
+  const shown = (t: number, c: PodcastChapter) => (episodes ? Math.max(0, t - c.startSec) : t);
+  const endedEpisode = !playing && endedId ? podcast.chapters.find((c) => c.id === endedId) ?? null : null;
+  const nextEpisode = endedEpisode ? podcast.chapters[indexOf(endedEpisode) + 1] ?? null : null;
   // Desktop: dock whenever in the article. Phone: only once started (the cues are the entry).
   const dockVisibility = started ? "flex" : inArticle ? "hidden sm:flex" : "hidden";
 
@@ -313,7 +395,9 @@ export function PodcastCompanion({ podcast }: { podcast: Podcast }) {
         aria-label={
           isLive && playing
             ? `Pause podcast chapter ${i + 1}`
-            : `Play podcast chapter ${i + 1}, ${c.title}, from ${fmt(c.startSec)}`
+            : episodes
+              ? `Play podcast episode ${i + 1} of ${podcast.chapters.length}, ${c.title}, ${fmt(len)}`
+              : `Play podcast chapter ${i + 1}, ${c.title}, from ${fmt(c.startSec)}`
         }
         className="group mb-4 flex w-full max-w-[560px] items-start gap-3 rounded-[var(--radius-tile)] py-1 text-left focus-visible:shadow-[var(--focus-ring)] focus-visible:outline-none"
       >
@@ -333,14 +417,25 @@ export function PodcastCompanion({ podcast }: { podcast: Podcast }) {
               isLive ? "text-[color:var(--accent)]" : "text-[color:var(--ink-muted)]"
             }`}
           >
-            {isLive
-              ? `${playing ? "Now playing" : "Paused"} · ${fmt(currentTime)} / ${fmt(chapterEnd(c))}`
-              : `Podcast · ch. ${i + 1} of ${podcast.chapters.length} · ${fmt(c.startSec)} · ${len} s`}
-            <span className="font-normal normal-case tracking-normal text-[color:var(--ink-muted)]">
-              {" "}
-              · about {sectionRange(c)}
-            </span>
+            {episodes
+              ? isLive
+                ? `${playing ? "Now playing" : "Paused"} · Episode ${i + 1} of ${podcast.chapters.length} · ${fmt(currentTime - c.startSec)} / ${fmt(len)}`
+                : `Podcast · Episode ${i + 1} of ${podcast.chapters.length} · ${fmt(len)}`
+              : isLive
+                ? `${playing ? "Now playing" : "Paused"} · ${fmt(currentTime)} / ${fmt(chapterEnd(c))}`
+                : `Podcast · ch. ${i + 1} of ${podcast.chapters.length} · ${fmt(c.startSec)} · ${len} s`}
+            {!episodes && (
+              <span className="font-normal normal-case tracking-normal text-[color:var(--ink-muted)]">
+                {" "}
+                · about {sectionRange(c)}
+              </span>
+            )}
           </span>
+          {episodes && (
+            <span className="mt-0.5 block font-sans text-[15px] font-semibold leading-snug text-[color:var(--ink-primary)]">
+              {c.title}
+            </span>
+          )}
           <span className="mt-0.5 block font-sans text-[14px] leading-snug text-[color:var(--ink-body)]">{c.gist}</span>
           {isLive && (
             <span aria-hidden className="mt-2 block h-[2px] w-full max-w-[320px] rounded-full bg-[color:var(--hairline)]">
@@ -361,8 +456,8 @@ export function PodcastCompanion({ podcast }: { podcast: Podcast }) {
   const driftCard = drifted && (
     <div className={`${bubble.open ? "hidden sm:block" : ""} w-[min(232px,calc(100vw-24px))] rounded-[var(--radius-tile)] border border-[color:var(--outline)] bg-[color:var(--bg-elevated)] p-3 shadow-[var(--shadow-float)]`}>
       <div className="font-sans text-[12px] leading-snug text-[color:var(--ink-body)]">
-        You&apos;re reading <b>{sectionRange(readingChapter)}</b>. The podcast is on{" "}
-        <b className="text-[color:var(--accent)]">{sectionRange(liveChapter)}</b>.
+        You&apos;re reading <b>{label(readingChapter)}</b>. The podcast is on{" "}
+        <b className="text-[color:var(--accent)]">{label(liveChapter)}</b>.
       </div>
       <div className="mt-2 flex gap-1.5">
         <button
@@ -373,7 +468,7 @@ export function PodcastCompanion({ podcast }: { podcast: Podcast }) {
           }}
           className="h-8 flex-1 rounded-[var(--radius-pill)] border border-[color:var(--outline)] font-sans text-[11px] text-[color:var(--ink-primary)] hover:bg-[color:var(--bg-page)]"
         >
-          ↑ Back to {sectionRange(liveChapter)}
+          ↑ Back to {label(liveChapter)}
         </button>
         <button
           type="button"
@@ -383,7 +478,7 @@ export function PodcastCompanion({ podcast }: { podcast: Podcast }) {
           }}
           className="h-8 flex-1 rounded-[var(--radius-pill)] bg-[color:var(--cta)] font-sans text-[11px] text-[color:var(--cta-ink)]"
         >
-          ▶ Play {sectionRange(readingChapter)}
+          ▶ Play {label(readingChapter)}
         </button>
       </div>
     </div>
@@ -435,14 +530,16 @@ export function PodcastCompanion({ podcast }: { podcast: Podcast }) {
                 </div>
                 <div className="w-[168px] text-center sm:w-[232px]">
                   <div className="font-sans text-[10px] font-semibold uppercase tracking-[0.1em] text-[color:var(--ink-muted)]">
-                    {fmt(currentTime)} / {fmt(total)}
+                    {episodes
+                      ? `${fmt(shown(currentTime, liveChapter))} / ${fmt(chapterEnd(liveChapter) - liveChapter.startSec)}`
+                      : `${fmt(currentTime)} / ${fmt(total)}`}
                   </div>
                   <button
                     type="button"
                     onClick={() => scrollToChapter(liveChapter)}
                     className="max-w-full truncate font-sans text-[12px] font-semibold text-[color:var(--ink-primary)] underline decoration-[color:var(--accent)] decoration-2 underline-offset-4 sm:text-[13px]"
                   >
-                    About {sectionRange(liveChapter)} · {liveChapter.title}
+                    {episodes ? "" : "About "}{label(liveChapter)} · {liveChapter.title}
                   </button>
                 </div>
                 <div className="flex gap-2">
@@ -468,11 +565,11 @@ export function PodcastCompanion({ podcast }: { podcast: Podcast }) {
               <button
                 type="button"
                 onClick={openBubble}
-                aria-label={`Watch ${sectionRange(dockChapter)}, ${dockChapter.title}, from ${fmt(dockMoment)}`}
+                aria-label={`Watch ${label(dockChapter)}, ${dockChapter.title}, from ${fmt(shown(dockMoment, dockChapter))}`}
                 className="group flex items-center gap-3 focus-visible:outline-none"
               >
                 <span className="pointer-events-none hidden whitespace-nowrap rounded-[var(--radius-pill)] bg-[color:var(--ink-primary)] px-3 py-1.5 font-sans text-[11px] font-medium text-[color:var(--bg-page)] opacity-0 transition-opacity duration-[var(--dur-fast)] group-hover:opacity-100 group-focus-visible:opacity-100 sm:inline">
-                  Watch {sectionRange(dockChapter)} · from {fmt(dockMoment)} <span className="opacity-60">(V)</span>
+                  Watch {label(dockChapter)} · from {fmt(shown(dockMoment, dockChapter))} <span className="opacity-60">(V)</span>
                 </span>
                 <span className="relative block h-14 w-14 rounded-full transition-transform duration-[var(--dur-fast)] group-hover:scale-105 group-focus-visible:shadow-[var(--focus-ring)] sm:h-16 sm:w-16">
                   <Ring progress={progress} />
@@ -492,7 +589,24 @@ export function PodcastCompanion({ podcast }: { podcast: Podcast }) {
                 </span>
               </button>
             )}
-            {driftCard}
+            {nextEpisode && !bubble.open && (
+              <button
+                type="button"
+                onClick={() => {
+                  scrollToChapter(nextEpisode);
+                  playChapter(nextEpisode);
+                }}
+                className="w-[min(232px,calc(100vw-24px))] rounded-[var(--radius-tile)] border border-[color:var(--outline)] bg-[color:var(--bg-elevated)] p-3 text-left shadow-[var(--shadow-float)] hover:bg-[color:var(--bg-page)] focus-visible:shadow-[var(--focus-ring)] focus-visible:outline-none"
+              >
+                <span className="block font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[color:var(--ink-muted)]">
+                  Next · Episode {indexOf(nextEpisode) + 1} of {podcast.chapters.length} ▶
+                </span>
+                <span className="mt-0.5 block font-sans text-[13px] font-semibold leading-snug text-[color:var(--ink-primary)]">
+                  {nextEpisode.title}
+                </span>
+              </button>
+            )}
+            {!nextEpisode && driftCard}
           </div>
 
           <VideoModal
