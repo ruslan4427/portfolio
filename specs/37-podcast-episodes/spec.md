@@ -1,6 +1,6 @@
 # Spec 37 — Podcast in episodes (amends spec 31)
 
-Status: built on `feat/podcast-episodes`, tested with episodes 1–3; ships when all six are rendered. First user:
+Status: shipped 2026-11-30 with all six FieldMark episodes (14:58). First user:
 FieldMark (6 episodes, script in
 `~/.claude/projects/-Users-ruslan-portfolio/podcast_scripts/03b_fieldmark_v2.md`).
 

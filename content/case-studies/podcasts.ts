@@ -140,7 +140,7 @@ export const podcasts: Record<string, Podcast> = {
     // Spec 37: six HeyGen episodes joined by scripts/podcast-join.mjs.
     // startSec / totalSec are the script's output; re-run it after any re-render.
     format: "episodes",
-    totalSec: 452,
+    totalSec: 898,
     audioSrc: "/videos/podcast-fieldmark.m4a",
     videoSrc: "/videos/podcast-fieldmark.mp4",
     videoPoster: "/videos/podcast-fieldmark-poster.jpg",
@@ -167,6 +167,29 @@ export const podcasts: Record<string, Podcast> = {
         gist: "A real job site, a pin that stayed orange, and Notify pressed five times.",
         startSec: 290.9,
         sectionIds: ["after-launch-what-the-field-found"],
+      },
+      {
+        id: "ep4",
+        title: "Ghost pins and self-promotions",
+        gist: "Two calendars, gloves in bright sun, ghost pins, and anyone could make themselves foreman.",
+        startSec: 452.1,
+        anchorId: "the-seven-problems-one-by-one",
+        sectionIds: ["after-launch-what-the-field-found"],
+      },
+      {
+        id: "ep5",
+        title: "Solving the basement problem",
+        gist: "No signal underground, one afternoon of work, and Page five of one.",
+        startSec: 620.6,
+        anchorId: "the-architecture-before-and-after",
+        sectionIds: ["after-launch-what-the-field-found"],
+      },
+      {
+        id: "ep6",
+        title: "The thirty-minute fix",
+        gist: "Who was on the team, what 20 days bought, and the lesson for the cover.",
+        startSec: 767.8,
+        sectionIds: ["reflection"],
       },
     ],
   },
