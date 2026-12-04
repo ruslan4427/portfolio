@@ -341,11 +341,10 @@ html.lenis body {
   font-family: var(--font-sans, Inter, "Helvetica Neue", sans-serif);
   color: #141414;
 }
-.fm-cover-fallback { display: none; }
 
+/* Reduced motion: the same 2.0 scene, held still (the old fallback JPG was 1.0). */
 @media (prefers-reduced-motion: reduce) {
-  .fm-cover-wrap { display: none; }
-  .fm-cover-fallback { display: block; }
+  .fm-cover-scene .fm-m { animation: none !important; }
 }
 
 .fm-m {
