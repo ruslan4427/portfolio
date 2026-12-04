@@ -3024,3 +3024,18 @@ Fourth pass (Ruslan):
 **Lesson:** A daily quota is a schedule, not a blocker. A retry loop with the right interval finished the rollout in four days without anyone watching.
 
 ---
+
+## 2026-12-03 — hrekov-dev case: audited, and a chapter on what came next (spec 38)
+
+**Problem:** The case argues that the machine keeps its numbers honest, but it contradicted itself in more than a dozen places. It described the memory folder as 28 files (there are 52), cited 57 journal entries, "five committed specs" and a nine-class classifier, and showed a dot grid that Sprint 28 had deleted. The guard missed all of these because its list of number words stopped at "fifty", so larger counts were skipped instead of checked. PR #29 added one more: 72 in the tiles, "seventy-one" in the prose.
+
+**Decision:**
+- Every claim was checked against disk or git. A stale claim became either the true value or a dated snapshot, such as the 28-file listing "as first published, 2026-09-27".
+- The October sections stay. A new "§10 After the first case" covers 10-14 → 12-03 from DEVLOG entries only: going public, eleven sprints in two days, a quiet month (two posts and cron, no sprints), seven specs in four days, and the guard that caught this case.
+- `verify-case-study-numbers` now covers number words 0–199, the ramp-up sentence, the memory-type tiles, and the ActivityChart (its counts must sum to the DEVLOG total and its durations to the day span).
+
+**Result:** The ActivityChart covers every DEVLOG entry, and the quiet month shows as a flat stretch. A negative test with old values ("Ninety-one", "seventy-one", "× thirty files", feedback = 9, a chart one entry short) fails with five messages, one per value. The new chapter renders on desktop and phone without overflow or console errors.
+
+**Lesson:** A check that skips what it can't parse looks the same as a check that passed. A guard needs a negative test for every class of value it claims to cover.
+
+---

@@ -58,6 +58,18 @@ function readMdxDetails() {
   return details;
 }
 
+function numberWords(max) {
+  const ones = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+  const tens = ["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+  const say = (n) => {
+    if (n < 20) return ones[n];
+    if (n < 100) return tens[Math.floor(n / 10)] + (n % 10 ? "-" + ones[n % 10] : "");
+    const rest = n % 100;
+    return "a hundred" + (rest ? " and " + say(rest) : "");
+  };
+  return Array.from({ length: max + 1 }, (_, n) => say(n));
+}
+
 function countHeadings(path) {
   const src = readFileSync(path, "utf8");
   return (src.match(/^## /gm) ?? []).length;
@@ -346,7 +358,10 @@ if (disk.memory !== null) {
 
 // 5. projects.ts hrekov-dev tagline — "...X memory files, one recursive proof."
 if (disk.memory !== null) {
-  const WORDS = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty","twenty-one","twenty-two","twenty-three","twenty-four","twenty-five","twenty-six","twenty-seven","twenty-eight","twenty-nine","thirty","thirty-one","thirty-two","thirty-three","thirty-four","thirty-five","thirty-six","thirty-seven","thirty-eight","thirty-nine","forty","forty-one","forty-two","forty-three","forty-four","forty-five","forty-six","forty-seven","forty-eight","forty-nine","fifty"];
+  // 0–199 as words. The old hand-typed list stopped at "fifty", so
+  // "seventy-one calendar days" and "Ninety-one journal entries" were skipped
+  // instead of checked (2026-12-01).
+  const WORDS = numberWords(199);
   const projects = readFileSync(PROJECTS, "utf8");
   const tagMatch = projects.match(
     /slug:\s*"hrekov-dev"[\s\S]{0,400}?tagline:\s*"([^"]+)"/,
@@ -434,13 +449,17 @@ if (disk.memory !== null) {
 // 7. hrekov-dev.mdx body — number-word prose claims against disk
 //    (STABLE_LOGIC rule 2026-10-03: numbers-in-prose cover body, not only frontmatter)
 if (disk.memory !== null) {
-  const WORDS = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty","twenty-one","twenty-two","twenty-three","twenty-four","twenty-five","twenty-six","twenty-seven","twenty-eight","twenty-nine","thirty","thirty-one","thirty-two","thirty-three","thirty-four","thirty-five","thirty-six","thirty-seven","thirty-eight","thirty-nine","forty","forty-one","forty-two","forty-three","forty-four","forty-five","forty-six","forty-seven","forty-eight","forty-nine","fifty"];
+  // 0–199 as words. The old hand-typed list stopped at "fifty", so
+  // "seventy-one calendar days" and "Ninety-one journal entries" were skipped
+  // instead of checked (2026-12-01).
+  const WORDS = numberWords(199);
   const mdxSrc = readFileSync(MDX, "utf8");
   const bodyOnly = mdxSrc.replace(/^---\n[\s\S]*?\n---/, ""); // strip frontmatter
   const checks = [
     { pattern: /\b([a-z-]+)\s+memory\s+files?\b/gi, expectedWord: WORDS[disk.memory], unit: "memory files" },
     { pattern: /\b([a-z-]+)\s+Markdown\s+files?\b/g, expectedWord: WORDS[disk.memory], unit: "Markdown files" },
     { pattern: /\b([a-z-]+)\s+journal\s+entr(?:y|ies)\b/gi, expectedWord: WORDS[disk.devlog], unit: "journal entries" },
+    { pattern: /\bper\s+file\s+×\s+([a-z-]+)\s+files\b/gi, expectedWord: WORDS[disk.memory], unit: "files (ramp-up)" },
     { pattern: /\b([a-z-]+)\s+sprints?\s+across\s+([a-z-]+)\s+calendar\s+days?\b/gi, expectedWord: null, unit: "sprints-across-days" },
   ];
   for (const { pattern, expectedWord, unit } of checks) {
@@ -495,6 +514,43 @@ if (disk.memory !== null) {
       if (Math.abs(+stripped - expectedPer) > 0.1)
         problems.push(`mdx <MetricGrid> per-day: text=${perDayVal}, expected=~${expectedPer.toFixed(1)}`);
     }
+  }
+}
+
+// 8b. hrekov-dev.mdx §3 type-distribution MetricGrid — one tile per memory
+//     type (project / feedback / reference / user) must match the files'
+//     `type:` frontmatter on disk. The tiles said 16 / 9 / 2 / 1 for weeks
+//     after the folder passed fifty files.
+if (disk.memory !== null) {
+  const byType = {};
+  for (const f of readdirSync(MEMORY_DIR)) {
+    if (!f.endsWith(".md") || f === "MEMORY.md") continue;
+    const t = readFileSync(join(MEMORY_DIR, f), "utf8").match(/^\s*type:\s*(\w+)/m)?.[1] ?? "none";
+    byType[t] = (byType[t] ?? 0) + 1;
+  }
+  const mdxSrc = readFileSync(MDX, "utf8");
+  const grid = [...mdxSrc.matchAll(/<MetricGrid[\s\S]*?items=\{\[([\s\S]*?)\]\}/g)].find((g) =>
+    /label:\s*"feedback"/.test(g[1]),
+  );
+  if (!grid) problems.push("§3 memory-type MetricGrid not found");
+  else
+    for (const t of ["project", "feedback", "reference", "user"]) {
+      const v = grid[1].match(new RegExp(`value:\\s*"(\\d+)"[^}]*label:\\s*"${t}"`))?.[1];
+      if (v === undefined) problems.push(`§3 memory-type tile "${t}" missing`);
+      else if (+v !== (byType[t] ?? 0)) problems.push(`§3 memory-type tile "${t}": text=${v}, disk=${byType[t] ?? 0}`);
+    }
+}
+
+// 8c. hrekov-dev.mdx <ActivityChart> — when it counts DEVLOG entries, its
+//     phase counts must sum to the DEVLOG total and its durations to the day
+//     span, so the chart can't keep describing an older stretch of time.
+{
+  const mdxSrc = readFileSync(MDX, "utf8");
+  const chart = mdxSrc.match(/<ActivityChart[\s\S]*?\n\/>/)?.[0];
+  if (chart && /metric="DEVLOG entries"/.test(chart)) {
+    const sum = (k) => [...chart.matchAll(new RegExp(`${k}:\\s*(\\d+)`, "g"))].reduce((a, m) => a + +m[1], 0);
+    if (sum("count") !== disk.devlog) problems.push(`ActivityChart counts sum to ${sum("count")}, DEVLOG has ${disk.devlog}`);
+    if (sum("duration") !== disk.daysSpan) problems.push(`ActivityChart durations sum to ${sum("duration")}, day span is ${disk.daysSpan}`);
   }
 }
 

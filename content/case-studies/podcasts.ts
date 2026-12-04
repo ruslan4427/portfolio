@@ -237,7 +237,7 @@ export const podcasts: Record<string, Podcast> = {
         title: "How to steal it",
         gist: "Copy the shape, not the files, and the loop documents itself.",
         startSec: 175,
-        sectionIds: ["9-how-to-steal-it", "10-the-recursive-close"],
+        sectionIds: ["9-how-to-steal-it", "10-after-the-first-case-what-the-machine-did-next", "11-the-recursive-close"],
       },
     ],
   },
