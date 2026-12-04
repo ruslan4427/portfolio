@@ -2997,6 +2997,8 @@ Fourth pass (Ruslan):
 
 **Lesson:** A version-2 chapter puts the version-1 claims back under review. Re-check the old numbers against git whenever a new chapter tells the story more precisely.
 
+
+**Follow-up, 2026-12-03 — the /work cover:** The FieldMark card cover still animated the 1.0 plans list, so the case page said 2.0 while the card showed 1.0. The phone in the cover now shows the real 2.0 plan screen (`v2/plan.png`, the same capture as the case). The callouts show 2.0 data from that screen: Riverside Family Clinic, Level 2 · LV, and 27 markers on page 1 of 2 split 11 / 5 / 1 / 2 / 8 by status. Under reduced motion the cover used to fall back to the 1.0 JPG. It now shows the same scene with the animation stopped. "Built with" keeps Firebase, because `firebase_messaging` and `firebase_crashlytics` are both still in FieldMark's `pubspec.yaml`.
 ---
 
 ## 2026-11-30 — FieldMark podcast: six episodes, each paused at its own section

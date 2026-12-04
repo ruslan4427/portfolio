@@ -92,7 +92,7 @@ export const projects: Project[] = [
     stackTags: ["flutter"],
     preview: {
       src: "/case-studies/fieldmark/cover.jpg",
-      alt: "Fieldmark case-study cover — iPhone with the architectural floor plan screen tilted on a saturated blue backdrop, callout cards reading 'Floor 2 · 24 markers', 'Foreman Pin · Camera · Mech Room', and 'Approved · Build 21', beside the Playfair headline 'The plan is the backlog.'",
+      alt: "FieldMark cover — an iPhone showing the 2.0 plan screen, Level 2 Low Voltage with 27 status-coloured markers on a clinic floor plan, beside callout cards for the project Riverside Family Clinic, the plan, and a marker count by status.",
       orientation: "landscape",
     },
   },
