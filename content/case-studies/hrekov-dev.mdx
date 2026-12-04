@@ -26,13 +26,13 @@ stackItems:
 live:
   label: hrekov.dev
   href: https://hrekov.dev
-dateRange: "2026-09-20 → 2026-10-10"
+dateRange: "2026-09-20 → ongoing"
 year: "2026"
 status: shipped
 featured: false
 publishedAt: "2026-09-27"
 updatedAt: "2026-11-29"
-readingTime: 7
+readingTime: 8
 tokenScorecard:
   tokens: 61896355
   complexity: "L"
@@ -69,7 +69,7 @@ supportingArtifacts:
     href: "https://github.com/ruslan4427/portfolio"
   - type: cost
     label: "DEVLOG → STABLE_LOGIC promotion rate"
-    detail: "13 rules graduated from 93 journal entries · 14.0%"
+    detail: "13 rules graduated from 94 journal entries · 13.8%"
   - type: timeline
     label: "Cadence to date"
     detail: "30 sprints across 75 calendar days · ~0.4 sprints/day"
@@ -107,7 +107,7 @@ isn't — the site is a byproduct. The actual artifact is the workflow
 that produced it, and the workflow only holds up if I can show it
 working on something. This portfolio was the something.
 
-Fifty-two memory files. Ninety-three journal entries. Thirteen of them
+Fifty-two memory files. Ninety-four journal entries. Thirteen of them
 promoted to durable rules. Thirty sprints across seventy-five calendar days,
 solo. Every decision is on disk, timestamped, in a public repo you can
 clone. Half the interesting ones are wrong on the first pass — the
@@ -120,24 +120,26 @@ engagement, don't read a whitepaper. Read the machine that made itself.
   columns={3}
   items={[
     { value: "52", label: "memory files on disk" },
-    { value: "93", label: "DEVLOG entries" },
-    { value: "13 → 14.0%", label: "promoted to STABLE_LOGIC" },
+    { value: "94", label: "DEVLOG entries" },
+    { value: "13 → 13.8%", label: "promoted to STABLE_LOGIC" },
   ]}
 />
 
 <ActivityChart
   title="Thirty sprints across seventy-five calendar days — the ShipLoop pulse"
-  metric="sprint entries"
-  yAxisLabel="sprint entries per day"
+  metric="DEVLOG entries"
+  yAxisLabel="DEVLOG entries per day"
   phases={[
-    { id: "bootstrap", label: "Bootstrap + redesign", duration: 7, count: 10, tone: "peak", sub: "2026-09-20 → 09-26" },
-    { id: "content", label: "Content + distro", duration: 4, count: 4, tone: "high", sub: "2026-09-27 → 09-30" },
-    { id: "steady", label: "Steady state", duration: 8, count: 0, tone: "low", sub: "2026-10-01 → 10-08" },
+    { id: "build", label: "Build + content", duration: 11, count: 32, tone: "peak", sub: "09-20 → 09-30" },
+    { id: "public", label: "Expert, schemas, going public", duration: 18, count: 37, tone: "high", sub: "10-01 → 10-18" },
+    { id: "rebuild", label: "11 sprints", duration: 4, count: 11, tone: "high", sub: "10-19 → 10-22" },
+    { id: "quiet", label: "Quiet month", duration: 35, count: 1, tone: "low", sub: "10-23 → 11-26" },
+    { id: "reach", label: "Listening + reach", duration: 7, count: 13, tone: "normal", sub: "11-27 → 12-03" },
   ]}
   markers={[
-    { afterPhase: "bootstrap", label: "Sprint 11 · blog ships" },
+    { afterPhase: "public", label: "ShipLoop open-sourced" },
   ]}
-  caption="Ten sprint landings in the first week during redesign bootstrap, four more as content and distribution ship, zero across the third because the system stopped needing new scope. The empty final bar is the point — the discipline that produced fifteen sprints doesn't require them to keep landing."
+  caption="Every DEVLOG entry, by date. The first three weeks built the site and the machine; Sprints 20–30 rebuilt it in four days; then a month with almost nothing logged, and a restart that picked up at the next spec number. Bar width is calendar time, bar height is entries per day."
 />
 
 {/* Podcast now rides in the floating companion widget (lower-right on desktop,
@@ -167,9 +169,11 @@ about.
 ## 3. The persistence layer
 
 The workflow lives in one directory:
-`~/.claude/projects/-Users-ruslan-portfolio/memory/`. Twenty-eight Markdown
-files at time of writing, each with YAML frontmatter, each authored by
-Claude at the exact moment a durable fact crystallized mid-conversation.
+`~/.claude/projects/-Users-ruslan-portfolio/memory/`. Fifty-two Markdown
+files today, each with YAML frontmatter, each authored by Claude at the
+exact moment a durable fact crystallized mid-conversation. The listing
+below is the first twenty-eight, as they stood when this case was first
+published (2026-09-27).
 
 ```text
 MEMORY.md
@@ -206,10 +210,10 @@ user_name_romanization.md
 <MetricGrid
   columns={4}
   items={[
-    { value: "16", label: "project", hint: "ongoing initiatives, dated decisions" },
-    { value: "9", label: "feedback", hint: "corrections + validated approaches" },
-    { value: "2", label: "reference", hint: "pointers to external systems" },
-    { value: "1", label: "user", hint: "who Ruslan is" },
+    { value: "22", label: "project", hint: "ongoing initiatives, dated decisions" },
+    { value: "18", label: "feedback", hint: "corrections + validated approaches" },
+    { value: "10", label: "reference", hint: "pointers to external systems" },
+    { value: "2", label: "user", hint: "who Ruslan is" },
   ]}
 />
 
@@ -303,7 +307,7 @@ three times before checking layers.
   it out.
 ```
 
-That is one file out of thirty. Every one of the others reads like
+That is one file out of fifty-two. Every one of the others reads like
 this: rule at the top, incident that produced it in the middle, edge
 case guidance at the bottom. No lore, no essays, no aspirational
 principles — just what the machine needs to not repeat yesterday's
@@ -311,8 +315,8 @@ mistake.
 
 ## 4. The MEMORY.md index
 
-Thirty files is already too many to open blindly at the start of a
-session. Reading them all would eat context before the actual work
+Thirty files was already too many to open blindly at the start of a
+session; fifty-two is worse. Reading them all would eat context before the actual work
 started. So the memory system carries its own directory: `MEMORY.md`,
 a flat list of one-line pointers.
 
@@ -333,7 +337,7 @@ Every line has the same shape: `- [<title>](<file>) — <one-line hook>`.
 Nothing longer, nothing hierarchical. The model reads the index in one
 pass, ranks which files look load-bearing to the current task, and
 opens only those. In practice, a typical session opens two or three
-files, not thirty. The index is what makes the collection scale.
+files, not fifty-two. The index is what makes the collection scale.
 
 ## 5. The discipline that produces memory
 
@@ -341,15 +345,16 @@ Memory files don't write themselves. Something has to route each
 incoming message to the right pipeline: a quick question gets an answer,
 a bug gets a diagnose-fix-verify-log, a large feature gets a full
 spec+plan+tasks triple before a line of code moves. That router is
-ShipLoop — a nine-class classifier applied silently to every prompt
-(Q, B, S, L, R, T, D, M, O), each with its own model tier and its own
-required artifact.
+ShipLoop — a ten-class classifier applied silently to every prompt
+(Q, B, S, L, R, T, D, M, O, E), each with its own model tier and its own
+required artifact. E (expert review) joined the original nine on
+2026-10-03.
 
 <FlowSchema
   title="ShipLoop · classifier routes each prompt to a model tier, lifecycle drops a memory file at every phase"
   rows={[
     {
-      label: "Row 1 · nine classes resolve to three tiers, silently, before any work happens",
+      label: "Row 1 · ten classes resolve to three tiers, silently, before any work happens",
       tone: "neutral",
       meta: "CLAUDE.md · ShipLoop Protocol",
       diagram: {
@@ -357,9 +362,9 @@ required artifact.
         height: 280,
         nodes: [
           { id: "msg", shape: "role", icon: "user", label: "Message", x: 90, y: 140 },
-          { id: "clf", shape: "action", icon: "bolt", label: "Classify silently", sub: "nine classes", x: 320, y: 140 },
+          { id: "clf", shape: "action", icon: "bolt", label: "Classify silently", sub: "ten classes", x: 320, y: 140 },
           { id: "haiku", shape: "process", icon: "doc", label: "Haiku tier", sub: "Q · M", x: 620, y: 48 },
-          { id: "sonnet", shape: "process", icon: "code", label: "Sonnet tier", sub: "B · S · R · T · O", x: 620, y: 140 },
+          { id: "sonnet", shape: "process", icon: "code", label: "Sonnet tier", sub: "B · S · R · T · O · E", x: 620, y: 140 },
           { id: "opus", shape: "process", icon: "shield", label: "Opus tier", sub: "L · D", x: 620, y: 232 },
         ],
         edges: [
@@ -408,14 +413,14 @@ one lookup away, not restated everywhere.
 <ImpactStats
   columns={3}
   items={[
-    { value: "93", label: "DEVLOG entries authored" },
+    { value: "94", label: "DEVLOG entries authored" },
     { value: "13", label: "promoted to STABLE_LOGIC" },
-    { value: "14.0%", label: "promotion rate · the compounding half" },
+    { value: "13.8%", label: "promotion rate · the compounding half" },
   ]}
 />
 
-Ninety-three entries in `DEVLOG.md`. Thirteen of them promoted to
-`STABLE_LOGIC.md`. That's 14.0%. The other 86.0% stayed in the journal.
+Ninety-four entries in `DEVLOG.md`. Thirteen of them promoted to
+`STABLE_LOGIC.md`. That's 13.8%. The other 86.2% stayed in the journal.
 
 Journaling and learning are not the same thing. A journal captures what
 happened; that's cheap and worth doing. But most of what happened is
@@ -468,8 +473,8 @@ Journaling is the raw material. Promotion is the discipline.
     { id: "work", shape: "event", icon: "code", label: "Work complete", sub: "feature, bug, or refactor", x: 276, y: 210 },
     { id: "devlog", shape: "event", icon: "doc", label: "DEVLOG entry", sub: "Problem · Decision · Result", x: 516, y: 210 },
     { id: "gate", shape: "action", icon: "check", label: "Survived re-test?", sub: "2 runs / sprint", x: 756, y: 210 },
-    { id: "promoted", shape: "event", icon: "shield", label: "STABLE_LOGIC rule", sub: "13 of 93 so far · 14.0%", x: 936, y: 90, color: "success", outcome: "approved" },
-    { id: "journal", shape: "event", icon: "doc", label: "Stays in journal", sub: "80 of 93 · dated, searchable", x: 936, y: 330, color: "faint" },
+    { id: "promoted", shape: "event", icon: "shield", label: "STABLE_LOGIC rule", sub: "13 of 94 so far · 13.8%", x: 936, y: 90, color: "success", outcome: "approved" },
+    { id: "journal", shape: "event", icon: "doc", label: "Stays in journal", sub: "81 of 94 · dated, searchable", x: 936, y: 330, color: "faint" },
   ]}
   edges={[
     { from: "session", to: "work" },
@@ -521,9 +526,8 @@ Journaling is the raw material. Promotion is the discipline.
   ]}
 />
 
-Sixty-plus classified tasks. Five case studies drafted, one shipped
-end-to-end ([Noble is the flagship](/work/noble-saas)), four in review.
-Four of the shipped surfaces, each with its own spec triple or DEVLOG
+Six case studies live, this one included ([Noble is the
+flagship](/work/noble-saas)). Four of the shipped surfaces, each with its own spec triple or DEVLOG
 entry naming what broke and what held:
 
 <NumberedCards
@@ -531,8 +535,8 @@ entry naming what broke and what held:
   items={[
     {
       icon: "browser",
-      title: "Monochrome dot-grid canvas",
-      body: "Cursor-reactive `<canvas>` over the warm-paper page. Every tunable (pitch, dot size, falloff radius, chaos mix) lives in a top-of-file `CONFIG` object. Locked in `portfolio_font_pivot.md`.",
+      title: "Halftone dot field",
+      body: "A bounded `<canvas>` field in the home hero, static until the cursor comes near; dots within ~140px brighten and settle. Started as a full-page dot grid with an idle wave; Sprint 28 moved it into the hero after its reference.",
     },
     {
       icon: "box",
@@ -541,8 +545,8 @@ entry naming what broke and what held:
     },
     {
       icon: "sync",
-      title: "L2 / L3 case-study toggle",
-      body: "Executive vs technical view. `TechnicalDetail` passages CSS-hidden in L2 via a `[data-view]` flip, localStorage-persisted so recruiters stay in exec mode.",
+      title: "Reading lens + depth",
+      body: "Every case reads three ways (founder, hiring, engineer) at two depths (short, full), remembered in localStorage and pre-selectable with `?for=`. Sprint 20 replaced the earlier executive / technical toggle with it.",
     },
     {
       icon: "shield",
@@ -603,8 +607,8 @@ expensive questions, each resolved by a single file in one turn:
   ]}
 />
 
-Rough estimate: two minutes per file × thirty files ≈ sixty
-minutes of ramp-up the model doesn't have to spend rebuilding context
+Rough estimate: two minutes per file × fifty-two files ≈ a hundred
+and four minutes of ramp-up the model doesn't have to spend rebuilding context
 before it can act. That number is soft, but the direction isn't.
 
 ## 9. How to steal it
@@ -692,7 +696,91 @@ Ephemeral task details.
 
 {/* Part 3 inline cut — same retirement, same reason. */}
 
-## 10. The recursive close
+## 10. After the first case — what the machine did next
+
+Sections 1–9 were written in the first three weeks. This one covers
+what happened after them, from 2026-10-14 to today, and every line comes
+from a dated DEVLOG entry. The October sections are kept as they were,
+with the numbers updated.
+
+<NumberedCards
+  columns={2}
+  items={[
+    {
+      icon: "cloud",
+      title: "It went public · Oct 14–18",
+      body: "ShipLoop became an open-source repo (MIT), with a /tools scorecard and its own case. On launch day Claude ran six steps on one \"continue\", including creating the public repo and merging. I stopped it halfway. That became a feedback memory the same evening: every public action gets its own yes.",
+    },
+    {
+      icon: "bolt",
+      title: "Eleven sprints in two days · Oct 21–22",
+      body: "Sprints 20–30 rebuilt nearly every page: the reading lens, diagram notation, /work, /tools, the Journal, /contact, home, the hero dots, studio imagery, the résumé PDF. Eleven DEVLOG entries in two days. Twice I reversed a design the same day, and the reversal is in the entry.",
+    },
+    {
+      icon: "pin",
+      title: "A quiet month · Oct 23 – Nov 26",
+      body: "No sprints. Two journal posts went out and the cross-poster published on its own schedule. Work picked up on Nov 27 at the next spec number, 31, with the decisions still on disk.",
+    },
+    {
+      icon: "sync",
+      title: "Seven specs in four days · Nov 27–30",
+      body: "Specs 31–37: a podcast player that follows the reader, narrated journal posts, conversion events, crawl fixes, LinkedIn posts written for LinkedIn, FieldMark 2.0, and a podcast in episodes. Narration ran on a free tier of 10 requests a day, so a retry loop finished it in four days.",
+    },
+  ]}
+/>
+
+The discipline changed shape too. Through spec 20, every feature got a
+spec, a plan and a task list in separate files. From spec 21 on, most
+are a single `spec.md` with the plan inside. The rule didn't loosen:
+nothing large is built without a written spec. The paperwork shrank
+because the memory already carried what the plan used to restate.
+
+### The guard that caught this case
+
+`verify:numbers` runs before every build and fails it when a number in
+a case disagrees with the disk. In November it kept finding things.
+
+<BeforeAfter>
+  <Before date="2026-11-28">
+
+The §6 heading carried the promotion rate, so every new DEVLOG entry
+renamed the section's anchor, and the podcast chapter pointing at it
+broke twice in two days.
+
+  </Before>
+  <After date="2026-11-28">
+
+The number moved into the body, and the guard now fails if a heading
+carries a percentage.
+
+  </After>
+</BeforeAfter>
+
+<BeforeAfter>
+  <Before date="2026-12-01">
+
+This case said seventy-one days in its prose while its tiles said 72.
+The guard checked spelled-out numbers, but its word list stopped at
+fifty, so every count above fifty was skipped instead of checked. An
+audit then found more than a dozen older claims still describing October: the
+memory folder as twenty-eight files, a nine-class classifier, a
+dot grid that had been deleted.
+
+  </Before>
+  <After date="2026-12-01">
+
+The word list now runs to 199. New checks cover the ramp-up sentence
+and the memory-type tiles, and a negative test with the old values
+fails. The October claims are now either true today or carry a date.
+
+  </After>
+</BeforeAfter>
+
+<Pullquote attribution="Lesson from December">
+A case that measures itself needs a script to check it. People skim past numbers written as words; the script doesn't.
+</Pullquote>
+
+## 11. The recursive close
 
 <Figure
   src="/case-studies/hrekov-dev/home.webp"
@@ -704,9 +792,9 @@ Ephemeral task details.
 
 You're browsing the artifact.
 
-The dot-grid canvas reacting to your cursor is Sprint 7 — a strictly
-monochrome cursor-only DotGrid with every tunable in a `CONFIG` object
-at the top of `DotGrid.tsx`, all locked in `portfolio_font_pivot.md`.
+The dot field in the home hero that brightens under your cursor is
+Sprint 28 — `HeroDots`, a bounded halftone field, static until the cursor
+comes near.
 The Playfair Display headlines are the 2026-09-24 pivot away from
 italic display. The route you're on (`/work/hrekov-dev`) exists because
 Sprint 9 restructured the site from single-page to multi-page. If a
@@ -732,13 +820,13 @@ more.
       label: "STABLE_LOGIC.md",
       title: "The 13 promoted rules",
       description:
-        "The 14.0% that graduated from DEVLOG — anti-drift rules that survive future refactors. Public example of the promotion pattern.",
+        "The 13.8% that graduated from DEVLOG — anti-drift rules that survive future refactors. Public example of the promotion pattern.",
       href: "https://github.com/ruslan4427/portfolio/blob/main/STABLE_LOGIC.md",
     },
     {
       kind: "pattern",
       label: "DEVLOG.md",
-      title: "The 57 journal entries",
+      title: "Every journal entry",
       description:
         "Problem · Decision · Result · Lesson blocks, newest at top. The raw material promotion feeds from.",
       href: "https://github.com/ruslan4427/portfolio/blob/main/DEVLOG.md",
@@ -754,9 +842,9 @@ more.
     {
       kind: "spec",
       label: "/specs",
-      title: "Spec + plan + tasks triples",
+      title: "One folder per feature",
       description:
-        "Five committed feature specs — each a spec.md / plan.md / tasks.md triple. Nothing L-class gets built without one.",
+        "Through spec 20 each feature got a spec.md / plan.md / tasks.md triple. From spec 21 on, most are a single spec.md that carries the plan. Nothing L-class gets built without one.",
       href: "https://github.com/ruslan4427/portfolio/tree/main/specs",
     },
     {
