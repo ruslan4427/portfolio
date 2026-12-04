@@ -3012,3 +3012,15 @@ Fourth pass (Ruslan):
 **Lesson:** Check each render against its script by transcribing it. Two renders dropped or rewrote a line, which was only caught by diffing the transcript.
 
 ---
+
+## 2026-12-03 — Every journal post can be listened to
+
+**Problem:** After #25, four posts were still without narration. The Gemini TTS free tier allows 10 requests a day, and each `##` section is one request.
+
+**Decision:** A loop retried each post every 30 minutes until the day's quota reset, then rendered the next one. No paid tier, no manual runs.
+
+**Result:** All 7 journal posts are narrated (Charon, `gemini-3.8-flash-tts`): shipping-claude-shiploop 5:39, shipping-the-cross-poster 5:53, no-company-no-api 6:25, classify-before-you-code 7:26. Every clip passed the transcription check (≥ 90 % in-order word recall). `verify:blog-audio` passes for all 7.
+
+**Lesson:** A daily quota is a schedule, not a blocker. A retry loop with the right interval finished the rollout in four days without anyone watching.
+
+---
