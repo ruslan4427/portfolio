@@ -69,10 +69,10 @@ supportingArtifacts:
     href: "https://github.com/ruslan4427/portfolio"
   - type: cost
     label: "DEVLOG → STABLE_LOGIC promotion rate"
-    detail: "13 rules graduated from 92 journal entries · 14.1%"
+    detail: "13 rules graduated from 93 journal entries · 14.0%"
   - type: timeline
     label: "Cadence to date"
-    detail: "30 sprints across 72 calendar days · ~0.4 sprints/day"
+    detail: "30 sprints across 75 calendar days · ~0.4 sprints/day"
   - type: timeline
     label: "Ramp-up saved per new session"
     detail: "~104 min · 52 memory files × ~2 min context re-hydration each"
@@ -107,8 +107,8 @@ isn't — the site is a byproduct. The actual artifact is the workflow
 that produced it, and the workflow only holds up if I can show it
 working on something. This portfolio was the something.
 
-Fifty-two memory files. Ninety-two journal entries. Thirteen of them
-promoted to durable rules. Thirty sprints across seventy-two calendar days,
+Fifty-two memory files. Ninety-three journal entries. Thirteen of them
+promoted to durable rules. Thirty sprints across seventy-five calendar days,
 solo. Every decision is on disk, timestamped, in a public repo you can
 clone. Half the interesting ones are wrong on the first pass — the
 discipline is that the second pass catches them before they compound.
@@ -120,13 +120,13 @@ engagement, don't read a whitepaper. Read the machine that made itself.
   columns={3}
   items={[
     { value: "52", label: "memory files on disk" },
-    { value: "92", label: "DEVLOG entries" },
-    { value: "13 → 14.1%", label: "promoted to STABLE_LOGIC" },
+    { value: "93", label: "DEVLOG entries" },
+    { value: "13 → 14.0%", label: "promoted to STABLE_LOGIC" },
   ]}
 />
 
 <ActivityChart
-  title="Thirty sprints across seventy-two calendar days — the ShipLoop pulse"
+  title="Thirty sprints across seventy-five calendar days — the ShipLoop pulse"
   metric="sprint entries"
   yAxisLabel="sprint entries per day"
   phases={[
@@ -408,14 +408,14 @@ one lookup away, not restated everywhere.
 <ImpactStats
   columns={3}
   items={[
-    { value: "92", label: "DEVLOG entries authored" },
+    { value: "93", label: "DEVLOG entries authored" },
     { value: "13", label: "promoted to STABLE_LOGIC" },
-    { value: "14.1%", label: "promotion rate · the compounding half" },
+    { value: "14.0%", label: "promotion rate · the compounding half" },
   ]}
 />
 
-Ninety-two entries in `DEVLOG.md`. Thirteen of them promoted to
-`STABLE_LOGIC.md`. That's 14.1%. The other 85.9% stayed in the journal.
+Ninety-three entries in `DEVLOG.md`. Thirteen of them promoted to
+`STABLE_LOGIC.md`. That's 14.0%. The other 86.0% stayed in the journal.
 
 Journaling and learning are not the same thing. A journal captures what
 happened; that's cheap and worth doing. But most of what happened is
@@ -468,8 +468,8 @@ Journaling is the raw material. Promotion is the discipline.
     { id: "work", shape: "event", icon: "code", label: "Work complete", sub: "feature, bug, or refactor", x: 276, y: 210 },
     { id: "devlog", shape: "event", icon: "doc", label: "DEVLOG entry", sub: "Problem · Decision · Result", x: 516, y: 210 },
     { id: "gate", shape: "action", icon: "check", label: "Survived re-test?", sub: "2 runs / sprint", x: 756, y: 210 },
-    { id: "promoted", shape: "event", icon: "shield", label: "STABLE_LOGIC rule", sub: "13 of 92 so far · 14.1%", x: 936, y: 90, color: "success", outcome: "approved" },
-    { id: "journal", shape: "event", icon: "doc", label: "Stays in journal", sub: "79 of 92 · dated, searchable", x: 936, y: 330, color: "faint" },
+    { id: "promoted", shape: "event", icon: "shield", label: "STABLE_LOGIC rule", sub: "13 of 93 so far · 14.0%", x: 936, y: 90, color: "success", outcome: "approved" },
+    { id: "journal", shape: "event", icon: "doc", label: "Stays in journal", sub: "80 of 93 · dated, searchable", x: 936, y: 330, color: "faint" },
   ]}
   edges={[
     { from: "session", to: "work" },
@@ -516,7 +516,7 @@ Journaling is the raw material. Promotion is the discipline.
   columns={3}
   items={[
     { value: "30", label: "sprints" },
-    { value: "72", label: "calendar days" },
+    { value: "75", label: "calendar days" },
     { value: "~0.4", label: "sprints / day" },
   ]}
 />
@@ -732,7 +732,7 @@ more.
       label: "STABLE_LOGIC.md",
       title: "The 13 promoted rules",
       description:
-        "The 14.1% that graduated from DEVLOG — anti-drift rules that survive future refactors. Public example of the promotion pattern.",
+        "The 14.0% that graduated from DEVLOG — anti-drift rules that survive future refactors. Public example of the promotion pattern.",
       href: "https://github.com/ruslan4427/portfolio/blob/main/STABLE_LOGIC.md",
     },
     {
