@@ -3039,3 +3039,15 @@ Fourth pass (Ruslan):
 **Lesson:** A check that skips what it can't parse looks the same as a check that passed. A guard needs a negative test for every class of value it claims to cover.
 
 ---
+
+## 2026-12-04 — The site gets its own favicon
+
+**Problem:** Since the Sprint 0 bootstrap, `app/favicon.ico` was still the stock create-next-app icon. A browser tab or bookmark of hrekov.dev showed the Next.js logo, not the site.
+
+**Decision:** Use the site's own tokens instead of the only design-system artifact, which is FieldMark's and belongs to the app. The icon is a Playfair Display 900 "R" in paper `#F5F4EF` on an ink `#111` tile, the same pair as the primary CTA. No brick accent and no green: at 16px a second hue turns to mud, and green means availability only. Three files use the App Router conventions: `favicon.ico` (16/32/48, PNG inside ICO), `icon.png` (512, rounded tile), `apple-icon.png` (180, square, because iOS adds its own corners). All three are rendered with Next's bundled `ImageResponse` and the real Playfair TTF, so the glyph is the same one the headings use.
+
+**Result:** The page head now has `icon` (ico + png) and `apple-touch-icon` links, and all three files return 200 locally. A paper-tile variant was rejected because it disappeared on a light tab strip. The ink tile holds on both light and dark tab strips.
+
+**Lesson:** Starter assets outlive the sprint that should have replaced them. Add the favicon, OG image and 404 to the bootstrap checklist, not to "later".
+
+---
