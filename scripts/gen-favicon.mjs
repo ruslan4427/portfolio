@@ -15,12 +15,9 @@ const PAPER = "#F5F4EF"; // --bg-page
 const BRICK = "#A94427"; // --accent
 const S = 512;
 
-const css = await (
-  await fetch("https://fonts.googleapis.com/css?family=Playfair+Display:900", {
-    headers: { "User-Agent": "Mozilla/4.0" }, // legacy UA → TTF, same trick as lib/og-fonts.ts
-  })
-).text();
-const font = await (await fetch(css.match(/url\((.+?)\)/)[1])).arrayBuffer();
+// Pinned font file (SIL OFL, see scripts/assets/OFL.txt) so the icon
+// never changes when Google Fonts ships a new build of Playfair.
+const font = fs.readFileSync(new URL("./assets/PlayfairDisplay-Black.ttf", import.meta.url));
 
 const el = {
   type: "div",
