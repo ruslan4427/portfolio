@@ -1,7 +1,7 @@
 // Regenerates the site icons from the real Playfair Display glyph:
 //   app/favicon.ico (16/32/48, PNG inside ICO), app/icon.png (512),
 //   app/apple-icon.png (180, square — iOS adds its own corners).
-// Mark: lowercase paper "h" (Playfair 900, as in hrekov.dev) on a square
+// Mark: lowercase paper "h" (Playfair 900, as in hrekov.dev) on a rounded
 // brick tile (--accent). Glyph optically centred: 73/72px top/bottom margin.
 // Usage: node scripts/gen-favicon.mjs
 import { createRequire } from "module";
@@ -19,10 +19,15 @@ const S = 512;
 // never changes when Google Fonts ships a new build of Playfair.
 const font = fs.readFileSync(new URL("./assets/PlayfairDisplay-Black.ttf", import.meta.url));
 
-const el = {
+// Tab icons get rounded corners (~22% of the side, the macOS/iOS app-icon
+// proportion). apple-icon stays square: iOS masks it itself and would
+// fill transparent corners with black.
+const RADIUS = Math.round(S * 0.22);
+
+const tile = (radius) => ({
   type: "div",
   props: {
-    style: { display: "flex", width: S, height: S, alignItems: "center", justifyContent: "center", background: BRICK },
+    style: { display: "flex", width: S, height: S, alignItems: "center", justifyContent: "center", background: BRICK, borderRadius: radius },
     children: {
       type: "div",
       props: {
@@ -31,18 +36,22 @@ const el = {
       },
     },
   },
-};
-
-const img = new ImageResponse(el, {
-  width: S,
-  height: S,
-  fonts: [{ name: "P", data: font, weight: 900, style: "normal" }],
 });
-const master = Buffer.from(await img.arrayBuffer());
-const at = (s) => sharp(master).resize(s, s, { kernel: "lanczos3" }).png().toBuffer();
+
+const render = async (radius) =>
+  Buffer.from(
+    await new ImageResponse(tile(radius), {
+      width: S,
+      height: S,
+      fonts: [{ name: "P", data: font, weight: 900, style: "normal" }],
+    }).arrayBuffer(),
+  );
+const master = await render(RADIUS);
+const square = await render(0);
+const at = (s, src = master) => sharp(src).resize(s, s, { kernel: "lanczos3" }).png().toBuffer();
 
 fs.writeFileSync("app/icon.png", master);
-fs.writeFileSync("app/apple-icon.png", await at(180));
+fs.writeFileSync("app/apple-icon.png", await at(180, square));
 
 const pngs = await Promise.all([16, 32, 48].map(async (s) => ({ s, b: await at(s) })));
 const header = Buffer.alloc(6);
