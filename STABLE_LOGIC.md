@@ -25,7 +25,7 @@ two sessions or one full sprint.
   goes with it). A third hue needs a fresh discussion. One exception to
   "never a large fill" (2026-12-04, Ruslan's pick): the site icon is a
   rounded brick tile (22% corner radius; the iOS icon stays square, since iOS
-  masks it) with a lowercase paper Playfair "h" (as in hrekov.dev),
+  masks it) with a paper Playfair ".h" (the h of hrekov, dotted like .dev),
   because it lives in browser chrome, not on the page. Regenerate it with `node scripts/gen-favicon.mjs`;
   never edit the icon files by hand.
 - **Radii** come from tokens: `--radius-card` (16px), `--radius-tile` (12px),

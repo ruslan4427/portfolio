@@ -115,7 +115,7 @@ Single source of truth: `app/globals.css` `:root { ... }` block and the
 - Status: `#22C55E` (available dot — functional, never decorative)
 - Accent: `#A94427` brick (`--accent`, `--accent-ink`, `--accent-soft`) — the one
   emphasis hue: diagram key paths, reading progress, key numbers. Small doses only.
-  The one fill exception is the favicon (brick tile, lowercase paper "h"; `scripts/gen-favicon.mjs`).
+  The one fill exception is the favicon (rounded brick tile, paper ".h"; `scripts/gen-favicon.mjs`).
 - Hairline: `rgba(17,17,17,0.08)` · Outline: `rgba(17,17,17,0.14)`
 - Imagery: every illustration and device mockup in the **studio** look —
   white objects on warm off-white, side daylight, long shadows, no people or
