@@ -24,8 +24,8 @@ two sessions or one full sprint.
   the inverse panel, and never carries meaning alone (shape, glyph or label
   goes with it). A third hue needs a fresh discussion. One exception to
   "never a large fill" (2026-12-04, Ruslan's pick): the site icon is a
-  square brick tile with a paper Playfair "R", because it lives in browser
-  chrome, not on the page. Regenerate it with `node scripts/gen-favicon.mjs`;
+  square brick tile with a lowercase paper Playfair "h" (as in hrekov.dev),
+  because it lives in browser chrome, not on the page. Regenerate it with `node scripts/gen-favicon.mjs`;
   never edit the icon files by hand.
 - **Radii** come from tokens: `--radius-card` (16px), `--radius-tile` (12px),
   `--radius-pill` (999px). No arbitrary `rounded-[Npx]`. If a shape wants

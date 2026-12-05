@@ -1,7 +1,8 @@
 // Regenerates the site icons from the real Playfair Display glyph:
 //   app/favicon.ico (16/32/48, PNG inside ICO), app/icon.png (512),
 //   app/apple-icon.png (180, square — iOS adds its own corners).
-// Mark: paper "R" (Playfair 900) on a square brick tile (--accent).
+// Mark: lowercase paper "h" (Playfair 900, as in hrekov.dev) on a square
+// brick tile (--accent). Glyph optically centred: 73/72px top/bottom margin.
 // Usage: node scripts/gen-favicon.mjs
 import { createRequire } from "module";
 import fs from "fs";
@@ -28,8 +29,8 @@ const el = {
     children: {
       type: "div",
       props: {
-        style: { display: "flex", fontFamily: "P", fontWeight: 900, fontSize: 430, color: PAPER, lineHeight: 1, marginTop: -40 },
-        children: "R",
+        style: { display: "flex", fontFamily: "P", fontWeight: 900, fontSize: 470, color: PAPER, lineHeight: 1, marginTop: -22 },
+        children: "h",
       },
     },
   },
