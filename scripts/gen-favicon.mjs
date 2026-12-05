@@ -20,13 +20,13 @@ const S = 512;
 // never changes when Google Fonts ships a new build of Playfair.
 const font = fs.readFileSync(new URL("./assets/PlayfairDisplay-Black.ttf", import.meta.url));
 
-// Tab icons get rounded corners (~22% of the side, the macOS/iOS app-icon
+// Tab icons get rounded corners (~21% of the side, near the macOS/iOS app-icon
 // proportion). apple-icon stays square: iOS masks it itself and would
 // fill transparent corners with black.
-const RADIUS = Math.round(S * 0.22);
-const SIZE = Number(process.env.SIZE ?? 470); // glyph size at 512
-const DX = Number(process.env.DX ?? 12); // optical-centre nudges
-const DY = Number(process.env.DY ?? -29);
+const RADIUS = Math.round(S * Number(process.env.R ?? 0.21));
+const SIZE = Number(process.env.SIZE ?? 392); // glyph size at 512
+const DX = Number(process.env.DX ?? 18); // optical-centre nudges
+const DY = Number(process.env.DY ?? -24);
 
 const glyph = (ch, color) => ({
   type: "div",

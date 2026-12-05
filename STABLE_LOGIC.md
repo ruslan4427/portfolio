@@ -24,7 +24,7 @@ two sessions or one full sprint.
   the inverse panel, and never carries meaning alone (shape, glyph or label
   goes with it). A third hue needs a fresh discussion. The site
   icon follows the same rule (2026-12-05, Ruslan's design): "h." in Playfair
-  900 on a rounded ink tile (22% corners; the iOS icon stays square, since
+  900 on a rounded ink tile (21% corners, glyphs centred with ~18% padding; the iOS icon stays square, since
   iOS masks it). The h is paper; only the full stop is brick. Regenerate it
   with `node scripts/gen-favicon.mjs`; never edit the icon files by hand.
 - **Radii** come from tokens: `--radius-card` (16px), `--radius-tile` (12px),
