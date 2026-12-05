@@ -3039,3 +3039,20 @@ Fourth pass (Ruslan):
 **Lesson:** A check that skips what it can't parse looks the same as a check that passed. A guard needs a negative test for every class of value it claims to cover.
 
 ---
+
+## 2026-12-04 — The site gets its own favicon
+
+**Problem:** Since the Sprint 0 bootstrap, `app/favicon.ico` was still the stock create-next-app icon. A browser tab or bookmark of hrekov.dev showed the Next.js logo, not the site.
+
+**Decision:** I designed it through the ui-ux-pro skill: extract the site tokens, take the editorial style file, check contrast, render in the sandbox. It took three rounds.
+- **Round 1, colour and shape.** Four variants were rendered as real 16/32/180 rasters in mock light and dark Chrome tab strips. Ruslan chose a square brick tile with a paper glyph (5.38:1). The ink tile disappears into a dark strip (1.17:1), and a brick full stop is a 2px smudge at 16px.
+- **Round 2, the letter.** Ruslan asked why the letter was "R" when the domain is hrekov. There was no good reason. The icon sits next to "hrekov.dev" in tabs, bookmarks and search, so it should carry the H.
+- **Round 3, styling the H.** Seven treatments: a brick crossbar "bridge", lowercase h, a halftone H, "H_" cursor, a journal dog-ear, a corner dot field, plus plain H. A capital Playfair H has an 8px crossbar against 87px stems at 512, so at 16px it reads as "II". The halftone and dot-field versions turn to noise in a tab. **Lowercase h won** (Ruslan's pick): its tall ascender gives a silhouette that holds at 16px, and it matches the lowercase domain. The glyph is optically centred, with 73/72px top/bottom margins at 512.
+
+This is the one exception to "brick is never a large fill", now written into STABLE_LOGIC. The icon lives in browser chrome, not on the page.
+
+**Result:** `scripts/gen-favicon.mjs` renders the real glyph with Next's bundled `ImageResponse` and writes `app/favicon.ico` (16/32/48, PNG inside ICO), `app/icon.png` (512) and `app/apple-icon.png` (180, square, because iOS adds its own corners). The page head gets `icon` and `apple-touch-icon` links, and all three files return 200 locally. In a real Chrome tab (dark theme, Retina) the h is crisp, serifs included. The Playfair 900 TTF is pinned in `scripts/assets/` (SIL OFL) so a Google Fonts update can't change the icon silently. The local file renders byte-identical to the fetched one. At Ruslan's request the tab icons then got rounded corners: a 22% radius, the macOS/iOS app-icon proportion. `apple-icon.png` stays square because iOS applies its own mask and would fill transparent corners with black. Last, Ruslan asked for a full stop after the h. The mark became "h.", the h of hrekov written as an initial. The dot is Playfair's own period rather than a geometric circle, so it reads as one word. Optically centred at 98/97/87/87px margins. In a real Chrome tab the dot stays visible at 16px.
+
+**Lesson:** A mark goes next to the name people actually see. For a site that is the domain, not the owner's first name. Judge every candidate at 16px in a real tab strip: half of what looked good at 512 failed there. Also, when the user names a design source ("the UI/UX designer's repository"), use it, or ask which one is meant. Don't substitute your own reading of the tokens.
+
+---
