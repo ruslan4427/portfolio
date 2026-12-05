@@ -1,8 +1,8 @@
 // Regenerates the site icons from the real Playfair Display glyph:
 //   app/favicon.ico (16/32/48, PNG inside ICO), app/icon.png (512),
 //   app/apple-icon.png (180, square — iOS adds its own corners).
-// Mark: paper "h." (Playfair 900; the h of hrekov as an initial) on a
-// rounded brick tile (--accent). Optically centred, see margins in DEVLOG.
+// Mark: "h." in Playfair 900 on a rounded ink tile: the h of hrekov in
+// paper, the full stop in brick (--accent), the one dose of the accent.
 // Usage: node scripts/gen-favicon.mjs
 import { createRequire } from "module";
 import fs from "fs";
@@ -12,6 +12,7 @@ const { ImageResponse } = require("next/dist/compiled/@vercel/og/index.node.js")
 const sharp = require("sharp");
 
 const PAPER = "#F5F4EF"; // --bg-page
+const INK = "#111111"; // --ink-primary
 const BRICK = "#A94427"; // --accent
 const S = 512;
 
@@ -23,16 +24,24 @@ const font = fs.readFileSync(new URL("./assets/PlayfairDisplay-Black.ttf", impor
 // proportion). apple-icon stays square: iOS masks it itself and would
 // fill transparent corners with black.
 const RADIUS = Math.round(S * 0.22);
+const SIZE = Number(process.env.SIZE ?? 470); // glyph size at 512
+const DX = Number(process.env.DX ?? 12); // optical-centre nudges
+const DY = Number(process.env.DY ?? -29);
+
+const glyph = (ch, color) => ({
+  type: "div",
+  props: { style: { display: "flex", fontFamily: "P", fontWeight: 900, fontSize: SIZE, color, lineHeight: 1 }, children: ch },
+});
 
 const tile = (radius) => ({
   type: "div",
   props: {
-    style: { display: "flex", width: S, height: S, alignItems: "center", justifyContent: "center", background: BRICK, borderRadius: radius },
+    style: { display: "flex", width: S, height: S, alignItems: "center", justifyContent: "center", background: INK, borderRadius: radius },
     children: {
       type: "div",
       props: {
-        style: { display: "flex", fontFamily: "P", fontWeight: 900, fontSize: 400, color: PAPER, lineHeight: 1, marginTop: -25, marginLeft: 10 },
-        children: "h.",
+        style: { display: "flex", alignItems: "flex-end", marginTop: DY, marginLeft: DX },
+        children: [glyph("h", PAPER), glyph(".", BRICK)],
       },
     },
   },
