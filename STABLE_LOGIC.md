@@ -22,12 +22,11 @@ two sessions or one full sprint.
   hue: key paths and outcomes in diagrams, reading progress, the "Start
   here" marker, key numbers, link hover. It is never a large fill, never on
   the inverse panel, and never carries meaning alone (shape, glyph or label
-  goes with it). A third hue needs a fresh discussion. One exception to
-  "never a large fill" (2026-12-04, Ruslan's pick): the site icon is a
-  rounded brick tile (22% corner radius; the iOS icon stays square, since iOS
-  masks it) with a paper Playfair "h." (the h of hrekov, an initial with its full stop),
-  because it lives in browser chrome, not on the page. Regenerate it with `node scripts/gen-favicon.mjs`;
-  never edit the icon files by hand.
+  goes with it). A third hue needs a fresh discussion. The site
+  icon follows the same rule (2026-12-05, Ruslan's design): "h." in Playfair
+  900 on a rounded ink tile (21% corners, glyphs centred with ~18% padding; the iOS icon stays square, since
+  iOS masks it). The h is paper; only the full stop is brick. Regenerate it
+  with `node scripts/gen-favicon.mjs`; never edit the icon files by hand.
 - **Radii** come from tokens: `--radius-card` (16px), `--radius-tile` (12px),
   `--radius-pill` (999px). No arbitrary `rounded-[Npx]`. If a shape wants
   something else, add a token or reshape the composition.
