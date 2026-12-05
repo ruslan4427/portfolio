@@ -3051,7 +3051,7 @@ Fourth pass (Ruslan):
 
 This is the one exception to "brick is never a large fill", now written into STABLE_LOGIC. The icon lives in browser chrome, not on the page.
 
-**Result:** `scripts/gen-favicon.mjs` renders the real glyph with Next's bundled `ImageResponse` and writes `app/favicon.ico` (16/32/48, PNG inside ICO), `app/icon.png` (512) and `app/apple-icon.png` (180, square, because iOS adds its own corners). The page head gets `icon` and `apple-touch-icon` links, and all three files return 200 locally.
+**Result:** `scripts/gen-favicon.mjs` renders the real glyph with Next's bundled `ImageResponse` and writes `app/favicon.ico` (16/32/48, PNG inside ICO), `app/icon.png` (512) and `app/apple-icon.png` (180, square, because iOS adds its own corners). The page head gets `icon` and `apple-touch-icon` links, and all three files return 200 locally. In a real Chrome tab (dark theme, Retina) the h is crisp, serifs included. The Playfair 900 TTF is pinned in `scripts/assets/` (SIL OFL) so a Google Fonts update can't change the icon silently. The local file renders byte-identical to the fetched one.
 
 **Lesson:** A mark goes next to the name people actually see. For a site that is the domain, not the owner's first name. Judge every candidate at 16px in a real tab strip: half of what looked good at 512 failed there. Also, when the user names a design source ("the UI/UX designer's repository"), use it, or ask which one is meant. Don't substitute your own reading of the tokens.
 
