@@ -47,7 +47,7 @@ export default async function Image() {
               fontFamily: "sans-serif",
             }}
           >
-            RG
+            RH
           </div>
           <span style={{ fontFamily: "sans-serif" }}>Ruslan Hrekov · Portfolio 2026</span>
         </div>
@@ -98,7 +98,7 @@ export default async function Image() {
                 display: "flex",
               }}
             />
-            Available for Q4 2026
+            Available for new projects
           </span>
           <span>Kyiv → Ohio</span>
         </div>

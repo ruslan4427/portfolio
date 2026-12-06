@@ -12,7 +12,7 @@ export function OgLayout({
   eyebrow,
   title,
   subtitle,
-  footerLeft = "Available for Q4 2026",
+  footerLeft = "Available for new projects",
   footerRight = "hrekov.dev",
 }: OgLayoutProps) {
   return (
@@ -53,7 +53,7 @@ export function OgLayout({
             fontFamily: "sans-serif",
           }}
         >
-          RG
+          RH
         </div>
         <span style={{ fontFamily: "sans-serif" }}>{eyebrow}</span>
       </div>
