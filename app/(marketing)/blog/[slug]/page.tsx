@@ -37,7 +37,7 @@ export async function generateMetadata({
   return {
     title,
     description: tagline,
-    alternates: canonical ? { canonical } : undefined,
+    alternates: { canonical: canonical ?? "./" },
     openGraph: {
       title,
       description: tagline,
