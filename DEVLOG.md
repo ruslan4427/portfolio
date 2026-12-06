@@ -3058,3 +3058,15 @@ This is the one exception to "brick is never a large fill", now written into STA
 
 **Follow-up (2026-12-05):** After the merge Ruslan sent his own design, and it replaced mine: an ink tile, a paper "h", and a brick full stop. It is better on every axis I had criticised. The brick shrinks from a full fill to a single dot, so the icon now obeys "brick in small doses" and the STABLE_LOGIC exception is gone. Ink plus one accent dot also reads as this site rather than a generic coloured letter tile. The full stop is Playfair's own period, coloured `--accent`; brick on ink is 3.19:1, which passes the 3:1 bar for graphics. Ruslan then refined it with a second mockup: more air around the mark, glyphs centred with about 18% padding (101/100/95/86px at 512) and a 21% corner radius. In a real Chrome tab the dot stays visible at 16px. Lesson: my critique named the problem (the inverted accent hierarchy), but I rationalised it with an exception instead of solving it. The fix was to move the accent onto the smallest element.
 ---
+
+## 2026-12-06 — Every page names its own canonical; the case count comes from content
+
+**Problem:** An indexing check against Search Console's API (URL Inspection, sitemaps, search analytics) found two small faults. Google itself was fine: 20 of 21 sitemap URLs are indexed, and `/blog/shipping-the-cross-poster` is "unknown to Google" pending a manual request. First, only the 3 blog posts with a `canonical` frontmatter field emitted a canonical link; the other 18 pages had none, so `?utm=` variants were left for Google to dedupe on its own. Second, the site description in metadata and JSON-LD, both OG images and the /about bio still said "Five case studies" weeks after the sixth case shipped.
+
+**Decision:** Root metadata sets `alternates.canonical: "./"`. Next resolves a `./` URL against each route's own pathname (`resolveRelativeUrl` in `next/dist/lib/metadata/resolvers/resolve-url.js`), so every page gets a self-referencing canonical with query strings dropped. Blog posts used to pass `alternates: undefined` when they had no `canonical`, and that wiped the inherited value. They now always pass `{ canonical: canonical ?? "./" }`. The count moves to `lib/case-count.ts`, derived from `projects.length`; the hero row already used that source. A journal post that says "Five case studies" is left alone, because it was true on its publish date.
+
+**Result:** Locally all 21 sitemap URLs, requested with a `?utm_source=` suffix, return a canonical equal to their clean URL. The description, JSON-LD, both OG images and /about read "Six". One regression was caught before push: the home OG block got two text children, and satori refuses that without `display: flex`. It is now one template string.
+
+**Lesson:** In Next metadata, a child's `alternates: undefined` is not "inherit". It replaces the parent's value. Any count written into copy is a number that will go stale; derive it from the same source the UI counts.
+
+---

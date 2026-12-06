@@ -15,6 +15,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Nav } from "@/components/layout/Nav";
 import { SkipToMain } from "@/components/layout/SkipToMain";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { CaseCountWord } from "@/lib/case-count";
 
 const playfair = Playfair_Display({
   variable: "--font-display",
@@ -30,21 +31,27 @@ const inter = Inter({
   display: "swap",
 });
 
+const siteDescription = `Solo builder shipping AI-collaborative software. ${CaseCountWord} case studies with commit hashes and honest numbers.`;
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://hrekov.dev"),
   title: {
     default: "Ruslan Hrekov — software, shipped honestly",
     template: "%s · Ruslan Hrekov",
   },
-  description:
-    "Solo builder shipping AI-collaborative software. Five case studies with commit hashes and honest numbers.",
+  description: siteDescription,
   openGraph: {
     type: "website",
     title: "Ruslan Hrekov — software, shipped honestly",
     description:
-      "Five AI-collaboration case studies. Commit hashes attached.",
+      `${CaseCountWord} AI-collaboration case studies. Commit hashes attached.`,
   },
   alternates: {
+    // "./" resolves against each route's own path, so every page gets a
+    // self-referencing canonical (query strings like ?utm= are dropped).
+    // Pages that set their own alternates (blog posts with `canonical`)
+    // override this.
+    canonical: "./",
     types: {
       "application/rss+xml": [
         { url: "/rss.xml", title: "hrekov.dev · Journal" },
@@ -62,8 +69,7 @@ const personJsonLd = {
   name: "Ruslan Hrekov",
   url: "https://hrekov.dev",
   jobTitle: "Software Engineer",
-  description:
-    "Solo builder shipping AI-collaborative software. Five case studies with commit hashes and honest numbers.",
+  description: siteDescription,
   sameAs: [
     "https://github.com/ruslan4427",
     "https://www.linkedin.com/in/ruslan-hrekov-b21996315/",

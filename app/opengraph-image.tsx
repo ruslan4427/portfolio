@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { CaseCountWord } from "@/lib/case-count";
 import { playfairFonts } from "@/lib/og-fonts";
 
 export const alt = "Ruslan Hrekov — software, shipped honestly";
@@ -74,8 +75,7 @@ export default async function Image() {
               fontFamily: "sans-serif",
             }}
           >
-            Five AI-collaboration case studies with commit hashes and honest
-            numbers.
+            {`${CaseCountWord} AI-collaboration case studies with commit hashes and honest numbers.`}
           </div>
         </div>
 
