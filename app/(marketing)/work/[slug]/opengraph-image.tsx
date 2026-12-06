@@ -64,7 +64,7 @@ export default async function Image({
               color: "#111111",
             }}
           >
-            <span style={{ fontFamily: "monospace" }}>{index || "RG"}</span>
+            <span style={{ fontFamily: "monospace" }}>{index || "RH"}</span>
             <span>·</span>
             <span>{status}</span>
             {year && (

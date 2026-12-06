@@ -3069,4 +3069,6 @@ This is the one exception to "brick is never a large fill", now written into STA
 
 **Lesson:** In Next metadata, a child's `alternates: undefined` is not "inherit". It replaces the parent's value. Any count written into copy is a number that will go stale; derive it from the same source the UI counts.
 
+
+**Follow-up (same day):** The OG re-render turned up two more stale strings. Every OG image's badge read "RG", the old "Grekov" romanisation, instead of "RH". The footer said "Available for Q4 2026" a few weeks before Q4 ends. The badge is now "RH" in `lib/og-template.tsx`, the home OG and the case OG fallback. The footer uses the site's own undated line, "Available for new projects", the same words as the hero pill and LensCTA. Home, /about, /work/fieldmark and /blog OG images were rendered locally to confirm.
 ---
