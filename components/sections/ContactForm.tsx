@@ -12,8 +12,8 @@ import { CTAButton } from "@/components/ui/CTAButton";
 import { track } from "@/lib/analytics";
 
 const INTENT_OPTIONS = [
+  { value: "full-time", label: "Hiring for a role", hint: "Design Engineer, full-time or contract, on-site in Houston." },
   { value: "fractional", label: "Fractional / consulting", hint: "A project, an audit or a few weeks of help." },
-  { value: "full-time", label: "Full-time role", hint: "You are hiring for a permanent position." },
   { value: "other", label: "Something else", hint: "A question, an idea, or just hi." },
 ] as const;
 
@@ -24,7 +24,7 @@ type IntentValue = (typeof INTENT_OPTIONS)[number]["value"];
 
 function readIntentParam(raw: string | null): IntentValue {
   if (raw === "fractional" || raw === "full-time" || raw === "other") return raw;
-  return "fractional";
+  return "full-time";
 }
 
 function fieldValue(state: ContactState, key: "name" | "email" | "message"): string {

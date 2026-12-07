@@ -2,6 +2,7 @@
 
 import { defaultCta, type CaseLensData } from "@/content/case-lenses";
 import { useCaseReader } from "./CaseReader";
+import { AVAILABILITY } from "@/content/availability";
 
 export function LensCTA({ data, title }: { data: CaseLensData; title: string }) {
   const { lens } = useCaseReader();
@@ -16,7 +17,7 @@ export function LensCTA({ data, title }: { data: CaseLensData; title: string }) 
       <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-3.5">
         <span className="inline-flex items-center gap-2 self-start rounded-[var(--radius-pill)] border border-[color:var(--hairline-on-dark)] px-3.5 py-1.5 font-sans text-sm">
           <span aria-hidden className="h-2 w-2 rounded-full bg-[color:var(--status-live)]" />
-          Available for new projects
+          {AVAILABILITY}
         </span>
         <h2
           id="case-cta-heading"

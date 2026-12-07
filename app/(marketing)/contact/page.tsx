@@ -4,11 +4,12 @@ import { ContactForm } from "@/components/sections/ContactForm";
 import { MaskReveal } from "@/components/ui/MaskReveal";
 import { Reveal } from "@/components/ui/Reveal";
 import { StatusPill } from "@/components/ui/StatusPill";
+import { AVAILABILITY, AVAILABILITY_SHORT } from "@/content/availability";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch about a fractional engagement, a full-time role, or just to say hi.",
+    "Hiring a Design Engineer in Houston, or need a project shipped? Get in touch.",
 };
 
 const CHANNELS = [
@@ -31,7 +32,8 @@ export default function ContactPage() {
       <div className="mx-auto grid max-w-[var(--content-max)] gap-12 pt-36 pb-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div className="flex min-w-0 flex-col gap-10 lg:sticky lg:top-28 lg:self-start">
           <header className="flex flex-col items-start gap-5">
-            <StatusPill status="available" label="Available for new projects" />
+            <StatusPill status="available" label={AVAILABILITY}
+          shortLabel={AVAILABILITY_SHORT} />
             <h1 className="font-serif text-[length:var(--type-display-l)] leading-[0.98] text-[color:var(--ink-primary)]">
               <MaskReveal mode="mount" delay={0.1}>
                 Let&rsquo;s talk.
@@ -39,7 +41,7 @@ export default function ContactPage() {
             </h1>
             <Reveal delay={0.2}>
               <p className="max-w-[44ch] text-[length:var(--type-body-l)] leading-[1.55] text-[color:var(--ink-body)]">
-                Tell me what you&rsquo;re building. Based in Ohio, working EST/CST hours by default.
+                Tell me what you&rsquo;re building. Based in Houston, on-site or CST hours.
               </p>
             </Reveal>
           </header>

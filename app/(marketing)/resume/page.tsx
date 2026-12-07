@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const SITE = "https://hrekov.dev";
 const CONTACT = [
-  { label: "Ohio, US · remote" },
+  { label: "Houston, TX · on-site · authorized to work in the US" },
   { label: "rusgrekovua@gmail.com", href: "mailto:rusgrekovua@gmail.com" },
   { label: "(303) 210-1850", href: "tel:+13032101850" },
   { label: "hrekov.dev", href: SITE },
@@ -67,7 +67,7 @@ export default function ResumePage() {
         <header className="flex flex-col gap-2">
           <h1 className="font-serif text-[28pt] leading-none text-[color:var(--ink-primary)]">Ruslan Hrekov</h1>
           <p className="text-[11pt] text-[color:var(--ink-primary)]">
-            Software engineer · product designer — shipping production software with Claude
+            Design Engineer — product &amp; UI, designed and shipped in code (React, TypeScript, Next.js) with AI
           </p>
           <ul className="flex flex-wrap gap-x-5 gap-y-0.5 text-[9pt] [overflow-wrap:anywhere]">
             {CONTACT.map((c) => (

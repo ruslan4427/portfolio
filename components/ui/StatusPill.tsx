@@ -14,10 +14,20 @@ const dotColor: Record<Status, string> = {
 type Props = {
   status: Status;
   label: string;
+  /** Shown below the `sm` breakpoint when the full label would not fit. */
+  shortLabel?: string;
   revealDelay?: number;
 };
 
-export function StatusPill({ status, label, revealDelay }: Props) {
+export function StatusPill({ status, label, shortLabel, revealDelay }: Props) {
+  const text = shortLabel ? (
+    <>
+      <span className="sm:hidden">{shortLabel}</span>
+      <span className="hidden sm:inline">{label}</span>
+    </>
+  ) : (
+    label
+  );
   const reduced = usePrefersReducedMotion();
   const animated = revealDelay !== undefined && !reduced;
   const delay = revealDelay ?? 0;
@@ -64,10 +74,10 @@ export function StatusPill({ status, label, revealDelay }: Props) {
             ease: easeSmooth,
           }}
         >
-          <span className="inline-block pl-2">{label}</span>
+          <span className="inline-block pl-2">{text}</span>
         </motion.span>
       ) : (
-        <span className="ml-2 font-sans">{label}</span>
+        <span className="ml-2 font-sans">{text}</span>
       )}
     </motion.div>
   );

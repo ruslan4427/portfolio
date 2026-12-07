@@ -49,7 +49,7 @@ export default function ServicesPage() {
               <p className="max-w-2xl text-[color:var(--ink-body)]">
                 Staff, Principal, or Founding Engineer. Small team, product with
                 weight, AI collaboration as a first-class part of the stack.
-                Kyiv → Ohio, remote-first, US East hours workable.
+                Based in Houston, CST hours.
               </p>
               <CTALink
                 href="/contact?intent=full-time"
