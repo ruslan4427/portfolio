@@ -9,7 +9,7 @@ import { AVAILABILITY, AVAILABILITY_SHORT } from "@/content/availability";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Hiring a Design Engineer in Houston, or need a project shipped? Get in touch.",
+    "Hiring an AI Product Designer in Houston, or need a product shipped? Get in touch.",
 };
 
 const CHANNELS = [

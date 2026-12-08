@@ -12,7 +12,7 @@ import { CTAButton } from "@/components/ui/CTAButton";
 import { track } from "@/lib/analytics";
 
 const INTENT_OPTIONS = [
-  { value: "full-time", label: "Hiring for a role", hint: "Design Engineer, full-time or contract, on-site in Houston." },
+  { value: "full-time", label: "Hiring for a role", hint: "AI Product Designer, full-time or contract, on-site in Houston." },
   { value: "fractional", label: "Fractional / consulting", hint: "A project, an audit or a few weeks of help." },
   { value: "other", label: "Something else", hint: "A question, an idea, or just hi." },
 ] as const;

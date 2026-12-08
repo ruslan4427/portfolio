@@ -101,7 +101,7 @@ export default async function Image() {
             />
             {AVAILABILITY}
           </span>
-          <span>Design Engineer · Houston</span>
+          <span>AI Product Designer · Houston</span>
         </div>
       </div>
     ),

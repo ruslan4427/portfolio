@@ -1,4 +1,4 @@
-# Spec 39 — Design Engineer positioning: companies, not agencies
+# Spec 39 — AI Product Designer positioning: companies, not agencies
 
 Status: draft, 2026-12-07. LinkedIn part is done by Ruslan by hand (no API, no browser automation).
 
@@ -6,7 +6,7 @@ Status: draft, 2026-12-07. LinkedIn part is done by Ruslan by hand (no API, no b
 
 | # | Question | Answer |
 |---|---|---|
-| 1 | Primary title | **Design Engineer** |
+| 1 | Primary title | ~~Design Engineer~~ → **AI Product Designer** (2026-12-07: Ruslan does not hand-write code; Claude does. Never claim a coding stack.) |
 | 2 | Where | **Houston, on-site** |
 | 3 | Employment | Try **full-time and contract**; drop part-time and internship |
 | 4 | US work authorization | **Yes** — state "Authorized to work in the US" |

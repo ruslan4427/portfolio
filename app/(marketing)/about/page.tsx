@@ -12,11 +12,11 @@ import { experience } from "@/content/experience";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Ruslan Hrekov — Design Engineer in Houston: 10+ years of product design, now designing and shipping products in code with AI. Bio, timeline, AI stack, principles.",
+    "Ruslan Hrekov — AI Product Designer in Houston: 10+ years of product design, now taking products to shipped software with AI agents. Bio, timeline, AI stack, principles.",
   openGraph: {
     title: "About — Ruslan Hrekov",
     description:
-      "Design Engineer in Houston. Bio, timeline, AI stack, principles.",
+      "AI Product Designer in Houston. Bio, timeline, AI stack, principles.",
     url: "https://hrekov.dev/about",
   },
 };
@@ -43,7 +43,7 @@ export default function AboutPage() {
           </Reveal>
           <h1 className="mt-8 max-w-[16ch] text-center font-serif text-[clamp(48px,7vw,88px)] leading-[0.98] text-[color:var(--ink-primary)]">
             <MaskReveal mode="mount" delay={0.15}>
-              A designer who ships the code.
+              A designer who ships the product.
             </MaskReveal>
           </h1>
           <Reveal delay={0.3} className="mt-8">

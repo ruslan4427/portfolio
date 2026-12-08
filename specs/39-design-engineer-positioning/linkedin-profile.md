@@ -1,3 +1,5 @@
+> ⚠️ SUPERSEDED 2026-12-07: title changed to AI Product Designer (Ruslan does not hand-write code). Use linkedin-steps.md.
+
 # LinkedIn profile copy — spec 39
 
 Ruslan pastes these by hand. Nothing here is posted automatically.
@@ -85,3 +87,19 @@ Houston, on-site/hybrid.
 ## Privacy setting noticed
 
 "Data for Generative AI: On" — LinkedIn trains its models on your posts/profile. Your call.
+
+
+---
+
+## v2 — after recruiter review (2026-12-07, Ruslan's facts)
+
+Facts from Ruslan: Angel Trucking = Cleveland trucking co, 120+ trucks; driver maintenance
+self-scheduling app with AI triage + mechanics/management app; predictive-maintenance agent
+paused waiting for 3 years of service data. Binyod = security installation company; FieldMark
+built for them (App Store 1.0 2026-09-22, 2.0 2026-11-13). Noble, SMM Factory, Lexora = own.
+PIMU ended 2025. "Full-stack 2022–2024" = parallel contract work during PIMU.
+
+Headline (A): Design Engineer · 10+ years in product & UX design · I design and build product UI in React, TypeScript, Next.js · Houston, TX
+
+Position: Design Engineer · Freelance · <month> 2025 — Present (see chat for description).
+Open: PIMU end month; freelance start; Binyod OK to name publicly?; Flynaut/B&J dates; ITOMYCH keep or drop.

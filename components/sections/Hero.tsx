@@ -174,9 +174,9 @@ export function Hero({ counts }: { counts: HeroCount[] }) {
             {...fade(D.tagline)}
             className="max-w-md text-[length:var(--type-body-l)] leading-[1.55] text-[color:var(--ink-body)]"
           >
-            I&rsquo;m Ruslan Hrekov, a Design Engineer in Houston. I design
-            products and ship them in code — React, TypeScript, Next.js — with
-            Claude at the keyboard. Every case study links to its commits.
+            I&rsquo;m Ruslan Hrekov, an AI Product Designer in Houston. I take
+            products from research to shipped software, directing AI agents
+            that write the code. Every case study links to its commits.
           </motion.p>
           <motion.div {...fade(D.cta)} className="flex flex-wrap gap-3">
             <CTALink href="/work" size="md">

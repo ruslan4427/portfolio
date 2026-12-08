@@ -18,7 +18,7 @@ export function FooterCta() {
         </h2>
         <CTALink href="/contact">Let&rsquo;s spec your next project</CTALink>
         <p className="font-sans text-sm text-[color:var(--ink-muted)]">
-          Based in Houston, TX. Open to Design Engineer roles.
+          Based in Houston, TX. Open to AI Product Designer roles.
         </p>
       </div>
     </div>

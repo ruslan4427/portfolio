@@ -31,7 +31,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const siteDescription = `Ruslan Hrekov — Design Engineer in Houston. Designs products and ships them in code (React, TypeScript, Next.js) with AI. ${CaseCountWord} case studies with commit hashes and honest numbers.`;
+const siteDescription = `Ruslan Hrekov — AI Product Designer in Houston. 10+ years of product design; now takes products from research to shipped software with AI agents. ${CaseCountWord} case studies with commit hashes and honest numbers.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hrekov.dev"),
@@ -68,7 +68,7 @@ const personJsonLd = {
   "@type": "Person",
   name: "Ruslan Hrekov",
   url: "https://hrekov.dev",
-  jobTitle: "Design Engineer",
+  jobTitle: "AI Product Designer",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Houston",
@@ -76,14 +76,13 @@ const personJsonLd = {
     addressCountry: "US",
   },
   knowsAbout: [
-    "Design engineering",
     "Product design",
+    "UX research",
     "UX/UI design",
     "Design systems",
-    "React",
-    "TypeScript",
-    "Next.js",
-    "AI-assisted software development",
+    "Prototyping",
+    "AI-assisted product development",
+    "Claude Code",
   ],
   description: siteDescription,
   sameAs: [
