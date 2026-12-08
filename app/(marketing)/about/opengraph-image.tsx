@@ -12,8 +12,8 @@ export default async function Image() {
     (
       <OgLayout
         eyebrow="Ruslan Hrekov · About"
-        title="A studio of one."
-        subtitle="Solo AI-collaboration studio running with the model. Kyiv → Ohio, two years shipping production software with Claude at the keyboard."
+        title="A designer who ships the product."
+        subtitle="AI Product Designer in Houston. 10+ years of product design, now shipping products end-to-end with Claude writing the code."
         footerRight="hrekov.dev/about"
       />
     ),

@@ -10,6 +10,7 @@ import { DateTime } from "@/components/ui/DateTime";
 import { MaskReveal } from "@/components/ui/MaskReveal";
 import { VideoModal } from "@/components/ui/VideoModal";
 import { easeSmooth, usePrefersReducedMotion } from "@/lib/motion";
+import { AVAILABILITY, AVAILABILITY_SHORT } from "@/content/availability";
 
 const socials = [
   { label: "GitHub", href: "https://github.com/ruslan4427", short: "GH" },
@@ -77,7 +78,8 @@ export function Hero({ counts }: { counts: HeroCount[] }) {
         </motion.div>
         <StatusPill
           status="available"
-          label="Available for new projects"
+          label={AVAILABILITY}
+          shortLabel={AVAILABILITY_SHORT}
           revealDelay={D.chrome}
         />
       </div>
@@ -172,17 +174,16 @@ export function Hero({ counts }: { counts: HeroCount[] }) {
             {...fade(D.tagline)}
             className="max-w-md text-[length:var(--type-body-l)] leading-[1.55] text-[color:var(--ink-body)]"
           >
-            I&rsquo;m Ruslan Hrekov, a solo builder based in the US. I
-            collaborate with Claude to ship production software that&rsquo;s
-            honest about how it was made — commit hashes, DEVLOGs, locked
-            files. The usual.
+            I&rsquo;m Ruslan Hrekov, an AI Product Designer in Houston. I take
+            products from research to shipped software, directing AI agents
+            that write the code. Every case study links to its commits.
           </motion.p>
           <motion.div {...fade(D.cta)} className="flex flex-wrap gap-3">
             <CTALink href="/work" size="md">
               See the work <span aria-hidden>→</span>
             </CTALink>
-            <CTALink href="/contact" variant="outline" size="md">
-              Start a project
+            <CTALink href="/contact?intent=full-time" variant="outline" size="md">
+              Hiring? Get in touch
             </CTALink>
             <CTALink href="/resume.pdf" download="Ruslan-Hrekov-Resume.pdf" variant="accent" size="md">
               <svg aria-hidden width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2.5v8m0 0L4.5 7M8 10.5 11.5 7M3 13h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>

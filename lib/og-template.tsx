@@ -1,3 +1,5 @@
+import { AVAILABILITY } from "@/content/availability";
+
 export const OG_SIZE = { width: 1200, height: 630 };
 
 type OgLayoutProps = {
@@ -12,7 +14,7 @@ export function OgLayout({
   eyebrow,
   title,
   subtitle,
-  footerLeft = "Available for new projects",
+  footerLeft = AVAILABILITY,
   footerRight = "hrekov.dev",
 }: OgLayoutProps) {
   return (

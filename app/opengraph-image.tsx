@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { CaseCountWord } from "@/lib/case-count";
 import { playfairFonts } from "@/lib/og-fonts";
+import { AVAILABILITY } from "@/content/availability";
 
 export const alt = "Ruslan Hrekov — software, shipped honestly";
 export const size = { width: 1200, height: 630 };
@@ -98,9 +99,9 @@ export default async function Image() {
                 display: "flex",
               }}
             />
-            Available for new projects
+            {AVAILABILITY}
           </span>
-          <span>Kyiv → Ohio</span>
+          <span>AI Product Designer · Houston</span>
         </div>
       </div>
     ),

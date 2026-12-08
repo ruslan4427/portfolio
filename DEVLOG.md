@@ -3072,3 +3072,20 @@ This is the one exception to "brick is never a large fill", now written into STA
 
 **Follow-up (same day):** The OG re-render turned up two more stale strings. Every OG image's badge read "RG", the old "Grekov" romanisation, instead of "RH". The footer said "Available for Q4 2026" a few weeks before Q4 ends. The badge is now "RH" in `lib/og-template.tsx`, the home OG and the case OG fallback. The footer uses the site's own undated line, "Available for new projects", the same words as the hero pill and LensCTA. Home, /about, /work/fieldmark and /blog OG images were rendered locally to confirm.
 ---
+
+## 2026-12-07 — AI Product Designer, Houston: one story on every surface (spec 39)
+
+**Problem:** Ruslan's LinkedIn archive showed that only staffing agencies write to him: 108 conversations, 22 recruiter connections, all from agencies, and zero in-house recruiters in 2026. The site told a third story. The hero said "solo builder · Available for new projects · Start a project" (a freelancer looking for clients), the JSON-LD said "Software Engineer", and LinkedIn said "UX/UI Designer". Location strings still said Ohio, but he is moving to Houston.
+
+**Decision:** Ruslan picked **Design Engineer, Houston on-site, full-time or contract, authorized to work in the US**. In Houston the bare title mostly means mechanical or oil & gas design, so every surface pairs it with "product & UI" and the stack. One constant, `content/availability.ts`, now feeds the hero pill, the contact pill, LensCTA, and the home and template OG footers. The pill gets an optional `shortLabel` because the full line ran off a 390px screen. The h1 "Software, shipped honestly." stays as the brand line; the role sits in the tagline right under it. Experience dates are untouched: LinkedIn and `content/experience.ts` disagree on four entries, and those wait for Ruslan's written CV (spec 39 "Conflicts").
+
+**Result:**
+- **Identity:** JSON-LD `jobTitle: "Design Engineer"`, plus a Houston address and `knowsAbout`. Site, /about and OG descriptions are rewritten. The /about h1 now reads "A designer who ships the code."
+- **Calls to action:** the hero secondary CTA is now "Hiring? Get in touch" → `/contact?intent=full-time`. The contact form puts "Hiring for a role" first and selects it by default.
+- **Résumé:** the header reads Design Engineer · Houston, on-site · authorized to work in the US. The PDF is regenerated.
+- **Checks:** checked in the browser at 1440 and 390px. tsc and `next build` are clean.
+- **Not fixed here:** `verify:numbers` (prebuild) fails on the hrekov-dev case counts, because new memory files raised the disk count to 55. That drift predates this change and is left for a separate data refresh.
+
+**Lesson:** Positioning drifts one surface at a time. A role line that lives in five components needs one constant, or the next change will miss one again.
+
+**Follow-up (same day): the title was wrong.** Ruslan pointed out that he has never hand-written code: Claude writes it, and he directs. "Design Engineer" and "I design and build product UI in React, TypeScript, Next.js" would have failed the first live-coding interview. The role is now **AI Product Designer** (his pick, option A): 10+ years of product design, taking products from research to shipped software with AI agents. React, TypeScript and Next.js are gone from the copy, the JSON-LD `knowsAbout` and the résumé header. An `experience.ts` entry, "Full-stack engineering · remote, 2022 — 2024" (Next.js + Supabase + Stripe for boutique clients), was dropped for the same reason. It was not his work as described, and what that parallel work really was is still an open question. Lesson: before you name a role, ask who does the work, not just what the repository contains. A stack in the repo is not a skill on the résumé.

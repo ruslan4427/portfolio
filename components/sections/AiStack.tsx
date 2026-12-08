@@ -29,7 +29,7 @@ const stack: StackRow[] = [
 ];
 
 const facts = [
-  { label: "Base", value: "Kyiv → Ohio · remote" },
+  { label: "Base", value: "Houston, TX" },
   { label: "Practice", value: "AI collaboration · solo builds" },
   { label: "Cadence", value: "2–3 months per case study" },
 ] as const;

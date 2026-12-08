@@ -7,15 +7,9 @@ export type ExperienceEntry = {
 export const experience: ExperienceEntry[] = [
   {
     years: "2026 — now",
-    role: "Solo studio · AI-collaborative software",
+    role: "AI Product Designer · independent",
     description:
-      "Shipping five production case studies with Claude as pair. Every build ships spec + plan + DEVLOG. ShipLoop discipline as the operating system.",
-  },
-  {
-    years: "2022 — 2024",
-    role: "Full-stack engineering · remote",
-    description:
-      "Next.js + Supabase + Stripe stacks for boutique clients — moonlighting builder work concurrent with the PIMU design day-job. Learned to measure everything and to trust commit hashes over screenshots.",
+      "Taking products from research to shipped software with Claude writing the code — FieldMark on the App Store, a booking SaaS, a vocabulary app, a multi-agent content pipeline. Every build ships spec + plan + DEVLOG.",
   },
   {
     years: "2022 — 2023",
@@ -24,7 +18,7 @@ export const experience: ExperienceEntry[] = [
       "Marketing-department contract in Kharkiv — social campaigns, presentations, and publication visuals, in parallel with the PIMU product-design day-job.",
   },
   {
-    years: "2021 — 2024",
+    years: "2021 — 2025",
     role: "Product designer · PIMU Services",
     description:
       "Investment products, e-commerce, and mobile builds for a Cyprus product team, remote from Kharkiv. Ran design-to-dev handoffs and sat on FE/BE hiring panels — the muscle that later made spec-first shipping feel natural.",

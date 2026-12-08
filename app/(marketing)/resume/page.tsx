@@ -5,14 +5,14 @@ import { projects } from "@/content/projects";
 
 export const metadata: Metadata = {
   title: "Résumé",
-  description: "Ruslan Hrekov — software engineer and product designer. Experience, selected work, certifications.",
+  description: "Ruslan Hrekov — AI Product Designer. Experience, selected work, certifications.",
   // Source for public/resume.pdf only; the site links to the PDF, not this page.
   robots: { index: false, follow: false },
 };
 
 const SITE = "https://hrekov.dev";
 const CONTACT = [
-  { label: "Ohio, US · remote" },
+  { label: "Houston, TX · on-site · authorized to work in the US" },
   { label: "rusgrekovua@gmail.com", href: "mailto:rusgrekovua@gmail.com" },
   { label: "(303) 210-1850", href: "tel:+13032101850" },
   { label: "hrekov.dev", href: SITE },
@@ -67,7 +67,7 @@ export default function ResumePage() {
         <header className="flex flex-col gap-2">
           <h1 className="font-serif text-[28pt] leading-none text-[color:var(--ink-primary)]">Ruslan Hrekov</h1>
           <p className="text-[11pt] text-[color:var(--ink-primary)]">
-            Software engineer · product designer — shipping production software with Claude
+            AI Product Designer — 10+ years in product &amp; UX design; takes products from research to shipped software with AI agents (Claude Code)
           </p>
           <ul className="flex flex-wrap gap-x-5 gap-y-0.5 text-[9pt] [overflow-wrap:anywhere]">
             {CONTACT.map((c) => (
