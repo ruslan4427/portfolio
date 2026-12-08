@@ -57,7 +57,7 @@ export const bio: string[] = [
   `I'm Ruslan Hrekov — a Design Engineer in Houston. I design products and ship them in code myself, with Claude at the keyboard and taste at the helm. ${CaseCountWord} case studies shipped since March 2026, every one documented from spec to DEVLOG.`,
   `The register I care about is honesty. Every case study on this site links to commit hashes; every claim about scale points to a number I can defend; every one of the ${caseCountWord} shipped projects passed through the same spec-plan-DEVLOG loop before a single line landed in production.`,
   "My taste settles late in the process, not early. I'll rewrite a design token before I refactor a feature, and I'll kill a nice-looking abstraction the moment it starts hiding decisions. Claude does the typing. I do the pivots, the calls on what to lock down, and the parts that only matter when a user is watching.",
-  "Before shipping software with Claude I ran product design for investment, fintech, and e-commerce teams — B&G Canada, Flynaut in Charlotte, then Berlin Labs and PIMU Services out of Kharkiv, 2015 through early 2024. The taste came first; the compiler came second.",
+  "Before shipping software with Claude I ran product design for investment, fintech, and e-commerce teams — B&G Canada, Flynaut in Charlotte, then Berlin Labs and PIMU Services out of Kharkiv, 2015 through early 2025. The taste came first; the compiler came second.",
 ];
 
 // TODO(ruslan): refine these principles — currently drafted from the DEVLOG pattern.

@@ -24,7 +24,7 @@ export const experience: ExperienceEntry[] = [
       "Marketing-department contract in Kharkiv — social campaigns, presentations, and publication visuals, in parallel with the PIMU product-design day-job.",
   },
   {
-    years: "2021 — 2024",
+    years: "2021 — 2025",
     role: "Product designer · PIMU Services",
     description:
       "Investment products, e-commerce, and mobile builds for a Cyprus product team, remote from Kharkiv. Ran design-to-dev handoffs and sat on FE/BE hiring panels — the muscle that later made spec-first shipping feel natural.",
