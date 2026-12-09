@@ -85,3 +85,8 @@ new current position, Featured, skills, location, Open to Work settings.
 ## Out of scope
 
 LinkedIn automation of any kind; mass applications; posts strategy (spec 36 stands).
+
+## Baseline (LinkedIn analytics, 2026-12-08, right after the profile rewrite)
+
+14 profile views · 40 post impressions (7 days) · **2 search appearances** · 102 connections · 122 followers.
+Compare at +30 days (2027-01-07) and +60 days.
