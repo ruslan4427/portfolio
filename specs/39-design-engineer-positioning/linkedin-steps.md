@@ -198,3 +198,16 @@ Settings → Data privacy → **Data for Generative AI improvement** → Off, я
 ---
 
 **Коли закінчиш:** скриншоти шапки, About і Experience → я перевіряю як рекрутер.
+
+---
+
+## Status — 2026-12-08: DONE
+
+All profile steps applied by Ruslan by hand: headline, About, Experience (AI Product Designer · Independent
+Mar 2026– · Career break Relocation Feb 2025–Feb 2026 · PIMU → Product Designer · Flynaut 2016–2018 ·
+B&G Canada 2015–2016), Education, skills cleanup, certifications (duplicate removed, Claude Code in Action
+added), languages, banner, Featured (site, FieldMark, résumé), Open to Work (recruiters only, Houston +
+remote), job alerts (broad US alert + Product Designer · Houston, daily by email → aide jobs digest).
+
+Deferred: 3 recommendations from the old Ukrainian account (aide ticket T-005).
+Check results: 2027-01-07 against the baseline in spec.md (2 search appearances / 7 days).
