@@ -63,7 +63,7 @@ Experience → **+** → **Add career break**
 - [ ] **End:** February 2026
 - [ ] **Description** (лише якщо правда):
 ```
-Relocated to the United States. During this period I moved from product design toward building products myself, learning to design and ship production code with AI.
+Relocated to the United States. During this time I started taking my product design work further — from mockups to shipped software, using AI agents (Claude Code) to build what I design.
 ```
 - [ ] **Save**
 
@@ -162,16 +162,14 @@ Case studies: hrekov.dev · Code: github.com/ruslan4427
 
 ---
 
-## Крок 7. Open to Work
-Me → **Settings** → Job seeking preferences → **Job preferences** (або на профілі «Open to» → Finding a new job)
+## Крок 7. Open to Work ✅ (зроблено 2026-12-08, нова форма LinkedIn)
+У новій формі немає окремих полів для посад і типів зайнятості — їх замінило одне текстове поле.
 
-- [ ] **Job titles:** AI Product Designer · Product Designer · Senior Product Designer · UX Designer · Founding Product Designer
-- [ ] **Location types:** On-site (+ Hybrid — за бажанням)
-- [ ] **Locations (on-site):** Houston, Texas
-- [ ] **Start date:** Immediately, I'm actively applying
-- [ ] **Employment types:** Full-time · Contract — **зняти** Part-time і Internship
-- [ ] **Visibility:** **Recruiters only** (без зеленої рамки #OpenToWork)
-- [ ] **Save**
+- [x] **Describe your next role:** `AI Product Designer, Senior Product Designer, Product Designer — full-time or contract — SaaS, AI products, healthtech, fintech`
+- [x] **Job locations:** Houston, Texas (United States — прибрати, якщо не готовий до переїзду)
+- [x] **Workplace types:** On-site · Hybrid · Remote
+- [x] **Visibility:** Recruiters only
+- [ ] Рамку #OpenToWork на фото — Frames → Original
 
 ---
 

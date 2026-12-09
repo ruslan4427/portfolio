@@ -1,0 +1,29 @@
+<!doctype html><html><head>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Inter:wght@400;500&display=block" rel="stylesheet">
+<style>
+html,body{margin:0}
+.b{position:relative;width:1584px;height:396px;background:#F5F4EF;overflow:hidden;font-family:Inter,sans-serif;color:#111}
+canvas{position:absolute;right:0;top:0;width:820px;height:396px;
+ -webkit-mask-image:radial-gradient(ellipse 70% 85% at 70% 40%,#000 30%,transparent 100%)}
+.t{position:absolute;left:520px;top:78px}
+.pill{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid rgba(17,17,17,.08);border-radius:999px;padding:8px 18px;font-size:20px;box-shadow:0 1px 2px rgba(17,17,17,.06)}
+.dot{width:10px;height:10px;border-radius:50%;background:#22C55E}
+h1{font-family:'Playfair Display',serif;font-weight:500;font-size:84px;line-height:1;margin:26px 0 18px;letter-spacing:-.5px}
+h1 span{color:#A94427}
+p{margin:0;font-size:26px;color:#2A2A28}
+.u{position:absolute;right:64px;bottom:40px;font-size:22px;font-weight:500;color:#111}
+.u span{color:#A94427}
+</style></head><body><div class="b">
+<canvas id="c" width="1640" height="792"></canvas>
+<div class="t">
+ <div class="pill"><span class="dot"></span>Open to roles · Houston, TX</div>
+ <h1>AI Product Designer<span>.</span></h1>
+ <p>10+ years in product &amp; UX design — from research to shipped software.</p>
+</div>
+<div class="u">hrekov<span>.</span>dev</div>
+</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');x.scale(2,2);
+let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+for(let i=10;i<820;i+=20)for(let j=10;j<396;j+=20){const d=r()<.12;x.fillStyle=`rgba(17,17,17,${d?0.35:0.07})`;x.beginPath();x.arc(i,j,d?1.6:1.2,0,7);x.fill();}
+</script></body></html>
