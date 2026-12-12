@@ -16,6 +16,7 @@ const testimonials: Testimonial[] = [
     role: "Product Design Leadership · DashDevs",
     date: "Nov 2026",
     initials: "OK",
+    linkedinUrl: "https://www.linkedin.com/in/oleksiikoval88/",
     quote:
       "He proved to be a reliable and highly responsible designer who actively leverages AI tools and frameworks to optimize everyday design workflows. I highly recommend Ruslan to any team looking for a forward-thinking and dependable designer!",
   },
