@@ -13,9 +13,9 @@ export const experience: ExperienceEntry[] = [
   },
   {
     years: "2022 - 2023",
-    role: "Graphic designer · ITOMYCH STUDIO",
+    role: "Graphic designer · ITOMYCH STUDIO (DashDevs)",
     description:
-      "Marketing-department contract in Kharkiv: social campaigns, presentations, and publication visuals, in parallel with the PIMU product-design day-job.",
+      "Marketing-department contract in Kharkiv, including projects for the DashDevs line: social campaigns, presentations, and publication visuals, in parallel with the PIMU product-design day-job.",
   },
   {
     years: "2021 - 2025",

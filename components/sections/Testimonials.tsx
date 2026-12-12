@@ -12,6 +12,14 @@ type Testimonial = {
 
 const testimonials: Testimonial[] = [
   {
+    name: "Oleksii Koval",
+    role: "Product Design Leadership · DashDevs",
+    date: "Nov 2026",
+    initials: "OK",
+    quote:
+      "He proved to be a reliable and highly responsible designer who actively leverages AI tools and frameworks to optimize everyday design workflows. I highly recommend Ruslan to any team looking for a forward-thinking and dependable designer!",
+  },
+  {
     name: "Yurii Honcharuk",
     role: "Product Practice Lead · ex-PIMU Services",
     date: "May 2023",
@@ -89,7 +97,7 @@ export function Testimonials() {
           eyebrow={`Voices · ${testimonials.length}`}
           title="Senior stakeholders on how I collaborate."
         />
-        <Stagger as="ul" className="grid grid-cols-1 gap-4 md:grid-cols-2" stagger={0.08}>
+        <Stagger as="ul" className="grid grid-cols-1 gap-4 lg:grid-cols-3" stagger={0.08}>
           {testimonials.map((t) => (
             <StaggerItem as="li" key={t.name} className="h-full">
               <TestimonialCard t={t} />
