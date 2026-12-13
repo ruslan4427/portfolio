@@ -37,6 +37,20 @@ export function GA4() {
             anonymize_ip: true,
             send_page_view: false
           });
+          // One page_view per path. The landing page is sent here, once gtag exists:
+          // PageViews' first effect runs before this script and used to drop it.
+          window.__gaPageView = function (path) {
+            if (window.__gaLastPath === path) return;
+            window.__gaLastPath = path;
+            gtag('event', 'page_view', {
+              page_location: location.origin + path,
+              page_title: document.title
+            });
+          };
+          var q = new URLSearchParams(location.search);
+          q.delete('internal');
+          var qs = q.toString();
+          window.__gaPageView(location.pathname + (qs ? '?' + qs : ''));
         `}
       </Script>
     </>
