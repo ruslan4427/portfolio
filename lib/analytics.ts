@@ -8,6 +8,8 @@ declare global {
   interface Window {
     gtag?: GtagFn;
     dataLayer?: unknown[];
+    /** Sends one page_view per path; defined by the GA4 init script (components/analytics/GA4). */
+    __gaPageView?: (path: string) => void;
   }
 }
 
