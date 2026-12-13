@@ -2,12 +2,12 @@
 slug: stopped-counting-reach
 title: 'I stopped counting reach'
 tagline: >-
-  My first Instagram factory got views and zero signups. The rebuild is measured
-  in trials. A running diary, real numbers included, even the ugly ones.
+  I rebuilt the Instagram factory for my booking app around one goal: trials,
+  not views. A short diary I update as the test runs.
 format: build-log
 publishedAt: '2026-12-13'
 updatedAt: '2026-12-13'
-readingTime: 6
+readingTime: 2
 tags:
   - instagram
   - ai-agents
@@ -23,98 +23,43 @@ heroImage:
   src: /blog/stopped-counting-reach/hero-studio.jpg
   alt: 'Two Instagram reels side by side on warm paper. Left, an early reel with a drawn headline about no-shows costing $800 a month: 64 views. Right, a later reel of a real barber checking his phone mid-haircut: 140 views. The title reads I stopped counting reach.'
 artifacts:
-  - type: timeline
-    label: 'noble-growth DEVLOG'
-    detail: '11 entries, 2026-12-08 to 2026-12-11'
   - type: link
     label: 'First factory reel on Instagram'
     href: 'https://www.instagram.com/reel/Dgt7mbjh0-n/'
 related:
   - no-company-no-api
-  - classify-before-you-code
 ---
-
-This is a diary. I update it as the test runs. Newest numbers at the bottom of each entry, dates in the headings.
 
 ## Entry 1 · December 13
 
-### The factory that worked and didn't
+My first Instagram factory for Noble, my booking app for barbershops, was good at views. It wasn't good at getting barbers to try the app. So I started over with one goal: **trials from Instagram, not reach.**
 
-Noble is my booking app for barbershops. In the autumn I built an Instagram factory for it: agents that wrote posts, rendered reels, left comments in the niche and asked me for approval in Slack. It worked. One reel reached 159 views. Barbers replied to the comments.
+Here's what changed.
 
-Signups: about zero.
+**A checker before every post.** Each reel is reviewed twice before I see it. A script measures the frames: is the headline readable, does Instagram's caption cover anything, do the numbers add up. Then a second AI looks at the frames like an art director and scores them. On my first three reels it said no to all three, and it was right.
 
-Then the unofficial Instagram library it ran on broke, and both of my content systems died the same week. I had spent months building automation on a channel I had never proven.
-
-So on December 8 I started again, with one rule written before any code:
-
-> Success is five trials from Instagram in four weeks. Not views. Not reach. Trials.
-
-If the channel can't do that by hand, it doesn't get a factory.
-
-### What changed in how content gets made
-
-**1. Publishing goes through a partner, not a hack.** Noble has no registered company, so Meta's own API is closed to me. Zernio is an approved Meta partner and posts for me at $0 for two accounts. Comment "TRIAL" and a DM goes out automatically, with a UTM tag, so a signup can be traced to the post.
-
-**2. Nothing is posted that the factory didn't make.** Not even test posts. Claude writes the briefs with a schema: hook, three beats, caption, DM line. The prompt forbids fake testimonials, because Noble has zero customers and I won't pretend otherwise.
-
-**3. An art director stands before the gate.** This is the part I'm proudest of, and the most design work. Every reel is checked twice before I see it:
-
-- **By measurement.** Each element in the video template carries a role. The checker reads its box on the rendered frames: is the hook readable at frame 0, is anything in the bottom zone where Instagram's caption covers it, is the contrast real, do the numbers in the copy add up.
-- **By eye.** A separate Claude reviews five full-resolution frames and a pacing sheet against a written rubric, and scores hook, hierarchy, legibility, pacing and brand feel.
-
-I calibrated it on my own first three reels. It failed all three, for the right reasons: a blank cover, a confirmation line hidden under Instagram's caption, a phone frozen for four seconds, and a screen that showed the solution while the voice described the problem. That last one I had missed myself.
-
-It's a design system for video: the layout rules are built into the template, so a whole class of mistakes can't be rendered at all.
-
-### The drawn phone lost to real footage
-
-My first reels drew Noble's screens in React: clean, on brand, perfectly accurate. My own verdict after watching them in the feed: not Instagram content, an app without a design system.
-
-So the factory changed. Claude writes a short script, picks real barbershop clips from Pexels, a voice reads it, captions are timed to the words, and the art director reviews the result.
+**Real footage instead of drawn screens.** My first reels showed the app's screens, drawn in code. Accurate, but they looked like an app demo, not like Instagram. Now the factory writes a short script, picks real barbershop clips, adds a voice and captions. Views per reel doubled.
 
 <PhoneRow
   items={[
     {
       src: "/blog/stopped-counting-reach/drawn-reel-hook.jpg",
-      alt: "First factory reel: a dark gradient background, the small gold word NOBLE at the top, and the headline '5 no-shows a week costs you ~$800/month' with the dollar figure in gold. Below it, the arithmetic '5 no-shows × $40'. No people, no footage.",
+      alt: "Early reel: dark background, gold NOBLE at the top, headline '5 no-shows a week costs you ~$800/month'. No people, no footage.",
       width: 720,
       height: 1280,
-      label: "Drawn reel · 64 views",
+      label: "Drawn screens · 64 views",
     },
     {
       src: "/blog/stopped-counting-reach/footage-reel-mid.jpg",
-      alt: "Later reel built from stock footage: a barber in a white shirt and black apron looks down at his phone mid-haircut. A red 'PART 2' tag at the top, a yellow caption 'Phone buzzing' across the middle. Real shop, real hands, a serial story.",
+      alt: "Later reel from stock footage: a barber in a white shirt and black apron looks at his phone mid-haircut, with a 'PART 2' tag and the caption 'Phone buzzing'.",
       width: 720,
       height: 1280,
       label: "Real footage · 140 views",
     },
   ]}
-  caption="Same account, same week. The drawn reel was accurate; the footage reel was watched. Footage via Pexels, story made up and labelled as such."
+  caption="Same account, same week. Footage via Pexels; the story is made up and labelled as such."
 />
 
-### The first week without me
+**It runs without me.** It plans the week, makes reels, carousels and stories in English and Spanish, and sends each one to Slack for my yes or no. Its first week alone, it passed only 3 of 9 items: it kept writing scenes no stock footage can show. Now it knows it works with stock footage, and it rewrites what gets rejected.
 
-On December 10 the whole worker moved under launchd on my Mac. It plans the week, produces every format (reel, carousel, photo, story, AI presenter) in English and Spanish, and asks for approval in Slack.
-
-Its first unattended week was humbling. The art director passed 3 of 9 items. The planner wrote scenes no stock footage can show: a fork in a hand at home, a red chair that never appears, a text message spoken out loud. The lesson went straight into the rules: the planner has to know the pictures come from stock, or it writes what nobody can film. Rejected items are now rewritten with the art director's notes, once each.
-
-### Numbers so far
-
-Instagram @noble.booking, December 9 to 13, from the Zernio API:
-
-<MetricGrid
-  columns={4}
-  items={[
-    { value: "375", label: "views", hint: "8 posts in 4 days" },
-    { value: "×2", label: "views per reel", hint: "64 drawn, 140 real footage" },
-    { value: "0", label: "comments", hint: "so no TRIAL DMs yet" },
-    { value: "0", label: "trials", hint: "the only number that counts" }
-  ]}
-/>
-
-The honest reading: real footage doubled the views per reel, and my old factory once did 159, so I haven't beaten it on reach. Carousels got 6 to 9 views and stories got almost none. Nobody has commented, so the DM path hasn't been tested by a stranger yet.
-
-Five trials by January 5 still looks far away. That's fine. The point of this round is to find out, not to look busy.
-
-**Next entry:** the first comment, or a week of silence and what I change because of it.
+**First four days:** 8 posts, 375 views. Whether views turn into trials is what the next entries will show.
