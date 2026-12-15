@@ -3099,3 +3099,10 @@ This is the one exception to "brick is never a large fill", now written into STA
 **Result:** In a Playwright check, hrekov.dev was served from a local `next start`. Every request to google-analytics.com was answered with a stub 204, so nothing reached the property. Landing on `/work?internal=on`, then clicking to `/about`, then a full reload of `/` produced exactly three `page_view` hits: `/work`, `/about`, `/`. There were no duplicates.
 
 **Lesson:** When a tag is loaded `afterInteractive`, nothing that runs on mount can assume it exists. Let the tag send its own first hit, and give later code one idempotent function to call. Numbers that look implausibly low (0 page views next to a user count) are a pipeline bug before they are a traffic fact.
+
+## 2026-12-14 — Studio cover made by hand when the image API went paid-only
+
+**Problem:** `gen-blog-hero.mjs` returned 429 "free tier per-day" on every image model, including ones never called before, so the free API quota for images is effectively zero now. The interim cover for stopped-counting-reach broke the Imagery rule (text, people).
+**Decision:** Ruslan generated the studio scene in the Gemini app with the house prompt. Gemini invented the screen, so the real reel frame was warped onto the phone screen with a 4-point perspective transform; nothing else in the photo was touched.
+**Result:** `phone-chair-studio.jpg`, 1248×832 (3:2), on the post and the Journal card.
+**Lesson:** When the API is blocked, the consumer app plus a screen composite still meets the rule. Always check the screen: image models paraphrase it.
