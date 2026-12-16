@@ -3106,3 +3106,15 @@ This is the one exception to "brick is never a large fill", now written into STA
 **Decision:** Ruslan generated the studio scene in the Gemini app with the house prompt. Gemini invented the screen, so the real reel frame was warped onto the phone screen with a 4-point perspective transform; nothing else in the photo was touched.
 **Result:** `phone-chair-studio.jpg`, 1248×832 (3:2), on the post and the Journal card.
 **Lesson:** When the API is blocked, the consumer app plus a screen composite still meets the rule. Always check the screen: image models paraphrase it.
+
+## 2026-12-16 — cron · cross-post batch
+
+**Problem:** 2 scheduled cross-post(s) reached publish time.
+
+**Decision:** publish-due.mjs fired via GH Actions hourly cron.
+
+**Result:** Published: stopped-counting-reach/devto → https://dev.to/hrekov/i-stopped-counting-reach-2j7j. Failures: 1.
+
+**Lesson:** Frontmatter status flipped; ledger entry appended; commit follows.
+
+---
