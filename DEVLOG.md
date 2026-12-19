@@ -3141,4 +3141,6 @@ This is the one exception to "brick is never a large fill", now written into STA
 
 **Lesson:** The snippet is the page in search. Brand lines belong in H1s, roles in titles.
 
+Same PR: production deploys had failed since 12-16 because verify:numbers counted the automated "cron · cross-post batch" DEVLOG entries (every scheduled post broke the next deploy). The verifier now counts authored entries only; hrekov-dev case reconciled to disk (94 entries, 63 memory files, 90 days, 13.8 % promoted, ActivityChart phases). Lexora drift remains local-only (Vercel has no lexora checkout).
+
 ---

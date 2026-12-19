@@ -75,6 +75,16 @@ function countHeadings(path) {
   return (src.match(/^## /gm) ?? []).length;
 }
 
+// Automated "cron · cross-post batch" entries are bookkeeping, not authored
+// work; counting them broke every production deploy after a scheduled post
+// (2026-12-16 → 12-18, spec 40). Authored entries only.
+function devlogAuthoredDates() {
+  const src = readFileSync(DEVLOG, "utf8");
+  return [...src.matchAll(/^## (2\d{3}-\d{2}-\d{2})(.*)$/gm)]
+    .filter((m) => !/\bcron\b/.test(m[2]))
+    .map((m) => m[1]);
+}
+
 function distinctSprints() {
   const src = readFileSync(DEVLOG, "utf8");
   const seen = new Set();
@@ -83,10 +93,7 @@ function distinctSprints() {
 }
 
 function devlogDaySpan() {
-  const src = readFileSync(DEVLOG, "utf8");
-  const dates = [...src.matchAll(/^## (2\d{3}-\d{2}-\d{2})/gm)].map(
-    (m) => m[1],
-  );
+  const dates = devlogAuthoredDates();
   if (!dates.length) return 0;
   const sorted = [...new Set(dates)].sort();
   const first = new Date(sorted[0] + "T00:00:00Z");
@@ -140,7 +147,7 @@ function nobleDisk() {
 }
 
 const disk = {
-  devlog: countHeadings(DEVLOG),
+  devlog: devlogAuthoredDates().length,
   stable: countHeadings(STABLE),
   sprints: distinctSprints(),
   daysSpan: devlogDaySpan(),
