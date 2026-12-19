@@ -41,13 +41,15 @@ export async function generateMetadata({
   const { slug } = await params;
   const study = await getCaseStudy(slug);
   if (!study) return {};
-  const { title, tagline } = study.frontmatter;
+  const { title: h1, tagline, seoTitle, seoDescription } = study.frontmatter;
+  const title = seoTitle ?? h1;
+  const description = seoDescription ?? tagline;
   return {
     title,
-    description: tagline,
+    description,
     openGraph: {
       title,
-      description: tagline,
+      description,
       type: "article",
     },
   };

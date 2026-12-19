@@ -10,7 +10,7 @@ import { bio, values } from "@/content/about";
 import { experience } from "@/content/experience";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "About · AI Product Designer in Houston",
   description:
     "Ruslan Hrekov — AI Product Designer in Houston: 10+ years of product design, now taking products to shipped software with AI agents. Bio, timeline, AI stack, principles.",
   openGraph: {

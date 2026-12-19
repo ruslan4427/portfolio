@@ -6,7 +6,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionBadge } from "@/components/ui/SectionBadge";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Product design services",
   description:
     "Fractional formats — Discovery Sprint, Fractional CTO, Build Partner, Rescue Audit, Advisory. Plus full-time roles: Staff, Principal, Founding Engineer.",
 };

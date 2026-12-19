@@ -1,0 +1,5 @@
+- [x] T1 root title + OG title
+- [x] T2 seoTitle/seoDescription in type + generateMetadata
+- [x] T3 fill all six cases
+- [x] T4 About/Work/Services titles
+- [ ] T5 build + check rendered head + DEVLOG → PR → «так» → merge

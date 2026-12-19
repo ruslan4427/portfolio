@@ -36,13 +36,13 @@ const siteDescription = `Ruslan Hrekov — AI Product Designer in Houston. 10+ y
 export const metadata: Metadata = {
   metadataBase: new URL("https://hrekov.dev"),
   title: {
-    default: "Ruslan Hrekov — software, shipped honestly",
+    default: "Ruslan Hrekov · AI Product Designer in Houston",
     template: "%s · Ruslan Hrekov",
   },
   description: siteDescription,
   openGraph: {
     type: "website",
-    title: "Ruslan Hrekov — software, shipped honestly",
+    title: "Ruslan Hrekov · AI Product Designer in Houston",
     description:
       `${CaseCountWord} AI-collaboration case studies. Commit hashes attached.`,
   },
