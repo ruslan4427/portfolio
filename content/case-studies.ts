@@ -43,6 +43,9 @@ export type CaseStudyFrontmatter = {
   slug: string;
   title: string;
   tagline: string;
+  /** Search snippet overrides (spec 40); the page H1 and cards keep title/tagline. */
+  seoTitle?: string;
+  seoDescription?: string;
   role: string;
   stack: string[];
   stackItems?: StackItemFm[];

@@ -9,7 +9,7 @@ const count = COUNT_WORDS[projects.length] ?? String(projects.length);
 const shipped = projects.filter((p) => p.status === "shipped").length;
 
 export const metadata: Metadata = {
-  title: "Cases",
+  title: "Product design case studies",
   description: `${count} case studies of AI-collaboration in production — ${projects
     .map((p) => p.name)
     .join(", ")}.`,

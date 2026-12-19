@@ -1,7 +1,9 @@
 ---
 slug: hrekov-dev
 title: The portfolio that documents itself
-tagline: Thirty sprints, fifty-two memory files, one recursive proof.
+tagline: Thirty sprints, sixty-three memory files, one recursive proof.
+seoTitle: "hrekov.dev: a portfolio built with AI agents"
+seoDescription: "Case study: how this portfolio was designed and shipped with AI agents over thirty sprints, with every decision logged."
 role: Meta · solo build
 stack:
   - Next.js 16
@@ -69,13 +71,13 @@ supportingArtifacts:
     href: "https://github.com/ruslan4427/portfolio"
   - type: cost
     label: "DEVLOG → STABLE_LOGIC promotion rate"
-    detail: "13 rules graduated from 99 journal entries · 13.1%"
+    detail: "13 rules graduated from 94 journal entries · 13.8%"
   - type: timeline
     label: "Cadence to date"
-    detail: "30 sprints across 86 calendar days · ~0.4 sprints/day"
+    detail: "30 sprints across 90 calendar days · ~0.4 sprints/day"
   - type: timeline
     label: "Ramp-up saved per new session"
-    detail: "~104 min · 52 memory files × ~2 min context re-hydration each"
+    detail: "~126 min · 63 memory files × ~2 min context re-hydration each"
 devlogRefs:
   - date: "2026-09-24"
     entry: "Font pivot to Playfair Display + ambient dot wave"
@@ -107,8 +109,8 @@ isn't — the site is a byproduct. The actual artifact is the workflow
 that produced it, and the workflow only holds up if I can show it
 working on something. This portfolio was the something.
 
-Fifty-two memory files. Ninety-nine journal entries. Thirteen of them
-promoted to durable rules. Thirty sprints across eighty-six calendar days,
+Sixty-three memory files. Ninety-four journal entries. Thirteen of them
+promoted to durable rules. Thirty sprints across ninety calendar days,
 solo. Every decision is on disk, timestamped, in a public repo you can
 clone. Half the interesting ones are wrong on the first pass — the
 discipline is that the second pass catches them before they compound.
@@ -119,27 +121,27 @@ engagement, don't read a whitepaper. Read the machine that made itself.
 <ImpactStats
   columns={3}
   items={[
-    { value: "52", label: "memory files on disk" },
-    { value: "99", label: "DEVLOG entries" },
-    { value: "13 → 13.1%", label: "promoted to STABLE_LOGIC" },
+    { value: "63", label: "memory files on disk" },
+    { value: "94", label: "DEVLOG entries" },
+    { value: "13 → 13.8%", label: "promoted to STABLE_LOGIC" },
   ]}
 />
 
 <ActivityChart
-  title="Thirty sprints across eighty-six calendar days — the ShipLoop pulse"
+  title="Thirty sprints across ninety calendar days — the ShipLoop pulse"
   metric="DEVLOG entries"
   yAxisLabel="DEVLOG entries per day"
   phases={[
     { id: "build", label: "Build + content", duration: 11, count: 32, tone: "peak", sub: "09-20 → 09-30" },
-    { id: "public", label: "Expert, schemas, going public", duration: 18, count: 37, tone: "high", sub: "10-01 → 10-18" },
+    { id: "public", label: "Expert, schemas, going public", duration: 18, count: 32, tone: "high", sub: "10-01 → 10-18" },
     { id: "rebuild", label: "11 sprints", duration: 4, count: 11, tone: "high", sub: "10-19 → 10-22" },
-    { id: "quiet", label: "Quiet month", duration: 35, count: 1, tone: "low", sub: "10-23 → 11-26" },
-    { id: "reach", label: "Listening + reach", duration: 18, count: 18, tone: "normal", sub: "11-27 → 12-14" },
+    { id: "quiet", label: "Quiet month", duration: 35, count: 0, tone: "low", sub: "10-23 → 11-26" },
+    { id: "reach", label: "Listening + reach", duration: 22, count: 19, tone: "normal", sub: "11-27 → 12-18" },
   ]}
   markers={[
     { afterPhase: "public", label: "ShipLoop open-sourced" },
   ]}
-  caption="Every DEVLOG entry, by date. The first three weeks built the site and the machine; Sprints 20–30 rebuilt it in four days; then a month with almost nothing logged, and a restart that picked up at the next spec number. Bar width is calendar time, bar height is entries per day."
+  caption="Every DEVLOG entry, by date. The first three weeks built the site and the machine; Sprints 20–30 rebuilt it in four days; then a month with nothing logged, and a restart that picked up at the next spec number. Bar width is calendar time, bar height is entries per day."
 />
 
 {/* Podcast now rides in the floating companion widget (lower-right on desktop,
@@ -210,9 +212,9 @@ user_name_romanization.md
 <MetricGrid
   columns={4}
   items={[
-    { value: "22", label: "project", hint: "ongoing initiatives, dated decisions" },
-    { value: "18", label: "feedback", hint: "corrections + validated approaches" },
-    { value: "10", label: "reference", hint: "pointers to external systems" },
+    { value: "31", label: "project", hint: "ongoing initiatives, dated decisions" },
+    { value: "19", label: "feedback", hint: "corrections + validated approaches" },
+    { value: "11", label: "reference", hint: "pointers to external systems" },
     { value: "2", label: "user", hint: "who Ruslan is" },
   ]}
 />
@@ -307,7 +309,7 @@ three times before checking layers.
   it out.
 ```
 
-That is one file out of fifty-two. Every one of the others reads like
+That is one file out of sixty-three. Every one of the others reads like
 this: rule at the top, incident that produced it in the middle, edge
 case guidance at the bottom. No lore, no essays, no aspirational
 principles — just what the machine needs to not repeat yesterday's
@@ -316,7 +318,7 @@ mistake.
 ## 4. The MEMORY.md index
 
 Thirty files was already too many to open blindly at the start of a
-session; fifty-two is worse. Reading them all would eat context before the actual work
+session; sixty-three is worse. Reading them all would eat context before the actual work
 started. So the memory system carries its own directory: `MEMORY.md`,
 a flat list of one-line pointers.
 
@@ -337,7 +339,7 @@ Every line has the same shape: `- [<title>](<file>) — <one-line hook>`.
 Nothing longer, nothing hierarchical. The model reads the index in one
 pass, ranks which files look load-bearing to the current task, and
 opens only those. In practice, a typical session opens two or three
-files, not fifty-two. The index is what makes the collection scale.
+files, not sixty-three. The index is what makes the collection scale.
 
 ## 5. The discipline that produces memory
 
@@ -413,14 +415,14 @@ one lookup away, not restated everywhere.
 <ImpactStats
   columns={3}
   items={[
-    { value: "99", label: "DEVLOG entries authored" },
+    { value: "94", label: "DEVLOG entries authored" },
     { value: "13", label: "promoted to STABLE_LOGIC" },
-    { value: "13.1%", label: "promotion rate · the compounding half" },
+    { value: "13.8%", label: "promotion rate · the compounding half" },
   ]}
 />
 
 Ninety-seven entries in `DEVLOG.md`. Thirteen of them promoted to
-`STABLE_LOGIC.md`. That's 13.1%. The other 86.9% stayed in the journal.
+`STABLE_LOGIC.md`. That's 13.8%. The other 86.2% stayed in the journal.
 
 Journaling and learning are not the same thing. A journal captures what
 happened; that's cheap and worth doing. But most of what happened is
@@ -473,8 +475,8 @@ Journaling is the raw material. Promotion is the discipline.
     { id: "work", shape: "event", icon: "code", label: "Work complete", sub: "feature, bug, or refactor", x: 276, y: 210 },
     { id: "devlog", shape: "event", icon: "doc", label: "DEVLOG entry", sub: "Problem · Decision · Result", x: 516, y: 210 },
     { id: "gate", shape: "action", icon: "check", label: "Survived re-test?", sub: "2 runs / sprint", x: 756, y: 210 },
-    { id: "promoted", shape: "event", icon: "shield", label: "STABLE_LOGIC rule", sub: "13 of 99 so far · 13.1%", x: 936, y: 90, color: "success", outcome: "approved" },
-    { id: "journal", shape: "event", icon: "doc", label: "Stays in journal", sub: "86 of 99 · dated, searchable", x: 936, y: 330, color: "faint" },
+    { id: "promoted", shape: "event", icon: "shield", label: "STABLE_LOGIC rule", sub: "13 of 94 so far · 13.8%", x: 936, y: 90, color: "success", outcome: "approved" },
+    { id: "journal", shape: "event", icon: "doc", label: "Stays in journal", sub: "81 of 94 · dated, searchable", x: 936, y: 330, color: "faint" },
   ]}
   edges={[
     { from: "session", to: "work" },
@@ -521,7 +523,7 @@ Journaling is the raw material. Promotion is the discipline.
   columns={3}
   items={[
     { value: "30", label: "sprints" },
-    { value: "86", label: "calendar days" },
+    { value: "90", label: "calendar days" },
     { value: "~0.4", label: "sprints / day" },
   ]}
 />
@@ -607,8 +609,8 @@ expensive questions, each resolved by a single file in one turn:
   ]}
 />
 
-Rough estimate: two minutes per file × fifty-two files ≈ a hundred
-and four minutes of ramp-up the model doesn't have to spend rebuilding context
+Rough estimate: two minutes per file × sixty-three files ≈ a hundred
+and twenty-six minutes of ramp-up the model doesn't have to spend rebuilding context
 before it can act. That number is soft, but the direction isn't.
 
 ## 9. How to steal it
@@ -820,7 +822,7 @@ more.
       label: "STABLE_LOGIC.md",
       title: "The 13 promoted rules",
       description:
-        "The 13.1% that graduated from DEVLOG — anti-drift rules that survive future refactors. Public example of the promotion pattern.",
+        "The 13.8% that graduated from DEVLOG — anti-drift rules that survive future refactors. Public example of the promotion pattern.",
       href: "https://github.com/ruslan4427/portfolio/blob/main/STABLE_LOGIC.md",
     },
     {

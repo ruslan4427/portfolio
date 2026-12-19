@@ -3130,3 +3130,17 @@ This is the one exception to "brick is never a large fill", now written into STA
 **Lesson:** Frontmatter status flipped; ledger entry appended; commit follows.
 
 ---
+
+## 2026-12-18 — spec 40 · search titles and descriptions
+
+**Problem:** Search Console since 09-20: 97 impressions, 1 click; half of them /work/smm-factory for "factory smm". Every key page is indexed, but the home title ("software, shipped honestly") and the bare case titles ("FieldMark") never say role, AI, iOS or Houston.
+
+**Decision:** metadata only. Root title "Ruslan Hrekov · AI Product Designer in Houston"; optional `seoTitle`/`seoDescription` case frontmatter that `generateMetadata` prefers (H1s and cards untouched); About/Work/Services titles gain the role. No SEO text added for the Angel case.
+
+**Result:** `next build` green; rendered heads checked for /, /about, /work, each case. (`npm run build` prebuild fails on pre-existing verify:numbers drift for Lexora; not touched here.)
+
+**Lesson:** The snippet is the page in search. Brand lines belong in H1s, roles in titles.
+
+Same PR: production deploys had failed since 12-16 because verify:numbers counted the automated "cron · cross-post batch" DEVLOG entries (every scheduled post broke the next deploy). The verifier now counts authored entries only; hrekov-dev case reconciled to disk (94 entries, 63 memory files, 90 days, 13.8 % promoted, ActivityChart phases). Lexora drift remains local-only (Vercel has no lexora checkout).
+
+---
