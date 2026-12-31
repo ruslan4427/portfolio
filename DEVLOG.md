@@ -3144,3 +3144,13 @@ This is the one exception to "brick is never a large fill", now written into STA
 Same PR: production deploys had failed since 12-16 because verify:numbers counted the automated "cron · cross-post batch" DEVLOG entries (every scheduled post broke the next deploy). The verifier now counts authored entries only; hrekov-dev case reconciled to disk (94 entries, 63 memory files, 90 days, 13.8 % promoted, ActivityChart phases). Lexora drift remains local-only (Vercel has no lexora checkout).
 
 ---
+
+## 2026-12-31 — spec 41 · Lexora Terms and Privacy on hrekov.dev
+
+**Problem:** Lexora 1.1.0 adds Lexora Plus; App Review opens Terms from the Plus screen. The legal pages lived on noblelink.app and did not mention the subscription, translation, voice answers or Crashlytics.
+
+**Decision:** /lexora/terms and /lexora/privacy as route handlers returning static HTML, outside the portfolio layout (no nav, fonts, analytics, consent banner, JS). Text = noble-saas pages + edits from the Lexora 1.1.0 submission notes §4, contact lexora.app.help@gmail.com. Lexora's own blue/navy look, system font. proxy.ts skips /lexora/ so no geo cookie. Not in nav or sitemap.
+
+**Result:** `next build` green, both pages static (○), 200 locally, no `<script>`.
+
+**Lesson:** A route handler is the cheapest way to host a page that must not inherit the root layout.
